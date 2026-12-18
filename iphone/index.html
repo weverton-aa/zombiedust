@@ -3283,27 +3283,20 @@ white-space: nowrap;
      cadeia e voltam inteiros a cada onda. O barril azul-acinzentado
      comum dos props continua sendo só cenário: o explosivo é o
      vermelho com faixa amarela de perigo. */
+  /* Metade dos explosivos por cenário (4 -> 2; nos de 3, 2 para
+     nenhum ficar abaixo da metade): onde havia par em cadeia, o par
+     ficou; nos demais, um na frente e um atrás, em diagonal. */
   var EXPLOSIVES = [
-    [{ kind: "barrel", x: -2.7, z: -6.3 }, { kind: "barrel", x: 2.7, z: -6.4 },
-     { kind: "barrel", x: 4.6, z: -7.7 }, { kind: "barrel", x: -4.4, z: 4.7 }],
-    [{ kind: "barrel", x: -2.7, z: -6.3 }, { kind: "tank", x: 4.5, z: -8.6 },
-     { kind: "barrel", x: 3.2, z: -7.9 }, { kind: "barrel", x: 4.6, z: 4.8 }],
-    [{ kind: "barrel", x: 3.6, z: -7.7 }, { kind: "barrel", x: 4.9, z: -6.9 },
-     { kind: "barrel", x: -2.6, z: -7.8 }, { kind: "tank", x: -4.8, z: 4.2 }],
-    [{ kind: "barrel", x: -2.9, z: -7.2 }, { kind: "barrel", x: 3.0, z: -7.3 },
-     { kind: "barrel", x: 4.6, z: 4.9 }],
-    [{ kind: "barrel", x: -3.2, z: -7.2 }, { kind: "barrel", x: 3.3, z: -7.3 },
-     { kind: "barrel", x: 4.9, z: -8.4 }, { kind: "tank", x: 4.8, z: 4.6 }],
-    [{ kind: "barrel", x: -2.9, z: -7.6 }, { kind: "barrel", x: 3.4, z: -7.4 },
-     { kind: "barrel", x: -4.6, z: 4.8 }],
-    [{ kind: "barrel", x: -3.2, z: -7.3 }, { kind: "barrel", x: 3.3, z: -7.4 },
-     { kind: "tank", x: -4.7, z: 4.7 }],
-    [{ kind: "barrel", x: -3.2, z: -7.3 }, { kind: "tank", x: 3.6, z: -7.6 },
-     { kind: "barrel", x: 5.0, z: -8.7 }, { kind: "barrel", x: 4.7, z: 4.8 }],
-    [{ kind: "tank", x: -3.5, z: -7.6 }, { kind: "barrel", x: 3.3, z: -7.4 },
-     { kind: "barrel", x: -4.7, z: 4.8 }],
-    [{ kind: "tank", x: -3.5, z: -7.6 }, { kind: "tank", x: 3.6, z: -7.7 },
-     { kind: "barrel", x: 5.0, z: -8.8 }, { kind: "barrel", x: 4.7, z: 4.8 }]
+    [{ kind: "barrel", x: 2.7, z: -6.4 }, { kind: "barrel", x: 4.6, z: -7.7 }],
+    [{ kind: "tank", x: 4.5, z: -8.6 }, { kind: "barrel", x: 3.2, z: -7.9 }],
+    [{ kind: "barrel", x: 3.6, z: -7.7 }, { kind: "barrel", x: 4.9, z: -6.9 }],
+    [{ kind: "barrel", x: -2.9, z: -7.2 }, { kind: "barrel", x: 4.6, z: 4.9 }],
+    [{ kind: "barrel", x: 3.3, z: -7.3 }, { kind: "barrel", x: 4.9, z: -8.4 }],
+    [{ kind: "barrel", x: 3.4, z: -7.4 }, { kind: "barrel", x: -4.6, z: 4.8 }],
+    [{ kind: "barrel", x: 3.3, z: -7.4 }, { kind: "tank", x: -4.7, z: 4.7 }],
+    [{ kind: "tank", x: 3.6, z: -7.6 }, { kind: "barrel", x: 5.0, z: -8.7 }],
+    [{ kind: "barrel", x: 3.3, z: -7.4 }, { kind: "barrel", x: -4.7, z: 4.8 }],
+    [{ kind: "tank", x: 3.6, z: -7.7 }, { kind: "barrel", x: 5.0, z: -8.8 }]
   ];
   var EXPLOSIVE_DEFS = {
     barrel: { radius: 3.4, dmg: 30, dmgMin: 9, playerDmg: 26, playerDmgMin: 5,
@@ -17856,8 +17849,11 @@ white-space: nowrap;
     }
     var vx = dx / maxR, vy = dy / maxR;
     var vmag = Math.hypot(vx, vy);
-    if (vmag < 0.14) { joyX = 0; joyY = 0; return; } // zona morta
-    var scaled = (vmag - 0.14) / 0.86;
+    if (vmag < 0.08) { joyX = 0; joyY = 0; return; } // zona morta
+    // Curva leve: velocidade cheia já com 75% do arrasto útil, sem
+    // precisar encostar no limite da base (antes meio arrasto só
+    // entregava 42% da velocidade e o boneco parecia pesado).
+    var scaled = Math.min(1, (vmag - 0.08) / 0.67);
     joyX = vx / vmag * scaled;
     joyY = vy / vmag * scaled;
   }
