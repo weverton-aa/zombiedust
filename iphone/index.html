@@ -18668,7 +18668,10 @@ white-space: nowrap;
   function joystickVector(x, y) {
     if (!joyRectCache) joyRectCache = joystickEl.getBoundingClientRect();
     var rect = joyRectCache;
-    var cx = rect.x, cy = rect.y;
+    // centro da base: rect.x/rect.y são o canto superior esquerdo,
+    // não o centro (usar o canto fazia o toque parado no meio puxar
+    // o personagem em diagonal para baixo com força cheia)
+    var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
     var dx = x - cx, dy = y - cy;
     var maxR = rect.width / 2 - 6;
     var mag = Math.hypot(dx, dy);
