@@ -1915,6 +1915,14 @@ white-space: nowrap;
         <input type="range" id="sensRangeMenu" min="50" max="180" step="5" value="100" aria-describedby="sensHintMenu" />
         <div class="sub" id="sensHintMenu" style="color:rgba(244,241,232,.72);font-size:13px">50% é lento e preciso; 180% vira rápido. Não mexe no gamepad, que tem a sensibilidade dele no tópico Gamepad. Fica salvo neste aparelho.</div>
       </div>
+      <div class="settings-block">
+        <div class="block-label">Assistência de mira</div>
+        <div class="quality-row" role="group" aria-label="Assistência de mira">
+          <button type="button" class="quality-btn" data-aim-assist="on">Ligada</button>
+          <button type="button" class="quality-btn" data-aim-assist="off">Desligada</button>
+        </div>
+        <div class="block-hint">Com a mira perto de um zumbi, a câmera acompanha um pouco o movimento dele, sem travar a mira nele. Arrastar rápido para o outro lado cancela na hora. Fica salvo neste aparelho.</div>
+      </div>
 
       <h2 class="settings-topic">Idioma</h2>
       <div class="settings-block">
@@ -2072,6 +2080,14 @@ white-space: nowrap;
       <div class="volume-row">
         <label for="sensRange">Sensibilidade da mira (toque e mouse) <output id="sensOut">100%</output></label>
         <input type="range" id="sensRange" min="50" max="180" step="5" value="100" />
+      </div>
+      <div class="settings-block">
+        <div class="block-label">Assistência de mira</div>
+        <div class="quality-row" role="group" aria-label="Assistência de mira">
+          <button type="button" class="quality-btn" data-aim-assist="on">Ligada</button>
+          <button type="button" class="quality-btn" data-aim-assist="off">Desligada</button>
+        </div>
+        <div class="block-hint">Com a mira perto de um zumbi, a câmera acompanha um pouco o movimento dele, sem travar a mira nele. Arrastar rápido para o outro lado cancela na hora. Fica salvo neste aparelho.</div>
       </div>
 
       <h2 class="settings-topic">Idioma</h2>
@@ -2322,7 +2338,7 @@ white-space: nowrap;
       return nav.indexOf("en") === 0 ? "en" : "pt";
     } catch (e) { return "pt"; }
   })();
-  var ZN_EN = {"PV":"HP","Colete 0":"Vest 0","pts · recorde":"pts · best","Onda":"Wave","Cemitério":"Cemetery","restam 6 zumbis":"6 zombies left","Combo":"Combo","pontos x1":"points x1","Personalizar HUD":"Customize HUD","Arraste cada botão para onde preferir.":"Drag each button wherever you like.","Salvar":"Save","Restaurar padrão":"Restore default","Cancelar":"Cancel","Girando a tela · jogo pausado":"Rotating screen · game paused","Boss":"Boss","Eles estão vindo...":"They are coming...","Cemitério · Capítulo 1":"Cemetery · Chapter 1","A noite da lua vermelha":"The Night of the Red Moon","Pular":"Skip","Pistola":"Pistol","MOVER":"MOVE","Recarregar":"Reload","Loja":"Shop","Inventário":"Inventory","Kit":"Kit","Bomba":"Bomb","ATIRAR":"FIRE","GOLPEAR":"SWING","Golpear":"Swing","Atirar":"Fire","Clique na tela":"Click the screen","para capturar o mouse e mirar ·":"to capture the mouse and aim ·","anda ·":"move ·","clique":"click","atira ou golpeia ·":"shoot or swing ·","loja ·":"shop ·","inventário ·":"inventory ·","pausa ·":"pause ·","tela cheia":"fullscreen","Arraste com o mouse":"Drag with the mouse","para mirar ·":"to aim ·","segure o clique":"hold the click","para atirar ·":"to shoot ·","Você é o coveiro. Do cemitério até a Lua, sobreviva.":"You are the gravedigger. From the cemetery to the Moon, survive.","Continuar do checkpoint":"Continue from checkpoint","Jogar":"Play","Modo infinito":"Endless mode","História":"Story","Missões":"Missions","Bestiário":"Bestiary","Estatísticas":"Statistics","Almas · 0":"Souls · 0","Configurações":"Settings","Como jogar":"How to play","Zombie Nightmare: tudo que você precisa saber antes da primeira onda.":"Zombie Nightmare: everything you need to know before the first wave.","A campanha":"The campaign","Mirar e atirar":"Aim and shoot","Mover pelo cenário":"Moving around","Ouça a horda":"Listen to the horde","Boss preparando ataque":"Boss winding up an attack","Sobreviver":"Surviving","Combo, moedas e munição":"Combo, coins and ammo","Faca e fôlego":"Knife and stamina","Troca rápida de arma":"Quick weapon swap","Eventos e mercador":"Events and the merchant","Almas e melhorias permanentes":"Souls and permanent upgrades","Barris e tanques explosivos":"Explosive barrels and tanks","Pausa":"Pausing","Controle Bluetooth ou USB":"Bluetooth or USB controller","Qualidade e progresso":"Quality and progress","No computador":"On the computer","Voltar":"Back","Organizado por tópicos. Vale também no menu de pausa, e dá para navegar por toque, mouse e gamepad.":"Organized by topic. It also applies in the pause menu, and you can navigate by touch, mouse and gamepad.","Som":"Sound","Som dos efeitos":"Sound effects","Música e ambiente":"Music and ambience","Jogabilidade":"Gameplay","Sensibilidade da mira (toque e mouse)":"Aim sensitivity (touch and mouse)","50% é lento e preciso; 180% vira rápido. Não mexe no gamepad, que tem a sensibilidade dele no tópico Gamepad. Fica salvo neste aparelho.":"50% is slow and precise; 180% turns fast. It does not affect the gamepad, which has its own sensitivity in the Gamepad topic. Saved on this device.","Gráficos":"Graphics","Qualidade gráfica":"Graphics quality","Baixo":"Low","Médio":"Medium","Alto":"High","Alto é o visual completo. Médio reduz névoa e véus de luz. Baixo desliga os efeitos pesados para o celular fraco respirar, sem esconder zumbi nenhum. Fica salvo neste aparelho.":"High is the full look. Medium reduces fog and light veils. Low turns off the heavy effects so a weak phone can breathe, without hiding a single zombie. Saved on this device.","Tela":"Display","Orientação":"Orientation","Horizontal":"Landscape","Vertical":"Portrait","Híbrido":"Hybrid","Vertical é o padrão. Horizontal e Vertical travam a tela nessa posição onde o aparelho permite, em tela cheia ou no aplicativo. Híbrido gira livre com o celular, como sempre foi. Fica salvo neste aparelho e vale ao abrir o jogo.":"Portrait is the default. Landscape and Portrait lock the screen in that position where the device allows it, in fullscreen or in the app. Hybrid rotates freely with the phone, as it always has. Saved on this device and applied when the game opens.","Editar posição dos botões":"Edit button positions","Arraste joystick, ATIRAR/GOLPEAR, recarregar, slots, munição, loja, inventário, kit, bomba e menu para onde preferir. O arranjo atual é o padrão e fica salvo neste aparelho, com um arranjo para o celular em pé e outro deitado.":"Drag the joystick, FIRE/SWING, reload, slots, ammo, shop, inventory, kit, bomb and menu wherever you like. The current layout is the default and stays saved on this device, with one layout for portrait and another for landscape.","Gamepad":"Gamepad","Sensibilidade do gamepad":"Gamepad sensitivity","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque. 50% é lento e preciso; 180% responde forte. Fica salvo neste aparelho.":"Applies to aiming and movement on both sticks, separate from touch sensitivity. 50% is slow and precise; 180% responds strongly. Saved on this device.","Mapa de botões do gamepad":"Gamepad button map","Ao conectar um gamepad, o mapa aparece uma vez e os botões de toque saem da tela, ficando só PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora.":"When you connect a gamepad, the map appears once and the touch buttons leave the screen, leaving only HP, wave, coins, combo, ammo and stamina. Disconnecting brings the touch HUD back right away.","Progresso":"Progress","Exportar progresso":"Export progress","Importar progresso":"Import progress","Exportar baixa um arquivo com checkpoint, missões, bestiário, estatísticas, título, capítulos da história, almas, melhorias permanentes e configurações. Importar lê esse arquivo neste aparelho ou em outro. Importar substitui o progresso atual, e o jogo pede confirmação antes.":"Export downloads a file with your checkpoint, missions, bestiary, statistics, title, story chapters, souls, permanent upgrades and settings. Import reads that file on this device or another. Importing replaces your current progress, and the game asks for confirmation first.","Importar por cima":"Import over it","Idioma":"Language","Idioma do jogo":"Game language","Vale na hora, sem reiniciar a partida. Fica salvo neste aparelho e entra no arquivo de exportar progresso.":"Applies right away, without restarting the run. Saved on this device and included in the export progress file.","Você":"You","caiu":"fell","A horda venceu desta vez.":"The horde won this time.","Novo recorde!":"New record!","Zumbis abatidos":"Zombies killed","Headshots":"Headshots","Precisão":"Accuracy","Onda alcançada":"Wave reached","Moedas coletadas":"Coins collected","Maior combo":"Best combo","Cenário alcançado":"Area reached","Jogar de novo":"Play again","Menu principal":"Main menu","Lojinha":"Shop","Jogo pausado: zumbis e combo congelados enquanto você compra.":"Game paused: zombies and combo are frozen while you shop.","Itens":"Items","Armas":"Weapons","Munição nesta onda: 0/3":"Ammo this wave: 0/3","Voltar ao jogo":"Back to the game","Jogo pausado. Toque em Equipar para trocar de arma e voltar à luta.":"Game paused. Tap Equip to switch weapons and get back to the fight.","Menu":"Menu","Zumbis e combo congelados enquanto o menu estiver aberto.":"Zombies and combo stay frozen while the menu is open.","Horizontal e Vertical travam a tela onde o aparelho permite. Híbrido gira livre. Trocar não reinicia a partida.":"Landscape and Portrait lock the screen where the device allows it. Hybrid rotates freely. Switching does not restart the run.","Arraste os botões para onde preferir. O padrão continua sendo o arranjo atual e dá para restaurar quando quiser.":"Drag the buttons wherever you like. The current layout remains the default and you can restore it whenever you want.","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque.":"Applies to aiming and movement on both sticks, separate from touch sensitivity.","Continuar":"Continue","Recomeçar do zero":"Restart from scratch","Derrote um monstro para revelar a ficha dele.":"Defeat a monster to reveal its entry.","Complete missões para ganhar moedas e títulos.":"Complete missions to earn coins and titles.","Sua campanha até aqui.":"Your campaign so far.","Almas":"Souls","Cada boss guarda a alma de quem ele foi. Derrotar ele liberta essa alma, e ela fica com você para sempre, mesmo morrendo. Gaste em melhorias permanentes: elas valem em toda partida, do zero até a Lua.":"Every boss carries the soul of who they used to be. Defeating it frees that soul, and it stays with you forever, even when you die. Spend souls on permanent upgrades: they apply to every run, from scratch to the Moon.","Capítulos desbloqueados conforme você avança na campanha.":"Chapters unlock as you advance through the campaign.","Controle":"Controller","conectado":"connected","Os botões de toque saem da tela enquanto o gamepad estiver conectado. Ficam PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora, sem perder nada.":"Touch buttons leave the screen while the gamepad is connected. HP, wave, coins, combo, ammo and stamina stay. Disconnecting brings the touch HUD back right away, without losing anything.","Analógico esq.":"Left stick","Andar no jogo · mover a seleção nos painéis":"Move in game · move selection in panels","Analógico dir.":"Right stick","Mirar, proporcional à inclinação":"Aim, proportional to tilt","RT ou RB":"RT or RB","Atirar ou golpear, segurando":"Shoot or swing, hold to keep going","Confirmar: comprar, equipar, abrir":"Confirm: buy, equip, open","Voltar nos painéis · bomba no jogo":"Back in panels · bomb in game","Kit médico · alternar loja e inventário dentro deles":"Medkit · switch between shop and inventory inside them","Trocar de arma · LB volta a aba da loja":"Swap weapon · LB goes back a shop tab","Avança a aba da loja (Itens e Armas)":"Next shop tab (Items and Weapons)","Abrir a loja · navegar nos painéis":"Open the shop · navigate panels","Abrir o inventário · navegar nos painéis":"Open the inventory · navigate panels","Slot de arma 1 e 2 · navegar e ajustar controles":"Weapon slot 1 and 2 · navigate and adjust controls","Pausar e continuar":"Pause and resume","Entendi":"Got it","Mercador":"Mysterious","misterioso":"Merchant","Um encapuzado surge da neblina entre as ondas. Ele também coleta almas. A diferença é que ele vende. Um item raro, só nesta visita.":"A hooded figure rises from the fog between waves. He collects souls too. The difference is he sells. One rare item, this visit only.","Comprar":"Buy","Recusar e seguir":"Decline and move on","Abrir o menu do jogo":"Open the game menu","Jogo de tiro em primeira pessoa contra zumbis":"First-person zombie shooter game","Joystick: arraste para mover o personagem na direção do olhar":"Joystick: drag to move your character in the direction you are looking","Menu (P)":"Menu (P)","Orientação da tela":"Screen orientation","Pontos de vida":"Health points","Slots de troca rápida de arma":"Quick weapon swap slots","Usar bomba (tecla G)":"Use bomb (G key)","Usar kit médico (tecla Q)":"Use medkit (Q key)","Escopeta":"Shotgun","Metralhadora":"SMG","Metralh.":"SMG","Rifle de precisão":"Sniper Rifle","Rifle":"Rifle","Faca":"Knife","Machado":"Axe","Bazuca":"Bazooka","Equilibrada e confiável. Pente de 20 balas.":"Balanced and reliable. 20-round magazine.","Espalhamento que acerta vários zumbis de uma vez.":"Spread that hits several zombies at once.","Cadência altíssima para segurar a horda.":"Blistering fire rate to hold back the horde.","Dano brutal. Headshot derruba até o grandão.":"Brutal damage. A headshot drops even the brute.","Golpe rápido com alcance de 2,45 m: acerta o zumbi um pouco antes de ele conseguir morder, mas se demorar ele avança e morde. Mire nele antes de golpear. Empurra o zumbi e golpes seguidos cansam.":"Fast swing with 2.45 m reach: hits the zombie just before it can bite, but take too long and it pushes in and bites. Aim at it before swinging. Pushes the zombie back, and repeated swings tire you out.","Golpe pesado com alcance de 2,45 m: acerta até 2 zumbis dentro do arco do golpe, um pouco antes de eles conseguirem morder, e empurra longe. Cansa mais que a faca.":"Heavy swing with 2.45 m reach: hits up to 2 zombies inside the swing arc, just before they can bite, and knocks them far back. Tires you out more than the knife.","Recompensa de quem terminou a campanha: explosão em área enorme e munição infinita.":"Reward for finishing the campaign: huge area explosion and infinite ammo.","balas":"rounds","cartuchos":"shells","Rara":"Rare","Épica":"Epic","Lendária":"Legendary","rara":"rare","épica":"epic","lendária":"legendary","Óculos de precisão":"Precision Glasses","Luvas táticas":"Tactical Gloves","Botas leves":"Light Boots","Amuleto da sorte":"Lucky Amulet","Adrenalina":"Adrenaline","Cano pesado":"Heavy Barrel","Gatilho leve":"Light Trigger","Mira holográfica":"Holographic Sight","Carregador estendido":"Extended Magazine","Trevo Dourado":"Golden Clover","Sua mãe plantou ele no túmulo do seu pai. Sorte maior: drops e eventos ficam um pouco mais prováveis. A cada 5 ondas completadas com ele, garante um evento aleatório ou um drop aleatório.":"Your mother planted it on your father's grave. Greater luck: drops and events become a little more likely. Every 5 waves completed with it guarantees a random event or a random drop.","Fazenda":"Farm","Estrada vazia":"Empty Road","Floresta":"Forest","Galpão":"Warehouse","Cidade":"City","Cidade abandonada":"Abandoned City","Instalação subterrânea":"Underground Facility","Laboratório":"Laboratory","Lua":"Moon","Guardião das Covas":"Grave Guardian","Fazendeiro Morto":"Dead Farmer","Cão Alfa":"Alpha Dog","Fera da Floresta":"Forest Beast","Capataz do Galpão":"Warehouse Foreman","Corredor Zero":"Runner Zero","Mãe do Ácido":"Acid Mother","Blindado Subterrâneo":"Armored Warden","Mutante Alfa":"Alpha Mutant","Entidade Lunar":"Lunar Entity","Você enterrou todos eles. Na noite da lua vermelha, eles levantaram.":"You buried every one of them. On the night of the red moon, they rose.","A fazenda onde você cresceu foi o primeiro lugar a cair.":"The farm where you grew up was the first place to fall.","Você fugiu pela estrada. No posto, os cães já não eram mais cães.":"You fled down the road. At the gas station, the dogs were no longer dogs.","Na floresta, eles aprendem a esperar. Você só vê quando já é tarde.":"In the forest, they learn to wait. You only see them when it is too late.","No galpão você entendeu: cada lugar tem um morto que manda nos outros.":"In the warehouse you understood: every place has one dead who commands the rest.","A cidade inteira caiu. Gente que você conhecia corre atrás de você.":"The whole city fell. People you knew are running after you.","Nas ruínas, só restou o cheiro de ácido e os mortos que cospem de longe.":"In the ruins, all that remains is the smell of acid and the dead who spit from afar.","As pistas levavam para baixo. Não era maldição: era um experimento.":"The clues led underground. It was no curse: it was an experiment.","Um fungo lunar escapou daqui. Os cientistas fugiram para a Lua e levaram a infecção.":"A lunar fungus escaped from here. The scientists fled to the Moon and took the infection with them.","Você subiu no último foguete. Mate quem chama os mortos e a lua volta ao normal.":"You rode the last rocket up. Kill whoever calls the dead and the moon returns to normal.","Seu pai. Foi o primeiro a sair da terra na noite da lua vermelha.":"Your father. He was the first to rise from the earth on the night of the red moon.","O vizinho que te viu crescer na fazenda ao lado do cemitério.":"The neighbor who watched you grow up on the farm beside the cemetery.","O cão que guardava o posto da estrada. Ainda guarda.":"The dog that guarded the roadside gas station. It still guards it.","O caçador que sumiu na mata anos atrás. A mata devolveu ele assim.":"The hunter who vanished into the woods years ago. The woods gave him back like this.","Mandava nos operários do galpão. Continua mandando.":"He bossed the warehouse workers around. He still does.","O primeiro caso da cidade. Depois dele, ninguém mais alcançou ninguém.":"The city's first case. After him, nobody ever caught up with anybody again.","Cuidava dos tanques químicos da cidade abandonada.":"She tended the chemical tanks of the abandoned city.","Chefe da segurança da instalação. Trancou todo mundo lá dentro.":"Head of security at the facility. He locked everyone inside.","O cientista que testou o fungo lunar em si mesmo.":"The scientist who tested the lunar fungus on himself.","A primeira cobaia do experimento. É ela quem chama os mortos.":"The experiment's first test subject. She is the one who calls the dead.","Abertura":"Opening","Final":"Ending","O Guardião das Covas":"The Grave Guardian","A fazenda onde você cresceu":"The farm where you grew up","A estrada e o posto":"The road and the gas station","Esconder não adianta":"Hiding does not help","Um morto manda em cada lugar":"One dead commands each place","A cidade caiu":"The city fell","Ruínas e ácido":"Ruins and acid","Não era maldição":"It was no curse","O plano de emergência":"The emergency plan","Quem chama os mortos":"Who calls the dead","O amanhecer":"The dawn","O pesadelo":"The nightmare","Você é o coveiro do cemitério. Na noite em que a lua ficou vermelha, os mortos que você enterrou a vida inteira levantaram, e o primeiro a sair da terra foi o seu pai. Você fugiu com a faca do trabalho. No túmulo dele ficou o trevo que sua mãe plantou.":"You are the cemetery gravedigger. On the night the moon turned red, the dead you had buried all your life rose, and the first to come out of the earth was your father. You fled with your work knife. On his grave remained the clover your mother planted.","Seu pai guardava as covas em vida e continua guardando depois de morto: os outros obedecem a ele. Cada lugar tem um morto assim, mandando nos demais. Derrubar ele liberta a alma dele, e alma liberta te deixa mais forte.":"Your father guarded the graves in life and keeps guarding them in death: the others obey him. Every place has a dead one like that, commanding the rest. Bringing him down frees his soul, and a freed soul makes you stronger.","Você correu para a fazenda onde cresceu, ao lado do cemitério, e ela já tinha caído. O fazendeiro, vizinho que te viu menino, agora manda nos mortos da plantação. Não sobrou ninguém para colher o que foi plantado.":"You ran to the farm where you grew up, beside the cemetery, and it had already fallen. The farmer, the neighbor who knew you as a boy, now commands the dead of the fields. No one is left to harvest what was planted.","Sem para onde voltar, você pegou a estrada vazia até o posto. Os cães da região já não eram mais cães, e o maior deles, o que guardava o posto, ainda guarda. Fugir andando funciona com os comuns. Com ele, não.":"With nowhere to go back to, you took the empty road to the gas station. The local dogs were no longer dogs, and the biggest of them, the one that guarded the station, still guards it. Running away works on the common ones. Not on him.","Você se escondeu na floresta achando que a mata te protegia. Ela protege eles: camuflados esperam parados e você só vê quando já é tarde. A fera que manda neles era um caçador que sumiu na mata anos atrás.":"You hid in the forest thinking the woods would protect you. They protect them: the camouflaged ones wait motionless and you only see them when it is too late. The beast that commands them was a hunter who vanished into the woods years ago.","No galpão, entre operários ainda de capacete, o padrão ficou claro: cada lugar tem um morto que manda nos outros, e quase sempre é gente que você conhecia. É por isso que o mercador misterioso aparece na neblina: ele também coleta almas. A diferença é que ele vende.":"In the warehouse, among workers still wearing their helmets, the pattern became clear: every place has one dead who commands the others, and it is almost always someone you knew. That is why the mysterious merchant appears in the fog: he collects souls too. The difference is he sells.","Não era só o cemitério. A cidade inteira caiu, e gente que você conhecia corre atrás de você sem cansar. O primeiro caso foi um corredor que ninguém alcançou para ajudar. Depois dele, ninguém mais alcançou ninguém.":"It was not just the cemetery. The whole city fell, and people you knew run after you without tiring. The first case was a runner nobody could catch up with to help. After him, nobody ever caught up with anybody again.","Nos bairros abandonados só restaram ruínas, tanques químicos e mortos que cospem ácido de longe. Quem cuidava dos tanques ainda cuida deles. Mas as pistas apontavam para outro lugar: para baixo da cidade.":"In the abandoned districts, only ruins, chemical tanks and dead who spit acid from afar remained. Whoever tended the tanks still tends them. But the clues pointed somewhere else: beneath the city.","Debaixo da cidade havia uma instalação escondida, e o chefe da segurança tinha trancado todo mundo lá dentro. Não foi maldição nenhuma: foi um experimento com um fungo trazido da Lua, e o fungo escapou.":"Beneath the city there was a hidden facility, and the head of security had locked everyone inside. It was no curse at all: it was an experiment with a fungus brought from the Moon, and the fungus escaped.","No laboratório, o cientista que testou o fungo em si mesmo ainda se divide em dois quando cai. O plano de emergência era evacuar os cientistas para a base da Lua. Eles levaram a infecção junto. Só restou um foguete, e você subiu nele.":"In the laboratory, the scientist who tested the fungus on himself still splits in two when he falls. The emergency plan was to evacuate the scientists to the Moon base. They took the infection with them. Only one rocket remained, and you rode it up.","Na Lua, todos os tipos de morto te esperavam, porque é daqui que vem o chamado. A Entidade Lunar foi a primeira cobaia do experimento, e é ela quem chama os mortos toda noite. Matando ela, a lua volta ao normal e os mortos descansam.":"On the Moon, every kind of dead was waiting for you, because this is where the call comes from. The Lunar Entity was the experiment's first test subject, and she is the one who calls the dead every night. Kill her, and the moon returns to normal and the dead rest.","Você voltou para o cemitério ao amanhecer e enterrou seu pai de novo, agora com a alma dele livre. A lua estava normal. O trevo da sua mãe continuava no túmulo, como se nada tivesse acontecido.":"You returned to the cemetery at dawn and buried your father again, now with his soul free. The moon was normal. Your mother's clover was still on the grave, as if nothing had happened.","A campanha foi a noite de verdade. O modo infinito é o pesadelo que volta toda noite depois dela: os mesmos lugares, os mesmos mortos, cada vez mais duros. Você acorda quando cai. E dorme de novo quando aperta jogar.":"The campaign was the real night. Endless mode is the nightmare that returns every night after it: the same places, the same dead, tougher every time. You wake up when you fall. And you fall asleep again when you press play.","Capítulo bloqueado":"Locked chapter","Ainda não alcançado":"Not reached yet","Avance na campanha para desbloquear este capítulo.":"Advance through the campaign to unlock this chapter.","Casinha do cemitério":"Cemetery Cottage","Portão de ferro":"Iron Gate","Celeiro":"Barn","Silo":"Silo","Carro quebrado":"Broken Car","Posto abandonado":"Abandoned Gas Station","Cabana do lenhador":"Woodcutter's Cabin","Pedra grande":"Big Rock","Sala do estoque":"Stockroom","Portão de enrolar":"Roller Shutter","Padaria da esquina":"Corner Bakery","Ponto de ônibus":"Bus Stop","Prédio caído":"Collapsed Building","Placa de evacuação":"Evacuation Sign","Boca do túnel":"Tunnel Mouth","Válvulas":"Valves","Tanques de vidro":"Glass Tanks","Módulo de pouso":"Landing Module","Bandeira fincada":"Planted Flag","POSTO":"GAS","PADARIA":"BAKERY","ESTOQUE":"STORAGE","LABORATÓRIO":"LAB","MÓDULO":"MODULE","CELEIRO":"BARN","CABANA":"CABIN","TÚNEL":"TUNNEL","RUÍNA":"RUIN","PERIGO":"DANGER","MUNIÇÃO":"AMMO","ÔNIBUS":"BUS","EVACUADO":"EVACUATED","CHUVA FORTE · mira escorregadia":"HEAVY RAIN · slippery aim","Zumbi Clássico":"Classic Zombie","Fazendeiro":"Farmer","Cão Zumbi":"Zombie Dog","Camuflado":"Camouflaged","Operário":"Worker","Corredor":"Runner","Cuspidor de Ácido":"Acid Spitter","Blindado":"Armored","Mutante":"Mutant","Mini Mutante":"Mini Mutant","Alienígena":"Alien","Grandão":"Brute","Vários cenários":"Various areas","Saiu da cova e vem direto para você. Headshot derruba rápido.":"Came out of the grave and heads straight for you. A headshot drops it fast.","Resistente e largo. Aguenta bem mais tiros que o clássico.":"Tough and wide. Takes far more shots than the classic.","Baixo e muito rápido. Mire para baixo antes que ele chegue.":"Low and very fast. Aim down before it reaches you.","Quase invisível de longe e surge perto. Fique de olho nas folhas.":"Nearly invisible from afar and appears up close. Watch the leaves.","Capacete e colete seguram tiro no corpo. Mire na cabeça.":"Helmet and vest soak up body shots. Aim for the head.","Corre em zigue-zague sem cansar. Antecipe o movimento.":"Runs in zigzags without tiring. Lead your shots.","Para longe e cospe ácido. Mova a mira para desviar ou derrube ele antes.":"Stops far away and spits acid. Move aside to dodge or drop it first.","Lento, mas a blindagem reduz todo o dano. Armas pesadas ajudam.":"Slow, but its armor reduces all damage. Heavy weapons help.","Ao morrer, se divide em dois mini mutantes.":"When it dies, it splits into two mini mutants.","Pequeno e rápido, nasce da divisão do mutante.":"Small and fast, born from the mutant's split.","Flutua e teleporta para o lado. Não deixe ele sumir da mira.":"Floats and teleports sideways. Do not let it slip out of your aim.","Muita vida e vale muitos pontos. Aparece de vez em quando.":"Tons of health and worth lots of points. Shows up now and then.","Não descoberto":"Undiscovered","Derrote este monstro para desbloquear.":"Defeat this monster to unlock it.","Primeira centena":"First Hundred","Abata 100 zumbis no total.":"Kill 100 zombies in total.","Caçador":"Hunter","Mira firme":"Steady Aim","Acerte 50 headshots no total.":"Land 50 headshots in total.","Franco-atirador":"Sharpshooter","Combo perfeito":"Perfect Combo","Alcance um combo de x15 em uma partida.":"Reach a x15 combo in one run.","Imparável":"Unstoppable","Quebra-boss":"Boss Breaker","Derrote 5 bosses no total.":"Defeat 5 bosses in total.","Intocável":"Untouchable","Vença um boss sem perder PV na onda dele.":"Beat a boss without losing HP during its wave.","Meio caminho":"Halfway There","Alcance a onda 25 da campanha.":"Reach wave 25 of the campaign.","Sobrevivente":"Survivor","Magnata da horda":"Horde Tycoon","Colete 1.500 moedas no total.":"Collect 1,500 coins in total.","Magnata":"Tycoon","Extermínio":"Extermination","Abata 500 zumbis no total.":"Kill 500 zombies in total.","Exterminador":"Exterminator","Olho de águia":"Eagle Eye","Acerte 200 headshots no total.":"Land 200 headshots in total.","Pés na Lua":"Feet on the Moon","Chegue ao cenário da Lua.":"Reach the Moon area.","Astronauta":"Astronaut","Naturalista do apocalipse":"Apocalypse Naturalist","Complete o bestiário (22 monstros).":"Complete the bestiary (22 monsters).","Eterno":"Eternal","Alcance a onda 10 do modo infinito.":"Reach wave 10 of endless mode.","Fim da noite":"End of the Night","Termine a campanha derrotando a Entidade Lunar.":"Finish the campaign by defeating the Lunar Entity.","Lenda da noite":"Legend of the Night","Vida máxima":"Max Health","Dano":"Damage","Sorte de drops":"Drop Luck","Moedas":"Coins","Fôlego":"Stamina","Máx.":"Max","Onda bônus · pontos e moedas em dobro":"Bonus wave · double points and coins","Onda bônus x2":"Bonus wave x2","Chuva forte":"Heavy rain","Neblina densa":"Dense fog","Onda de cachorros":"Dog wave","Chuva forte: a mira desliza, passa do ponto e balança. Arraste devagar e segure firme!":"Heavy rain: your aim slides, overshoots and sways. Drag slowly and hold steady!","Quase não dá para ver longe. Eles surgem da neblina!":"You can barely see far. They emerge from the fog!","Só cães zumbis, rápidos e em matilha. Não deixe cercarem você!":"Only zombie dogs, fast and in a pack. Do not let them surround you!","zumbis clássicos":"classic zombies","fazendeiros":"farmers","cães zumbis":"zombie dogs","camuflados":"camouflaged ones","operários":"workers","corredores":"runners","cuspidores":"spitters","blindados":"armored ones","mutantes":"mutants","alienígenas":"aliens","zumbis":"zombies","Munição infinita":"Infinite ammo","Sem fôlego!":"No stamina!","Cansado: recupere o fôlego":"Tired: recover your stamina","Sem munição!":"No ammo!","golpes":"swings","munição":"ammo","resta 1 zumbi":"1 zombie left","Kit médico":"Medkit","Colete":"Vest","Colete novo (trocar)":"New vest (replace)","Limpa a tela: derruba todos os zumbis vivos. Fica no inventário até usar.":"Clears the screen: drops every living zombie. Stays in your inventory until used.","Moedas insuficientes":"Not enough coins","Não possui a arma":"You do not own this weapon","Limite da onda":"Wave limit reached","Colete inteiro":"Vest is full","Equipada":"Equipped","Equipar":"Equip","Usar":"Use","nenhum":"none","Absorvendo dano antes do PV. Quebra quando a durabilidade acaba.":"Absorbing damage before your HP. Breaks when its durability runs out.","Compre um colete na loja para absorver dano antes do PV.":"Buy a vest at the shop to absorb damage before your HP.","Derruba todos os zumbis vivos na tela.":"Drops every living zombie on screen.","Trevo Dourado · Lendário":"Golden Clover · Legendary","Itens de status":"Status items","empurrão":"knockback","área":"blast","pente":"magazine","Cadência":"Fire rate","Empurrão":"Knockback","Área da explosão":"Blast radius","Pente":"Magazine","empurra o zumbi mais longe a cada nível":"pushes zombies farther with each level","explosão maior a cada nível":"bigger explosion with each level","Bosses vencidos":"Bosses defeated","Bosses sem perder PV":"Bosses beaten without losing HP","Mortes":"Deaths","Onda máxima atingida":"Highest wave reached","Melhor onda da campanha":"Best campaign wave","Melhor onda do infinito":"Best endless wave","Recorde de pontos do infinito":"Endless points record","Tempo jogado":"Time played","Almas coletadas":"Souls collected","Almas guardadas":"Souls saved","Números de todas as suas partidas, salvos neste aparelho.":"Numbers from all your runs, saved on this device.","Slot vazio":"Empty slot","vazio":"empty","sem gastar munição":"uses no ammo","Item raro!":"Rare item!","Item raro":"Rare item","Você já está no limite de itens: +60 moedas":"You are already at the item limit: +60 coins","Item lendário: Trevo Dourado!":"Legendary item: Golden Clover!","Máximo 1 por jogador.":"Max 1 per player.","Trevo Dourado repetido!":"Duplicate Golden Clover!","Drop raro!":"Rare drop!","Drop raro":"Rare drop","Drop do boss":"Boss drop","Drop lendário":"Legendary drop","Você já tem todas as armas: +20 moedas":"You already have every weapon: +20 coins","Entrou num slot de troca rápida: toque no slot para equipar.":"It went into a quick-swap slot: tap the slot to equip it.","Foi para o inventário, toque em Inventário para equipar.":"It went to your inventory, tap Inventory to equip it.","Vale para você até o fim da campanha.":"Applies to you until the end of the campaign.","O mercador some na neblina":"The merchant fades into the fog","Quem sabe na próxima visita.":"Maybe on the next visit.","Mercador misterioso":"Mysterious Merchant","PV cheio!":"Full HP!","Guarde o kit para quando precisar.":"Save the kit for when you need it.","Limite de kits nesta onda!":"Kit limit reached this wave!","Checkpoint salvo!":"Checkpoint saved!","Checkpoint restaurado":"Checkpoint restored","Controle desconectado":"Controller disconnected","HUD de toque de volta. Toque, mouse e teclado continuam valendo.":"Touch HUD is back. Touch, mouse and keyboard still work.","Progresso importado":"Progress imported","Seu checkpoint e suas conquistas vieram junto.":"Your checkpoint and achievements came with it.","Pare de golpear um pouco para recuperar.":"Stop swinging for a moment to recover.","Cansado!":"Tired!","Recupere o fôlego para golpear rápido.":"Recover your stamina to swing fast.","Mire no zumbi para golpear!":"Aim at the zombie to swing!","Longe demais!":"Too far!","O golpe só acerta zumbi perto, na sua frente.":"Swings only hit zombies up close, in front of you.","Troque de arma num slot ou compre na Loja.":"Swap weapons in a slot or buy at the Shop.","Sem munição na reserva":"No reserve ammo","Compre na Loja, pegue drops ou troque de arma.":"Buy at the Shop, grab drops or swap weapons.","Algo está subindo pela janela lateral!":"Something is climbing through the side window!","Ácido vindo!":"Acid incoming!","Saia do lugar com o joystick para desviar, ou derrube quem cospe.":"Move with the joystick to dodge, or drop the spitter.","TREVO DOURADO LENDÁRIO!":"LEGENDARY GOLDEN CLOVER!","TREVO DOURADO!":"GOLDEN CLOVER!","+6 moedas":"+6 coins","Blindado no corpo!":"Body armor!","Ataque interrompido!":"Attack interrupted!","BOSS DERRUBADO!":"BOSS DOWN!","GRANDÃO DERRUBADO!":"BRUTE DOWN!","Ele se dividiu!":"It split in two!","Combo quebrado":"Combo broken","BOMBA! Tela limpa":"BOMB! Screen cleared","BOMBA!":"BOMB!","O colete quebrou!":"Your vest broke!","Você desviou da investida!":"You dodged the charge!","INVESTIDA! Saia da frente!":"CHARGE! Get out of the way!","Você quebrou o chamado!":"You broke the call!","Ácido! Saia do lugar para desviar!":"Acid! Move to dodge!","Ele vai investir! Saia do lugar ou headshot!":"It is about to charge! Move or land a headshot!","Ele está preparando ácido! Saia do lugar ou headshot!":"It is preparing acid! Move or land a headshot!","Ele está chamando a horda! Saia do lugar ou headshot!":"It is calling the horde! Move or land a headshot!","Você desviou do ácido!":"You dodged the acid!","O cão te mordeu!":"The dog bit you!","Ele te pegou!":"It got you!","O rugido te atingiu!":"The roar hit you!","O ácido te acertou!":"The acid hit you!","O barril explodiu em você!":"The barrel exploded on you!","O tanque explodiu em você!":"The tank exploded on you!","Algo grande está vindo...":"Something big is coming...","O pesadelo volta toda noite. Até onde você aguenta?":"The nightmare returns every night. How long can you last?","CAMPANHA VENCIDA":"CAMPAIGN COMPLETE","Você voltou ao cemitério ao amanhecer. A alma do seu pai está livre.":"You returned to the cemetery at dawn. Your father's soul is free.","Caminho livre":"Path clear","limpa":"cleared","Infinito · Onda":"Endless · Wave","Mais deles saindo da neblina":"More of them coming out of the fog","Estão mais rápidos":"They are getting faster","O grandão vem aí":"The brute is coming","A horda está faminta":"The horde is hungry","Não deixe nenhum passar":"Do not let any through","Eles não param de vir":"They keep coming","Nova campanha":"New campaign","Tentar o infinito de novo":"Try endless again","Nova tentativa do zero":"New attempt from scratch","Campanha":"Campaign","vencida!":"complete!","Fim do":"The end of the","infinito":"endless run","A Entidade Lunar caiu, os mortos descansam e o modo infinito foi liberado: o pesadelo que volta toda noite. Uma recompensa especial espera na loja da próxima campanha.":"The Lunar Entity has fallen, the dead rest, and endless mode is unlocked: the nightmare that returns every night. A special reward awaits in the shop of your next campaign.","Você chegou à Lua. Lenda da noite.":"You reached the Moon. Legend of the night.","Você atravessou a cidade morta. Sobrevivente nato.":"You crossed the dead city. A born survivor.","Você aguentou bem a pressão.":"You handled the pressure well.","Bom começo. Mire na cabeça para derrubar rápido.":"Good start. Aim for the head to drop them fast.","A horda venceu desta vez. Tente de novo.":"The horde won this time. Try again.","O resto está salvo.":"The rest is saved.","Giro livre: a tela acompanha o celular.":"Free rotation: the screen follows your phone.","Este ambiente não permitiu travar a tela agora. A escolha ficou salva e vale onde a trava é aceita, como em tela cheia ou no aplicativo. O jogo segue normal.":"This environment did not allow locking the screen right now. Your choice is saved and applies where locking is accepted, such as fullscreen or the app. The game continues as normal.","Aplicando a trava de tela...":"Applying screen lock...","A trava caiu ao sair da tela cheia. A escolha continua salva: toque nela de novo para travar.":"The lock dropped when you left fullscreen. Your choice is still saved: tap it again to lock.","Progresso exportado: zombie-nightmare-progresso.json. Guarde o arquivo ou leve para outro aparelho e importe por lá.":"Progress exported: zombie-nightmare-progresso.json. Keep the file or take it to another device and import it there.","Arquivo grande demais para ser um progresso do Zombie Nightmare.":"That file is too large to be Zombie Nightmare progress.","Não reconheci esse arquivo como progresso do Zombie Nightmare. Use o arquivo baixado em Exportar progresso.":"I did not recognize that file as Zombie Nightmare progress. Use the file downloaded from Export progress.","Arquivo lido. Confira o resumo e confirme para importar por cima.":"File read. Check the summary and confirm to import over your progress.","Não consegui ler esse arquivo. Tente de novo.":"I could not read that file. Try again.","Progresso importado. Checkpoint, missões, bestiário, estatísticas, história, almas, melhorias e configurações agora são os do arquivo.":"Progress imported. Checkpoint, missions, bestiary, statistics, story, souls, upgrades and settings now match the file.","Importação cancelada. Nada mudou.":"Import cancelled. Nothing changed.","sem checkpoint":"no checkpoint","campanha concluída":"campaign completed","Recarregue":"Reload","equipada":"equipped","no inventário":"in inventory","máximo":"max","limite atingido, reseta na próxima onda":"limit reached, resets next wave","instala na":"installs on","item lendário único (máx. 1)":"unique legendary item (max 1)","item do jogador":"player item","Comprar por":"Buy for","Guarda a passagem do cenário. Investe, chama reforços. Só sai de cena morto.":"Guards the way through the area. Charges and calls reinforcements. It only leaves when dead.","Guarda a passagem do cenário. Investe, chama reforços e cospe ácido. Só sai de cena morto.":"Guards the way through the area. Charges, calls reinforcements and spits acid. It only leaves when dead.","Absorve até 50 de dano antes do PV. Desgasta a cada golpe e quebra quando acaba.":"Absorbs up to 50 damage before your HP. Wears down with every hit and breaks when it runs out.","Trevo Dourado: drop garantido!":"Golden Clover: guaranteed drop!","Recompensas guardadas entraram na partida.":"Saved rewards have entered the run.","Veio com munição. Já está num slot de troca rápida: toque no slot para equipar. Upe aqui na aba Armas.":"It came with ammo. It is already in a quick-swap slot: tap the slot to equip it. Upgrade it here in the Weapons tab.","Veio com munição. Equipe pelo Inventário. Upe aqui na aba Armas.":"It came with ammo. Equip it from the Inventory. Upgrade it here in the Weapons tab.","Onda bônus":"Bonus wave","pontos e moedas em dobro":"double points and coins","alguém se aproxima da neblina...":"someone is approaching from the fog...","o Trevo Dourado brilha: alguém se aproxima da neblina...":"the Golden Clover glows: someone is approaching from the fog...","guarda a passagem":"guards the way through","dentro":"inside","PV intacto":"HP untouched","Arraste cada botão para onde preferir. Este arranjo vale para o celular deitado; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone sideways; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Arraste cada botão para onde preferir. Este arranjo vale para o celular em pé; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone upright; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Importar substitui o progresso atual deste aparelho, incluindo checkpoint, missões, bestiário, estatísticas, capítulos da história, almas, melhorias permanentes e configurações.":"Importing replaces this device's current progress, including checkpoint, missions, bestiary, statistics, story chapters, souls, permanent upgrades and settings."};
+  var ZN_EN = {"PV":"HP","Colete 0":"Vest 0","pts · recorde":"pts · best","Onda":"Wave","Cemitério":"Cemetery","restam 6 zumbis":"6 zombies left","Combo":"Combo","pontos x1":"points x1","Personalizar HUD":"Customize HUD","Arraste cada botão para onde preferir.":"Drag each button wherever you like.","Salvar":"Save","Restaurar padrão":"Restore default","Cancelar":"Cancel","Girando a tela · jogo pausado":"Rotating screen · game paused","Boss":"Boss","Eles estão vindo...":"They are coming...","Cemitério · Capítulo 1":"Cemetery · Chapter 1","A noite da lua vermelha":"The Night of the Red Moon","Pular":"Skip","Pistola":"Pistol","MOVER":"MOVE","Recarregar":"Reload","Loja":"Shop","Inventário":"Inventory","Kit":"Kit","Bomba":"Bomb","ATIRAR":"FIRE","GOLPEAR":"SWING","Golpear":"Swing","Atirar":"Fire","Clique na tela":"Click the screen","para capturar o mouse e mirar ·":"to capture the mouse and aim ·","anda ·":"move ·","clique":"click","atira ou golpeia ·":"shoot or swing ·","loja ·":"shop ·","inventário ·":"inventory ·","pausa ·":"pause ·","tela cheia":"fullscreen","Arraste com o mouse":"Drag with the mouse","para mirar ·":"to aim ·","segure o clique":"hold the click","para atirar ·":"to shoot ·","Você é o coveiro. Do cemitério até a Lua, sobreviva.":"You are the gravedigger. From the cemetery to the Moon, survive.","Continuar do checkpoint":"Continue from checkpoint","Jogar":"Play","Modo infinito":"Endless mode","História":"Story","Missões":"Missions","Bestiário":"Bestiary","Estatísticas":"Statistics","Almas · 0":"Souls · 0","Configurações":"Settings","Como jogar":"How to play","Zombie Nightmare: tudo que você precisa saber antes da primeira onda.":"Zombie Nightmare: everything you need to know before the first wave.","A campanha":"The campaign","Mirar e atirar":"Aim and shoot","Mover pelo cenário":"Moving around","Ouça a horda":"Listen to the horde","Boss preparando ataque":"Boss winding up an attack","Sobreviver":"Surviving","Combo, moedas e munição":"Combo, coins and ammo","Faca e fôlego":"Knife and stamina","Troca rápida de arma":"Quick weapon swap","Eventos e mercador":"Events and the merchant","Almas e melhorias permanentes":"Souls and permanent upgrades","Barris e tanques explosivos":"Explosive barrels and tanks","Pausa":"Pausing","Controle Bluetooth ou USB":"Bluetooth or USB controller","Qualidade e progresso":"Quality and progress","No computador":"On the computer","Voltar":"Back","Organizado por tópicos. Vale também no menu de pausa, e dá para navegar por toque, mouse e gamepad.":"Organized by topic. It also applies in the pause menu, and you can navigate by touch, mouse and gamepad.","Som":"Sound","Som dos efeitos":"Sound effects","Música e ambiente":"Music and ambience","Jogabilidade":"Gameplay","Sensibilidade da mira (toque e mouse)":"Aim sensitivity (touch and mouse)","50% é lento e preciso; 180% vira rápido. Não mexe no gamepad, que tem a sensibilidade dele no tópico Gamepad. Fica salvo neste aparelho.":"50% is slow and precise; 180% turns fast. It does not affect the gamepad, which has its own sensitivity in the Gamepad topic. Saved on this device.","Gráficos":"Graphics","Qualidade gráfica":"Graphics quality","Baixo":"Low","Médio":"Medium","Alto":"High","Alto é o visual completo. Médio reduz névoa e véus de luz. Baixo desliga os efeitos pesados para o celular fraco respirar, sem esconder zumbi nenhum. Fica salvo neste aparelho.":"High is the full look. Medium reduces fog and light veils. Low turns off the heavy effects so a weak phone can breathe, without hiding a single zombie. Saved on this device.","Tela":"Display","Orientação":"Orientation","Horizontal":"Landscape","Vertical":"Portrait","Híbrido":"Hybrid","Vertical é o padrão. Horizontal e Vertical travam a tela nessa posição onde o aparelho permite, em tela cheia ou no aplicativo. Híbrido gira livre com o celular, como sempre foi. Fica salvo neste aparelho e vale ao abrir o jogo.":"Portrait is the default. Landscape and Portrait lock the screen in that position where the device allows it, in fullscreen or in the app. Hybrid rotates freely with the phone, as it always has. Saved on this device and applied when the game opens.","Editar posição dos botões":"Edit button positions","Arraste joystick, ATIRAR/GOLPEAR, recarregar, slots, munição, loja, inventário, kit, bomba e menu para onde preferir. O arranjo atual é o padrão e fica salvo neste aparelho, com um arranjo para o celular em pé e outro deitado.":"Drag the joystick, FIRE/SWING, reload, slots, ammo, shop, inventory, kit, bomb and menu wherever you like. The current layout is the default and stays saved on this device, with one layout for portrait and another for landscape.","Gamepad":"Gamepad","Sensibilidade do gamepad":"Gamepad sensitivity","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque. 50% é lento e preciso; 180% responde forte. Fica salvo neste aparelho.":"Applies to aiming and movement on both sticks, separate from touch sensitivity. 50% is slow and precise; 180% responds strongly. Saved on this device.","Mapa de botões do gamepad":"Gamepad button map","Ao conectar um gamepad, o mapa aparece uma vez e os botões de toque saem da tela, ficando só PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora.":"When you connect a gamepad, the map appears once and the touch buttons leave the screen, leaving only HP, wave, coins, combo, ammo and stamina. Disconnecting brings the touch HUD back right away.","Progresso":"Progress","Exportar progresso":"Export progress","Importar progresso":"Import progress","Exportar baixa um arquivo com checkpoint, missões, bestiário, estatísticas, título, capítulos da história, almas, melhorias permanentes e configurações. Importar lê esse arquivo neste aparelho ou em outro. Importar substitui o progresso atual, e o jogo pede confirmação antes.":"Export downloads a file with your checkpoint, missions, bestiary, statistics, title, story chapters, souls, permanent upgrades and settings. Import reads that file on this device or another. Importing replaces your current progress, and the game asks for confirmation first.","Importar por cima":"Import over it","Idioma":"Language","Idioma do jogo":"Game language","Vale na hora, sem reiniciar a partida. Fica salvo neste aparelho e entra no arquivo de exportar progresso.":"Applies right away, without restarting the run. Saved on this device and included in the export progress file.","Você":"You","caiu":"fell","A horda venceu desta vez.":"The horde won this time.","Novo recorde!":"New record!","Zumbis abatidos":"Zombies killed","Headshots":"Headshots","Precisão":"Accuracy","Onda alcançada":"Wave reached","Moedas coletadas":"Coins collected","Maior combo":"Best combo","Cenário alcançado":"Area reached","Jogar de novo":"Play again","Menu principal":"Main menu","Lojinha":"Shop","Jogo pausado: zumbis e combo congelados enquanto você compra.":"Game paused: zombies and combo are frozen while you shop.","Itens":"Items","Armas":"Weapons","Munição nesta onda: 0/3":"Ammo this wave: 0/3","Voltar ao jogo":"Back to the game","Jogo pausado. Toque em Equipar para trocar de arma e voltar à luta.":"Game paused. Tap Equip to switch weapons and get back to the fight.","Menu":"Menu","Zumbis e combo congelados enquanto o menu estiver aberto.":"Zombies and combo stay frozen while the menu is open.","Horizontal e Vertical travam a tela onde o aparelho permite. Híbrido gira livre. Trocar não reinicia a partida.":"Landscape and Portrait lock the screen where the device allows it. Hybrid rotates freely. Switching does not restart the run.","Arraste os botões para onde preferir. O padrão continua sendo o arranjo atual e dá para restaurar quando quiser.":"Drag the buttons wherever you like. The current layout remains the default and you can restore it whenever you want.","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque.":"Applies to aiming and movement on both sticks, separate from touch sensitivity.","Continuar":"Continue","Recomeçar do zero":"Restart from scratch","Derrote um monstro para revelar a ficha dele.":"Defeat a monster to reveal its entry.","Complete missões para ganhar moedas e títulos.":"Complete missions to earn coins and titles.","Sua campanha até aqui.":"Your campaign so far.","Almas":"Souls","Cada boss guarda a alma de quem ele foi. Derrotar ele liberta essa alma, e ela fica com você para sempre, mesmo morrendo. Gaste em melhorias permanentes: elas valem em toda partida, do zero até a Lua.":"Every boss carries the soul of who they used to be. Defeating it frees that soul, and it stays with you forever, even when you die. Spend souls on permanent upgrades: they apply to every run, from scratch to the Moon.","Capítulos desbloqueados conforme você avança na campanha.":"Chapters unlock as you advance through the campaign.","Controle":"Controller","conectado":"connected","Os botões de toque saem da tela enquanto o gamepad estiver conectado. Ficam PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora, sem perder nada.":"Touch buttons leave the screen while the gamepad is connected. HP, wave, coins, combo, ammo and stamina stay. Disconnecting brings the touch HUD back right away, without losing anything.","Analógico esq.":"Left stick","Andar no jogo · mover a seleção nos painéis":"Move in game · move selection in panels","Analógico dir.":"Right stick","Mirar, proporcional à inclinação":"Aim, proportional to tilt","RT ou RB":"RT or RB","Atirar ou golpear, segurando":"Shoot or swing, hold to keep going","Confirmar: comprar, equipar, abrir":"Confirm: buy, equip, open","Voltar nos painéis · bomba no jogo":"Back in panels · bomb in game","Kit médico · alternar loja e inventário dentro deles":"Medkit · switch between shop and inventory inside them","Trocar de arma · LB volta a aba da loja":"Swap weapon · LB goes back a shop tab","Avança a aba da loja (Itens e Armas)":"Next shop tab (Items and Weapons)","Abrir a loja · navegar nos painéis":"Open the shop · navigate panels","Abrir o inventário · navegar nos painéis":"Open the inventory · navigate panels","Slot de arma 1 e 2 · navegar e ajustar controles":"Weapon slot 1 and 2 · navigate and adjust controls","Pausar e continuar":"Pause and resume","Entendi":"Got it","Mercador":"Mysterious","misterioso":"Merchant","Um encapuzado surge da neblina entre as ondas. Ele também coleta almas. A diferença é que ele vende. Um item raro, só nesta visita.":"A hooded figure rises from the fog between waves. He collects souls too. The difference is he sells. One rare item, this visit only.","Comprar":"Buy","Recusar e seguir":"Decline and move on","Abrir o menu do jogo":"Open the game menu","Jogo de tiro em primeira pessoa contra zumbis":"First-person zombie shooter game","Joystick: arraste para mover o personagem na direção do olhar":"Joystick: drag to move your character in the direction you are looking","Menu (P)":"Menu (P)","Orientação da tela":"Screen orientation","Pontos de vida":"Health points","Slots de troca rápida de arma":"Quick weapon swap slots","Usar bomba (tecla G)":"Use bomb (G key)","Usar kit médico (tecla Q)":"Use medkit (Q key)","Escopeta":"Shotgun","Metralhadora":"SMG","Metralh.":"SMG","Rifle de precisão":"Sniper Rifle","Rifle":"Rifle","Faca":"Knife","Machado":"Axe","Bazuca":"Bazooka","Equilibrada e confiável. Pente de 20 balas.":"Balanced and reliable. 20-round magazine.","Espalhamento que acerta vários zumbis de uma vez.":"Spread that hits several zombies at once.","Cadência altíssima para segurar a horda.":"Blistering fire rate to hold back the horde.","Dano brutal. Headshot derruba até o grandão.":"Brutal damage. A headshot drops even the brute.","Golpe rápido com alcance de 2,45 m: acerta o zumbi um pouco antes de ele conseguir morder, mas se demorar ele avança e morde. Mire nele antes de golpear. Empurra o zumbi e golpes seguidos cansam.":"Fast swing with 2.45 m reach: hits the zombie just before it can bite, but take too long and it pushes in and bites. Aim at it before swinging. Pushes the zombie back, and repeated swings tire you out.","Golpe pesado com alcance de 2,45 m: acerta até 2 zumbis dentro do arco do golpe, um pouco antes de eles conseguirem morder, e empurra longe. Cansa mais que a faca.":"Heavy swing with 2.45 m reach: hits up to 2 zombies inside the swing arc, just before they can bite, and knocks them far back. Tires you out more than the knife.","Recompensa de quem terminou a campanha: explosão em área enorme e munição infinita.":"Reward for finishing the campaign: huge area explosion and infinite ammo.","balas":"rounds","cartuchos":"shells","Rara":"Rare","Épica":"Epic","Lendária":"Legendary","rara":"rare","épica":"epic","lendária":"legendary","Óculos de precisão":"Precision Glasses","Luvas táticas":"Tactical Gloves","Botas leves":"Light Boots","Amuleto da sorte":"Lucky Amulet","Adrenalina":"Adrenaline","Cano pesado":"Heavy Barrel","Gatilho leve":"Light Trigger","Mira holográfica":"Holographic Sight","Carregador estendido":"Extended Magazine","Trevo Dourado":"Golden Clover","Sua mãe plantou ele no túmulo do seu pai. Sorte maior: drops e eventos ficam um pouco mais prováveis. A cada 5 ondas completadas com ele, garante um evento aleatório ou um drop aleatório.":"Your mother planted it on your father's grave. Greater luck: drops and events become a little more likely. Every 5 waves completed with it guarantees a random event or a random drop.","Fazenda":"Farm","Estrada vazia":"Empty Road","Floresta":"Forest","Galpão":"Warehouse","Cidade":"City","Cidade abandonada":"Abandoned City","Instalação subterrânea":"Underground Facility","Laboratório":"Laboratory","Lua":"Moon","Guardião das Covas":"Grave Guardian","Fazendeiro Morto":"Dead Farmer","Cão Alfa":"Alpha Dog","Fera da Floresta":"Forest Beast","Capataz do Galpão":"Warehouse Foreman","Corredor Zero":"Runner Zero","Mãe do Ácido":"Acid Mother","Blindado Subterrâneo":"Armored Warden","Mutante Alfa":"Alpha Mutant","Entidade Lunar":"Lunar Entity","Você enterrou todos eles. Na noite da lua vermelha, eles levantaram.":"You buried every one of them. On the night of the red moon, they rose.","A fazenda onde você cresceu foi o primeiro lugar a cair.":"The farm where you grew up was the first place to fall.","Você fugiu pela estrada. No posto, os cães já não eram mais cães.":"You fled down the road. At the gas station, the dogs were no longer dogs.","Na floresta, eles aprendem a esperar. Você só vê quando já é tarde.":"In the forest, they learn to wait. You only see them when it is too late.","No galpão você entendeu: cada lugar tem um morto que manda nos outros.":"In the warehouse you understood: every place has one dead who commands the rest.","A cidade inteira caiu. Gente que você conhecia corre atrás de você.":"The whole city fell. People you knew are running after you.","Nas ruínas, só restou o cheiro de ácido e os mortos que cospem de longe.":"In the ruins, all that remains is the smell of acid and the dead who spit from afar.","As pistas levavam para baixo. Não era maldição: era um experimento.":"The clues led underground. It was no curse: it was an experiment.","Um fungo lunar escapou daqui. Os cientistas fugiram para a Lua e levaram a infecção.":"A lunar fungus escaped from here. The scientists fled to the Moon and took the infection with them.","Você subiu no último foguete. Mate quem chama os mortos e a lua volta ao normal.":"You rode the last rocket up. Kill whoever calls the dead and the moon returns to normal.","Seu pai. Foi o primeiro a sair da terra na noite da lua vermelha.":"Your father. He was the first to rise from the earth on the night of the red moon.","O vizinho que te viu crescer na fazenda ao lado do cemitério.":"The neighbor who watched you grow up on the farm beside the cemetery.","O cão que guardava o posto da estrada. Ainda guarda.":"The dog that guarded the roadside gas station. It still guards it.","O caçador que sumiu na mata anos atrás. A mata devolveu ele assim.":"The hunter who vanished into the woods years ago. The woods gave him back like this.","Mandava nos operários do galpão. Continua mandando.":"He bossed the warehouse workers around. He still does.","O primeiro caso da cidade. Depois dele, ninguém mais alcançou ninguém.":"The city's first case. After him, nobody ever caught up with anybody again.","Cuidava dos tanques químicos da cidade abandonada.":"She tended the chemical tanks of the abandoned city.","Chefe da segurança da instalação. Trancou todo mundo lá dentro.":"Head of security at the facility. He locked everyone inside.","O cientista que testou o fungo lunar em si mesmo.":"The scientist who tested the lunar fungus on himself.","A primeira cobaia do experimento. É ela quem chama os mortos.":"The experiment's first test subject. She is the one who calls the dead.","Abertura":"Opening","Final":"Ending","O Guardião das Covas":"The Grave Guardian","A fazenda onde você cresceu":"The farm where you grew up","A estrada e o posto":"The road and the gas station","Esconder não adianta":"Hiding does not help","Um morto manda em cada lugar":"One dead commands each place","A cidade caiu":"The city fell","Ruínas e ácido":"Ruins and acid","Não era maldição":"It was no curse","O plano de emergência":"The emergency plan","Quem chama os mortos":"Who calls the dead","O amanhecer":"The dawn","O pesadelo":"The nightmare","Você é o coveiro do cemitério. Na noite em que a lua ficou vermelha, os mortos que você enterrou a vida inteira levantaram, e o primeiro a sair da terra foi o seu pai. Você fugiu com a faca do trabalho. No túmulo dele ficou o trevo que sua mãe plantou.":"You are the cemetery gravedigger. On the night the moon turned red, the dead you had buried all your life rose, and the first to come out of the earth was your father. You fled with your work knife. On his grave remained the clover your mother planted.","Seu pai guardava as covas em vida e continua guardando depois de morto: os outros obedecem a ele. Cada lugar tem um morto assim, mandando nos demais. Derrubar ele liberta a alma dele, e alma liberta te deixa mais forte.":"Your father guarded the graves in life and keeps guarding them in death: the others obey him. Every place has a dead one like that, commanding the rest. Bringing him down frees his soul, and a freed soul makes you stronger.","Você correu para a fazenda onde cresceu, ao lado do cemitério, e ela já tinha caído. O fazendeiro, vizinho que te viu menino, agora manda nos mortos da plantação. Não sobrou ninguém para colher o que foi plantado.":"You ran to the farm where you grew up, beside the cemetery, and it had already fallen. The farmer, the neighbor who knew you as a boy, now commands the dead of the fields. No one is left to harvest what was planted.","Sem para onde voltar, você pegou a estrada vazia até o posto. Os cães da região já não eram mais cães, e o maior deles, o que guardava o posto, ainda guarda. Fugir andando funciona com os comuns. Com ele, não.":"With nowhere to go back to, you took the empty road to the gas station. The local dogs were no longer dogs, and the biggest of them, the one that guarded the station, still guards it. Running away works on the common ones. Not on him.","Você se escondeu na floresta achando que a mata te protegia. Ela protege eles: camuflados esperam parados e você só vê quando já é tarde. A fera que manda neles era um caçador que sumiu na mata anos atrás.":"You hid in the forest thinking the woods would protect you. They protect them: the camouflaged ones wait motionless and you only see them when it is too late. The beast that commands them was a hunter who vanished into the woods years ago.","No galpão, entre operários ainda de capacete, o padrão ficou claro: cada lugar tem um morto que manda nos outros, e quase sempre é gente que você conhecia. É por isso que o mercador misterioso aparece na neblina: ele também coleta almas. A diferença é que ele vende.":"In the warehouse, among workers still wearing their helmets, the pattern became clear: every place has one dead who commands the others, and it is almost always someone you knew. That is why the mysterious merchant appears in the fog: he collects souls too. The difference is he sells.","Não era só o cemitério. A cidade inteira caiu, e gente que você conhecia corre atrás de você sem cansar. O primeiro caso foi um corredor que ninguém alcançou para ajudar. Depois dele, ninguém mais alcançou ninguém.":"It was not just the cemetery. The whole city fell, and people you knew run after you without tiring. The first case was a runner nobody could catch up with to help. After him, nobody ever caught up with anybody again.","Nos bairros abandonados só restaram ruínas, tanques químicos e mortos que cospem ácido de longe. Quem cuidava dos tanques ainda cuida deles. Mas as pistas apontavam para outro lugar: para baixo da cidade.":"In the abandoned districts, only ruins, chemical tanks and dead who spit acid from afar remained. Whoever tended the tanks still tends them. But the clues pointed somewhere else: beneath the city.","Debaixo da cidade havia uma instalação escondida, e o chefe da segurança tinha trancado todo mundo lá dentro. Não foi maldição nenhuma: foi um experimento com um fungo trazido da Lua, e o fungo escapou.":"Beneath the city there was a hidden facility, and the head of security had locked everyone inside. It was no curse at all: it was an experiment with a fungus brought from the Moon, and the fungus escaped.","No laboratório, o cientista que testou o fungo em si mesmo ainda se divide em dois quando cai. O plano de emergência era evacuar os cientistas para a base da Lua. Eles levaram a infecção junto. Só restou um foguete, e você subiu nele.":"In the laboratory, the scientist who tested the fungus on himself still splits in two when he falls. The emergency plan was to evacuate the scientists to the Moon base. They took the infection with them. Only one rocket remained, and you rode it up.","Na Lua, todos os tipos de morto te esperavam, porque é daqui que vem o chamado. A Entidade Lunar foi a primeira cobaia do experimento, e é ela quem chama os mortos toda noite. Matando ela, a lua volta ao normal e os mortos descansam.":"On the Moon, every kind of dead was waiting for you, because this is where the call comes from. The Lunar Entity was the experiment's first test subject, and she is the one who calls the dead every night. Kill her, and the moon returns to normal and the dead rest.","Você voltou para o cemitério ao amanhecer e enterrou seu pai de novo, agora com a alma dele livre. A lua estava normal. O trevo da sua mãe continuava no túmulo, como se nada tivesse acontecido.":"You returned to the cemetery at dawn and buried your father again, now with his soul free. The moon was normal. Your mother's clover was still on the grave, as if nothing had happened.","A campanha foi a noite de verdade. O modo infinito é o pesadelo que volta toda noite depois dela: os mesmos lugares, os mesmos mortos, cada vez mais duros. Você acorda quando cai. E dorme de novo quando aperta jogar.":"The campaign was the real night. Endless mode is the nightmare that returns every night after it: the same places, the same dead, tougher every time. You wake up when you fall. And you fall asleep again when you press play.","Capítulo bloqueado":"Locked chapter","Ainda não alcançado":"Not reached yet","Avance na campanha para desbloquear este capítulo.":"Advance through the campaign to unlock this chapter.","Casinha do cemitério":"Cemetery Cottage","Portão de ferro":"Iron Gate","Celeiro":"Barn","Silo":"Silo","Carro quebrado":"Broken Car","Posto abandonado":"Abandoned Gas Station","Cabana do lenhador":"Woodcutter's Cabin","Pedra grande":"Big Rock","Sala do estoque":"Stockroom","Portão de enrolar":"Roller Shutter","Padaria da esquina":"Corner Bakery","Ponto de ônibus":"Bus Stop","Prédio caído":"Collapsed Building","Placa de evacuação":"Evacuation Sign","Boca do túnel":"Tunnel Mouth","Válvulas":"Valves","Tanques de vidro":"Glass Tanks","Módulo de pouso":"Landing Module","Bandeira fincada":"Planted Flag","POSTO":"GAS","PADARIA":"BAKERY","ESTOQUE":"STORAGE","LABORATÓRIO":"LAB","MÓDULO":"MODULE","CELEIRO":"BARN","CABANA":"CABIN","TÚNEL":"TUNNEL","RUÍNA":"RUIN","PERIGO":"DANGER","MUNIÇÃO":"AMMO","ÔNIBUS":"BUS","EVACUADO":"EVACUATED","CHUVA FORTE · mira escorregadia":"HEAVY RAIN · slippery aim","Zumbi Clássico":"Classic Zombie","Fazendeiro":"Farmer","Cão Zumbi":"Zombie Dog","Camuflado":"Camouflaged","Operário":"Worker","Corredor":"Runner","Cuspidor de Ácido":"Acid Spitter","Blindado":"Armored","Mutante":"Mutant","Mini Mutante":"Mini Mutant","Alienígena":"Alien","Grandão":"Brute","Vários cenários":"Various areas","Saiu da cova e vem direto para você. Headshot derruba rápido.":"Came out of the grave and heads straight for you. A headshot drops it fast.","Resistente e largo. Aguenta bem mais tiros que o clássico.":"Tough and wide. Takes far more shots than the classic.","Baixo e muito rápido. Mire para baixo antes que ele chegue.":"Low and very fast. Aim down before it reaches you.","Quase invisível de longe e surge perto. Fique de olho nas folhas.":"Nearly invisible from afar and appears up close. Watch the leaves.","Capacete e colete seguram tiro no corpo. Mire na cabeça.":"Helmet and vest soak up body shots. Aim for the head.","Corre em zigue-zague sem cansar. Antecipe o movimento.":"Runs in zigzags without tiring. Lead your shots.","Para longe e cospe ácido. Mova a mira para desviar ou derrube ele antes.":"Stops far away and spits acid. Move aside to dodge or drop it first.","Lento, mas a blindagem reduz todo o dano. Armas pesadas ajudam.":"Slow, but its armor reduces all damage. Heavy weapons help.","Ao morrer, se divide em dois mini mutantes.":"When it dies, it splits into two mini mutants.","Pequeno e rápido, nasce da divisão do mutante.":"Small and fast, born from the mutant's split.","Flutua e teleporta para o lado. Não deixe ele sumir da mira.":"Floats and teleports sideways. Do not let it slip out of your aim.","Muita vida e vale muitos pontos. Aparece de vez em quando.":"Tons of health and worth lots of points. Shows up now and then.","Não descoberto":"Undiscovered","Derrote este monstro para desbloquear.":"Defeat this monster to unlock it.","Primeira centena":"First Hundred","Abata 100 zumbis no total.":"Kill 100 zombies in total.","Caçador":"Hunter","Mira firme":"Steady Aim","Acerte 50 headshots no total.":"Land 50 headshots in total.","Franco-atirador":"Sharpshooter","Combo perfeito":"Perfect Combo","Alcance um combo de x15 em uma partida.":"Reach a x15 combo in one run.","Imparável":"Unstoppable","Quebra-boss":"Boss Breaker","Derrote 5 bosses no total.":"Defeat 5 bosses in total.","Intocável":"Untouchable","Vença um boss sem perder PV na onda dele.":"Beat a boss without losing HP during its wave.","Meio caminho":"Halfway There","Alcance a onda 25 da campanha.":"Reach wave 25 of the campaign.","Sobrevivente":"Survivor","Magnata da horda":"Horde Tycoon","Colete 1.500 moedas no total.":"Collect 1,500 coins in total.","Magnata":"Tycoon","Extermínio":"Extermination","Abata 500 zumbis no total.":"Kill 500 zombies in total.","Exterminador":"Exterminator","Olho de águia":"Eagle Eye","Acerte 200 headshots no total.":"Land 200 headshots in total.","Pés na Lua":"Feet on the Moon","Chegue ao cenário da Lua.":"Reach the Moon area.","Astronauta":"Astronaut","Naturalista do apocalipse":"Apocalypse Naturalist","Complete o bestiário (22 monstros).":"Complete the bestiary (22 monsters).","Eterno":"Eternal","Alcance a onda 10 do modo infinito.":"Reach wave 10 of endless mode.","Fim da noite":"End of the Night","Termine a campanha derrotando a Entidade Lunar.":"Finish the campaign by defeating the Lunar Entity.","Lenda da noite":"Legend of the Night","Vida máxima":"Max Health","Dano":"Damage","Sorte de drops":"Drop Luck","Moedas":"Coins","Fôlego":"Stamina","Máx.":"Max","Onda bônus · pontos e moedas em dobro":"Bonus wave · double points and coins","Onda bônus x2":"Bonus wave x2","Chuva forte":"Heavy rain","Neblina densa":"Dense fog","Onda de cachorros":"Dog wave","Chuva forte: a mira desliza, passa do ponto e balança. Arraste devagar e segure firme!":"Heavy rain: your aim slides, overshoots and sways. Drag slowly and hold steady!","Quase não dá para ver longe. Eles surgem da neblina!":"You can barely see far. They emerge from the fog!","Só cães zumbis, rápidos e em matilha. Não deixe cercarem você!":"Only zombie dogs, fast and in a pack. Do not let them surround you!","zumbis clássicos":"classic zombies","fazendeiros":"farmers","cães zumbis":"zombie dogs","camuflados":"camouflaged ones","operários":"workers","corredores":"runners","cuspidores":"spitters","blindados":"armored ones","mutantes":"mutants","alienígenas":"aliens","zumbis":"zombies","Munição infinita":"Infinite ammo","Sem fôlego!":"No stamina!","Cansado: recupere o fôlego":"Tired: recover your stamina","Sem munição!":"No ammo!","golpes":"swings","munição":"ammo","resta 1 zumbi":"1 zombie left","Kit médico":"Medkit","Colete":"Vest","Colete novo (trocar)":"New vest (replace)","Limpa a tela: derruba todos os zumbis vivos. Fica no inventário até usar.":"Clears the screen: drops every living zombie. Stays in your inventory until used.","Moedas insuficientes":"Not enough coins","Não possui a arma":"You do not own this weapon","Limite da onda":"Wave limit reached","Colete inteiro":"Vest is full","Equipada":"Equipped","Equipar":"Equip","Usar":"Use","nenhum":"none","Absorvendo dano antes do PV. Quebra quando a durabilidade acaba.":"Absorbing damage before your HP. Breaks when its durability runs out.","Compre um colete na loja para absorver dano antes do PV.":"Buy a vest at the shop to absorb damage before your HP.","Derruba todos os zumbis vivos na tela.":"Drops every living zombie on screen.","Trevo Dourado · Lendário":"Golden Clover · Legendary","Itens de status":"Status items","empurrão":"knockback","área":"blast","pente":"magazine","Cadência":"Fire rate","Empurrão":"Knockback","Área da explosão":"Blast radius","Pente":"Magazine","empurra o zumbi mais longe a cada nível":"pushes zombies farther with each level","explosão maior a cada nível":"bigger explosion with each level","Bosses vencidos":"Bosses defeated","Bosses sem perder PV":"Bosses beaten without losing HP","Mortes":"Deaths","Onda máxima atingida":"Highest wave reached","Melhor onda da campanha":"Best campaign wave","Melhor onda do infinito":"Best endless wave","Recorde de pontos do infinito":"Endless points record","Tempo jogado":"Time played","Almas coletadas":"Souls collected","Almas guardadas":"Souls saved","Números de todas as suas partidas, salvos neste aparelho.":"Numbers from all your runs, saved on this device.","Slot vazio":"Empty slot","vazio":"empty","sem gastar munição":"uses no ammo","Item raro!":"Rare item!","Item raro":"Rare item","Você já está no limite de itens: +60 moedas":"You are already at the item limit: +60 coins","Item lendário: Trevo Dourado!":"Legendary item: Golden Clover!","Máximo 1 por jogador.":"Max 1 per player.","Trevo Dourado repetido!":"Duplicate Golden Clover!","Drop raro!":"Rare drop!","Drop raro":"Rare drop","Drop do boss":"Boss drop","Drop lendário":"Legendary drop","Você já tem todas as armas: +20 moedas":"You already have every weapon: +20 coins","Entrou num slot de troca rápida: toque no slot para equipar.":"It went into a quick-swap slot: tap the slot to equip it.","Foi para o inventário, toque em Inventário para equipar.":"It went to your inventory, tap Inventory to equip it.","Vale para você até o fim da campanha.":"Applies to you until the end of the campaign.","O mercador some na neblina":"The merchant fades into the fog","Quem sabe na próxima visita.":"Maybe on the next visit.","Mercador misterioso":"Mysterious Merchant","PV cheio!":"Full HP!","Guarde o kit para quando precisar.":"Save the kit for when you need it.","Limite de kits nesta onda!":"Kit limit reached this wave!","Checkpoint salvo!":"Checkpoint saved!","Checkpoint restaurado":"Checkpoint restored","Controle desconectado":"Controller disconnected","HUD de toque de volta. Toque, mouse e teclado continuam valendo.":"Touch HUD is back. Touch, mouse and keyboard still work.","Progresso importado":"Progress imported","Seu checkpoint e suas conquistas vieram junto.":"Your checkpoint and achievements came with it.","Pare de golpear um pouco para recuperar.":"Stop swinging for a moment to recover.","Cansado!":"Tired!","Recupere o fôlego para golpear rápido.":"Recover your stamina to swing fast.","Mire no zumbi para golpear!":"Aim at the zombie to swing!","Longe demais!":"Too far!","O golpe só acerta zumbi perto, na sua frente.":"Swings only hit zombies up close, in front of you.","Troque de arma num slot ou compre na Loja.":"Swap weapons in a slot or buy at the Shop.","Sem munição na reserva":"No reserve ammo","Compre na Loja, pegue drops ou troque de arma.":"Buy at the Shop, grab drops or swap weapons.","Algo está subindo pela janela lateral!":"Something is climbing through the side window!","Ácido vindo!":"Acid incoming!","Saia do lugar com o joystick para desviar, ou derrube quem cospe.":"Move with the joystick to dodge, or drop the spitter.","TREVO DOURADO LENDÁRIO!":"LEGENDARY GOLDEN CLOVER!","TREVO DOURADO!":"GOLDEN CLOVER!","+6 moedas":"+6 coins","Blindado no corpo!":"Body armor!","Ataque interrompido!":"Attack interrupted!","BOSS DERRUBADO!":"BOSS DOWN!","GRANDÃO DERRUBADO!":"BRUTE DOWN!","Ele se dividiu!":"It split in two!","Combo quebrado":"Combo broken","BOMBA! Tela limpa":"BOMB! Screen cleared","BOMBA!":"BOMB!","O colete quebrou!":"Your vest broke!","Você desviou da investida!":"You dodged the charge!","INVESTIDA! Saia da frente!":"CHARGE! Get out of the way!","Você quebrou o chamado!":"You broke the call!","Ácido! Saia do lugar para desviar!":"Acid! Move to dodge!","Ele vai investir! Saia do lugar ou headshot!":"It is about to charge! Move or land a headshot!","Ele está preparando ácido! Saia do lugar ou headshot!":"It is preparing acid! Move or land a headshot!","Ele está chamando a horda! Saia do lugar ou headshot!":"It is calling the horde! Move or land a headshot!","Você desviou do ácido!":"You dodged the acid!","O cão te mordeu!":"The dog bit you!","Ele te pegou!":"It got you!","O rugido te atingiu!":"The roar hit you!","O ácido te acertou!":"The acid hit you!","O barril explodiu em você!":"The barrel exploded on you!","O tanque explodiu em você!":"The tank exploded on you!","Algo grande está vindo...":"Something big is coming...","O pesadelo volta toda noite. Até onde você aguenta?":"The nightmare returns every night. How long can you last?","CAMPANHA VENCIDA":"CAMPAIGN COMPLETE","Você voltou ao cemitério ao amanhecer. A alma do seu pai está livre.":"You returned to the cemetery at dawn. Your father's soul is free.","Caminho livre":"Path clear","limpa":"cleared","Infinito · Onda":"Endless · Wave","Mais deles saindo da neblina":"More of them coming out of the fog","Estão mais rápidos":"They are getting faster","O grandão vem aí":"The brute is coming","A horda está faminta":"The horde is hungry","Não deixe nenhum passar":"Do not let any through","Eles não param de vir":"They keep coming","Nova campanha":"New campaign","Tentar o infinito de novo":"Try endless again","Nova tentativa do zero":"New attempt from scratch","Campanha":"Campaign","vencida!":"complete!","Fim do":"The end of the","infinito":"endless run","A Entidade Lunar caiu, os mortos descansam e o modo infinito foi liberado: o pesadelo que volta toda noite. Uma recompensa especial espera na loja da próxima campanha.":"The Lunar Entity has fallen, the dead rest, and endless mode is unlocked: the nightmare that returns every night. A special reward awaits in the shop of your next campaign.","Você chegou à Lua. Lenda da noite.":"You reached the Moon. Legend of the night.","Você atravessou a cidade morta. Sobrevivente nato.":"You crossed the dead city. A born survivor.","Você aguentou bem a pressão.":"You handled the pressure well.","Bom começo. Mire na cabeça para derrubar rápido.":"Good start. Aim for the head to drop them fast.","A horda venceu desta vez. Tente de novo.":"The horde won this time. Try again.","O resto está salvo.":"The rest is saved.","Giro livre: a tela acompanha o celular.":"Free rotation: the screen follows your phone.","Este ambiente não permitiu travar a tela agora. A escolha ficou salva e vale onde a trava é aceita, como em tela cheia ou no aplicativo. O jogo segue normal.":"This environment did not allow locking the screen right now. Your choice is saved and applies where locking is accepted, such as fullscreen or the app. The game continues as normal.","Aplicando a trava de tela...":"Applying screen lock...","A trava caiu ao sair da tela cheia. A escolha continua salva: toque nela de novo para travar.":"The lock dropped when you left fullscreen. Your choice is still saved: tap it again to lock.","Progresso exportado: zombie-nightmare-progresso.json. Guarde o arquivo ou leve para outro aparelho e importe por lá.":"Progress exported: zombie-nightmare-progresso.json. Keep the file or take it to another device and import it there.","Arquivo grande demais para ser um progresso do Zombie Nightmare.":"That file is too large to be Zombie Nightmare progress.","Não reconheci esse arquivo como progresso do Zombie Nightmare. Use o arquivo baixado em Exportar progresso.":"I did not recognize that file as Zombie Nightmare progress. Use the file downloaded from Export progress.","Arquivo lido. Confira o resumo e confirme para importar por cima.":"File read. Check the summary and confirm to import over your progress.","Não consegui ler esse arquivo. Tente de novo.":"I could not read that file. Try again.","Progresso importado. Checkpoint, missões, bestiário, estatísticas, história, almas, melhorias e configurações agora são os do arquivo.":"Progress imported. Checkpoint, missions, bestiary, statistics, story, souls, upgrades and settings now match the file.","Importação cancelada. Nada mudou.":"Import cancelled. Nothing changed.","sem checkpoint":"no checkpoint","campanha concluída":"campaign completed","Recarregue":"Reload","equipada":"equipped","no inventário":"in inventory","máximo":"max","limite atingido, reseta na próxima onda":"limit reached, resets next wave","instala na":"installs on","item lendário único (máx. 1)":"unique legendary item (max 1)","item do jogador":"player item","Comprar por":"Buy for","Guarda a passagem do cenário. Investe, chama reforços. Só sai de cena morto.":"Guards the way through the area. Charges and calls reinforcements. It only leaves when dead.","Guarda a passagem do cenário. Investe, chama reforços e cospe ácido. Só sai de cena morto.":"Guards the way through the area. Charges, calls reinforcements and spits acid. It only leaves when dead.","Absorve até 50 de dano antes do PV. Desgasta a cada golpe e quebra quando acaba.":"Absorbs up to 50 damage before your HP. Wears down with every hit and breaks when it runs out.","Trevo Dourado: drop garantido!":"Golden Clover: guaranteed drop!","Recompensas guardadas entraram na partida.":"Saved rewards have entered the run.","Veio com munição. Já está num slot de troca rápida: toque no slot para equipar. Upe aqui na aba Armas.":"It came with ammo. It is already in a quick-swap slot: tap the slot to equip it. Upgrade it here in the Weapons tab.","Veio com munição. Equipe pelo Inventário. Upe aqui na aba Armas.":"It came with ammo. Equip it from the Inventory. Upgrade it here in the Weapons tab.","Onda bônus":"Bonus wave","pontos e moedas em dobro":"double points and coins","alguém se aproxima da neblina...":"someone is approaching from the fog...","o Trevo Dourado brilha: alguém se aproxima da neblina...":"the Golden Clover glows: someone is approaching from the fog...","guarda a passagem":"guards the way through","dentro":"inside","PV intacto":"HP untouched","Arraste cada botão para onde preferir. Este arranjo vale para o celular deitado; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone sideways; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Arraste cada botão para onde preferir. Este arranjo vale para o celular em pé; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone upright; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Importar substitui o progresso atual deste aparelho, incluindo checkpoint, missões, bestiário, estatísticas, capítulos da história, almas, melhorias permanentes e configurações.":"Importing replaces this device's current progress, including checkpoint, missions, bestiary, statistics, story chapters, souls, permanent upgrades and settings.","Assistência de mira":"Aim assist","Ligada":"On","Desligada":"Off","Com a mira perto de um zumbi, a câmera acompanha um pouco o movimento dele, sem travar a mira nele. Arrastar rápido para o outro lado cancela na hora. Fica salvo neste aparelho.":"With your crosshair near a zombie, the camera follows its movement a little, without locking onto it. Dragging fast the other way cancels it at once. Saved on this device."};
   var ZN_PROSE_EN = {"1":"On PC: while playing, the mouse is captured for aiming. <b>WASD</b> moves, <b>click</b> shoots, <b>E</b> shop, <b>I</b> inventory, <b>F</b> fullscreen, <b>Esc</b> pauses and releases the mouse.","2":"From the cemetery to the Moon: every <b>5 waves</b> the area changes, a new zombie appears and a <b>boss</b> guards the way through. You start with just a <b>knife</b>. Die, and you lose everything and start over, but every <b>10 waves</b> a checkpoint saves your progress. The story opens in <b>chapters</b> as you advance: reread them anytime under <b>Story</b> in the menu.","3":"<b>Drag your finger</b> to turn the camera <b>360 degrees</b>: look behind you, to the sides and back, with no limit. The crosshair stays at the center of the screen and the world turns around it. Dragging works starting anywhere on the screen, even over the buttons; only <b>FIRE</b> and the <b>medkit</b> have their own gesture. Tap <b>FIRE</b> to shoot; <b>hold FIRE (or SWING with the knife and axe) and drag your finger from it</b> and the camera turns with you without stopping your fire, so you can switch targets mid-burst. Lift your finger and you stop shooting. Body shots wound; a head shot is a <b>headshot</b>, with triple damage and bonus points. Every shot or swing that lands has a <b>5% critical chance</b>, with double damage and a golden number. A critical headshot <b>explodes the head</b> of a common zombie and kills it instantly; on a boss it only deals the double damage with a strong effect. Drag down to lower your aim until you can see <b>the ground and a zombie right at your feet</b>. <b>Aim sensitivity</b> lives in Settings and also in the pause menu. Turning the phone sideways works on any device: the game adapts to <b>landscape mode</b> and to the size and density of the screen, with the joystick and FIRE in the corners and the <b>same field of view</b> upright or sideways, with no exaggerated zoom.","4":"The <b>joystick</b> in the bottom-left corner moves your character freely, <b>relative to where you are looking</b>: up is forward, down is backward and sideways is strafe, with one finger while another turns the camera and another shoots. Every area has a <b>place you can enter</b> through its door, like the cemetery cottage and the roadside gas station, with a furnished interior. <b>Fences, gas pumps, cars, trees, tombstones and walls are solid</b>: you bump into them and slide, and zombies also go around them and come through the door after you. Hiding inside is not safe forever: some zombies <b>climb through the side windows</b>, break the glass and drop inside, while the rest keep coming through the door. <b>Dogs and bosses do not use the window</b>, only the door. Listen to the glass and wood to tell which side they are coming from. You can <b>run away on foot</b> from one that is already on you, but <b>dogs and runners still catch up</b>. A nearby zombie outside your field of view shows as a <b>small red arrow at the edge of the screen</b>, pointing to where it is coming from.","5":"Each type makes its own sound: the <b>dog growls like a beast in the distance</b> before entering, the <b>camouflaged one gurgles</b> when it appears up close, the <b>runner</b> growls short and fast, the <b>mutant</b> growls deep with echo, the <b>armored one</b> and the <b>brute</b> have deep monster voices, the <b>alien</b> uses that shrill voice and each <b>boss</b> roars deeper than the last. The area's sound changes too, all the way to the silence of the Moon, where only your breathing can be heard.","6":"Before charging, summoning reinforcements or spitting acid, the boss <b>warns you for about 1 second</b>: it crouches, roars and its eyes glow. <b>Move away with the joystick</b> to dodge or land a <b>headshot</b> to interrupt it. If you stay where you were, the special attack hurts more than a regular bite.","7":"You have <b>100 HP</b>. A zombie that reaches you stays in front of you, biting and draining HP until you drop it. The <b>vest</b> absorbs damage until it breaks, and the <b>medkit</b> heals, at most 2 per wave. You can use the kit <b>with another finger, without letting go of anything</b>: while holding <b>FIRE</b>, while moving with the <b>joystick</b> or while dragging your <b>aim</b>. It applies the moment you tap, without pausing the game.","8":"Consecutive kills raise your <b>combo</b> and multiply your points. The combo <b>does not drop during the transition between waves</b> and comes back with breathing room in the new wave, giving you time to drop the first zombie without breaking the streak. Zombies drop <b>coins</b> and, sometimes, <b>ammo</b> collected instantly. Ammo is limited and the shop sells at most <b>3 packs per wave</b>: the <b>first waves pay far more coins</b> per zombie and clearing a wave earns a <b>coin bonus</b>: you can leave the first wave with the <b>pistol</b> or with a <b>medkit</b>, but not comfortably with both, and the next weapons still require saving up over several waves. Inside each area's enterable place there is an <b>ammo box</b>: walk up close to collect it, and it reappears every new wave.","9":"With the <b>knife</b>, repeated swings tire you out: no stamina, no swing. Stop for a moment to recover before swinging again. From <b>wave 4</b> on, the knife cannot drop a full-health zombie in a single swing. Knife and axe hit zombies up to <b>2.45 m</b> away, right in front of you: just before they can bite. Take too long and they push in and bite.","10":"Above the ammo sits the box with <b>two slots</b>: tap a slot to swap weapons instantly, without opening the inventory. Choose your favorite slots in the <b>Inventory</b>.","11":"Between waves, <b>events</b> may appear, a <b>mysterious merchant</b> with a rare item and, rarely, a <b>wave of zombie dogs only</b>. Stay alert: not every visit is good news.","12":"Every <b>defeated boss</b> drops <b>souls</b>, and souls are never lost when you die: they stay saved between runs. In the menu, under <b>Souls</b>, you spend souls on upgrades that last forever: <b>max health, damage, rare drop luck, coins and stamina</b>, each with 5 levels and rising cost. Later bosses drop more souls. Replaying a wave from the checkpoint does not drop souls again, just like rare drops.","13":"Every area has <b>red fuel barrels</b> and, in some, <b>tanks</b> with a hazard stripe. <b>Shoot them</b> to make them explode: the fire hurts every zombie nearby, pushes the horde back and can set off another barrel beside it in a chain. Too close, and the explosion <b>hurts you too</b>, and knifing or axing a barrel is suicide. They come back whole every new wave. A wall between you and the explosion protects you.","14":"Shop, inventory and menu <b>pause the zombies and the combo</b>. Use them freely to buy, swap weapons or catch your breath.","15":"Connect the controller to your phone or PC and press a button so the game recognizes it. <b>Left stick</b> moves, <b>right stick</b> aims, <b>right trigger (RT) or right shoulder button (RB)</b> shoots or swings, hold to keep going. <b>X</b> (or Square) reloads, <b>Y</b> (or Triangle) uses a medkit, <b>B</b> (or Circle) uses a bomb, <b>LB or LT</b> swaps weapon slots and the <b>left and right arrows</b> go straight to slot 1 or 2. <b>Up arrow</b> opens the shop, <b>down arrow or Select</b> opens the inventory and <b>Start</b> pauses and resumes. In menus, <b>A</b> (or PlayStation X) confirms and <b>B</b> goes back.","16":"If your phone struggles, lower the <b>graphics quality</b> in Settings: Medium eases the fog and light veils, Low turns off the heavy effects while keeping the game readable. In Settings you can also choose the screen <b>orientation</b> (landscape, portrait or hybrid rotating freely), <b>customize the HUD</b> by dragging the buttons wherever you like (one layout upright and another sideways, with the current one as default), and <b>export your progress</b> to a file and <b>import</b> it on another device or browser, with checkpoint, missions, bestiary, statistics, title, story chapters, souls, permanent upgrades and settings.","17":"When you enter the game, <b>click the screen</b> to capture the mouse: it disappears and movement aims 360 degrees, like in an FPS. <b>Left button</b> shoots or swings, hold to keep going; <b>Space</b> also shoots. <b>WASD or arrow keys</b> move relative to where you look. <b>R</b> reloads, <b>1 and 2</b> swap to the matching weapon slot, <b>Q</b> uses a medkit, <b>G</b> uses a bomb, <b>E</b> (or <b>B</b> or <b>L</b>) opens the shop, <b>I</b> or <b>Tab</b> opens the inventory, <b>M</b> opens missions, <b>P</b> pauses and <b>F</b> toggles fullscreen. <b>Esc</b> releases the mouse and pauses; in menus the mouse returns to normal for clicking, and back in game it is captured again. If the browser will not capture it, drag with the mouse to aim and hold the click to shoot."};
   var ZN_EN_UPPER = {};
   Object.keys(ZN_EN).forEach(function (k) {
@@ -2695,8 +2711,8 @@ white-space: nowrap;
     var kids = node.childNodes;
     for (var i = 0; i < kids.length; i++) znProcessNode(kids[i]);
   }
-  // texto original em português de um elemento (para o save da partida
-  // não gravar banner/toast já traduzido)
+  // texto original em português de um elemento (para rotular
+  // tópicos das configurações sem depender do idioma atual)
   function znOrigTextOf(el) {
     if (!el) return "";
     var out = "";
@@ -3383,10 +3399,10 @@ white-space: nowrap;
   // fronteira (no infinito ela começa em 50, pois as ondas internas
   // começam em 51, e segue monotônica entre os blocos de 50 ondas).
   var rareDropFrontier = 0, rareDropsThisWave = true;
-  var bossWaveNoDamage = true, statsSaveT = 0, slipVelX = 0, slipVelY = 0;
+  var bossWaveNoDamage = true, slipVelX = 0, slipVelY = 0;
   var bloodDecals = [], resourceWarns = [];
   var paused = false, panelOpen = null;
-  // Partida retomada volta pausada; o primeiro toque fora de um
+  // Partida pausada ao sair do jogo: o primeiro toque fora de um
   // controle do menu de pausa retoma o jogo (ver hidePanel).
   var restoredAwaitingTap = false;
   // Girar o aparelho pausa a partida durante a transição e retoma
@@ -3425,6 +3441,7 @@ white-space: nowrap;
   var lastBiteT = -10; // ritmo global das mordidas: vários zumbis em cima não derretem o PV de uma vez
   var sfxVol = 0.9, musicVol = 0.55;
   var aimSensitivity = 1; // 1 = arrasto como sempre foi; salvo nas configurações
+  var aimAssist = true; // assistência de mira discreta; salvo nas configurações
   var padSensitivity = 1; // sensibilidade própria do gamepad: mira e movimento
   // Qualidade gráfica: alto é o visual completo; médio reduz névoa e
   // véus; baixo desliga os efeitos caros (gradientes por zumbi, sombra
@@ -3653,7 +3670,6 @@ white-space: nowrap;
     ensureAudio();
     playClick(1000, 0, 0.3);
     updateHUD();
-    saveRunSessionNow(false);
   }
   function toggleSlotFavorite(id) {
     if (!owned[id]) return;
@@ -3668,7 +3684,6 @@ white-space: nowrap;
     playClick(1500, 0, 0.25);
     renderInventory();
     updateHUD();
-    saveRunSessionNow(false);
   }
   function freshWeaponState() {
     owned = { knife: true }; equipped = "knife";
@@ -3695,6 +3710,7 @@ white-space: nowrap;
         sorte: soulLevel("sorte"), moedas: soulLevel("moedas"),
         folego: soulLevel("folego") },
       aimSensitivity: aimSensitivity, padSensitivity: padSensitivity,
+      aimAssist: aimAssist,
       sfxVol: sfxVol, musicVol: musicVol,
       graphicsQuality: graphicsQuality,
       orientationMode: orientationMode,
@@ -3728,6 +3744,8 @@ white-space: nowrap;
       if (typeof d.padSensitivity === "number" && isFinite(d.padSensitivity)) {
         padSensitivity = Math.max(0.5, Math.min(1.8, d.padSensitivity));
       }
+      // save de antes da assistência: padrão ligada
+      aimAssist = d.aimAssist !== false;
       if (typeof d.sfxVol === "number" && isFinite(d.sfxVol)) {
         sfxVol = Math.max(0, Math.min(1, d.sfxVol));
       }
@@ -3867,7 +3885,6 @@ white-space: nowrap;
     });
     if (changed) {
       savePersistent(); refreshTitle(); updateHUD();
-      if (state === "playing") saveRunSessionNow(false);
     }
   }
 
@@ -4174,7 +4191,6 @@ white-space: nowrap;
     merchantOffer = makeStatusOffer(true);
     if (!merchantOffer) {
       merchantOffer = null;
-      saveRunSessionNow(false);
       return;
     }
     paused = true;
@@ -4185,7 +4201,6 @@ white-space: nowrap;
     playClick(900, 0, 0.3);
     tone(440, 0.3, "triangle", 0.16, 330);
     // a oferta nasce uma vez só: fechar e reabrir mostra a mesma
-    saveRunSessionNow(false);
   }
   function closeMerchant() {
     merchantOverlay.classList.add("hidden");
@@ -4194,24 +4209,17 @@ white-space: nowrap;
     updateHUD();
     startMusic();
     updateAmbience();
-    saveRunSessionNow(false);
     requestPointerLockForGame();
   }
   function buyMerchant() {
     if (!merchantOffer) return;
     var price = offerPrice(merchantOffer);
     if (coins < price) return;
-    beginRunSessionBatch();
-    try {
-      coins -= price;
-      var offer = merchantOffer;
-      closeMerchant();
-      grantStatusItem(offer, "Mercador misterioso");
-      playBuy();
-      saveRunSessionNow(false);
-    } finally {
-      endRunSessionBatch();
-    }
+    coins -= price;
+    var offer = merchantOffer;
+    closeMerchant();
+    grantStatusItem(offer, "Mercador misterioso");
+    playBuy();
   }
 
   /* ---------------- Kit médico ----------------
@@ -4236,7 +4244,6 @@ white-space: nowrap;
     tone(660, 0.2, "triangle", 0.2);
     tone(880, 0.26, "triangle", 0.2, null, 0.1);
     updateHUD();
-    saveRunSessionNow(false);
     return true;
   }
 
@@ -4986,7 +4993,6 @@ white-space: nowrap;
       invOverlay.classList.add("hidden");
       pauseOverlay.classList.remove("hidden");
       canvasDirty = true;
-      saveRunSessionNow(false);
     }
   }
   document.addEventListener("visibilitychange", function () {
@@ -5670,23 +5676,7 @@ white-space: nowrap;
      resolução interna desce um degrau de cada vez (sem mudar tamanho
      nem posição de nada na tela) até o movimento ficar liso; com
      folga, ela volta a subir até o teto da qualidade escolhida. */
-  /* A última escala que o aparelho sustentou fica lembrada entre
-     sessões (chave própria, fora do save): quem já desceu para
-     manter o ritmo não reabre no teto para cair de novo na
-     primeira onda. Com folga, adaptRenderScale sobe de volta. */
-  var RENDER_SCALE_KEY = "noite-dos-zumbis-render-scale-v1";
-  var renderScale = 1; // 0.45..1 sobre o teto da qualidade
-  try {
-    var savedScale = parseFloat(localStorage.getItem(RENDER_SCALE_KEY));
-    if (isFinite(savedScale)) {
-      renderScale = Math.max(0.45, Math.min(1, savedScale));
-    }
-  } catch (e) { /* sem armazenamento: abre no teto, como antes */ }
-  function rememberRenderScale() {
-    try {
-      localStorage.setItem(RENDER_SCALE_KEY, renderScale.toFixed(2));
-    } catch (e) { /* idem: a escala vale só nesta sessão */ }
-  }
+  var renderScale = 1; // 0.6..1 sobre o teto da qualidade
   var frameMsAvg = 16.7, workMsAvg = 8, frameSamples = 0, scaleCooldownT = 0;
   var canvasDirty = true; // cena pausada só redesenha quando isto acende
   /* Layout universal: --ui escala HUD e botões para caber na área
@@ -5957,7 +5947,6 @@ white-space: nowrap;
     orientPauseTimer = setTimeout(endOrientPause, wait);
   }
   function onOrientationFlip() {
-    if (state === "playing" && !playerDead) saveRunSessionNow(true);
     if (state !== "playing" || paused || playerDead || pcMode || hudEditing) return;
     if (!orientPaused) {
       orientPaused = true;
@@ -6040,7 +6029,6 @@ white-space: nowrap;
     viewOffY = clamp(viewOffY, 0, Math.max(0, winH - H));
     var isLandscapeNow = W > H;
     if (lastOrientLandscape !== null && isLandscapeNow !== lastOrientLandscape) {
-      if (state === "playing" && !playerDead) saveRunSessionNow(true);
       onOrientationFlip();
     }
     lastOrientLandscape = isLandscapeNow;
@@ -6119,19 +6107,15 @@ white-space: nowrap;
     // atualizar+desenhar passa do orçamento; sobe pelo trabalho
     // (numa tela de 60 Hz o intervalo entre quadros é sempre
     // ~16,7 ms, então ele sozinho nunca autorizaria subir de volta).
-    if ((frameMsAvg > 19.5 || workMsAvg > 13) && renderScale > 0.45) {
-      renderScale = Math.max(0.45, renderScale - 0.18);
-      scaleCooldownT = 0.8;
+    if ((frameMsAvg > 19.5 || workMsAvg > 13) && renderScale > 0.6) {
+      renderScale = Math.max(0.6, renderScale - 0.12);
+      scaleCooldownT = 1.6;
       frameSamples = 0;
-      frameMsAvg = 16.7; workMsAvg = 8;
-      rememberRenderScale();
       resize();
     } else if (workMsAvg < 7.5 && frameMsAvg < 18.5 && renderScale < 1) {
       renderScale = Math.min(1, renderScale + 0.08);
       scaleCooldownT = 2.5;
       frameSamples = 0;
-      frameMsAvg = 16.7; workMsAvg = 8;
-      rememberRenderScale();
       resize();
     }
   }
@@ -6234,6 +6218,26 @@ white-space: nowrap;
   // altura dos olhos: olhando reto ele cruza o centro da tela, e
   // girar o olhar desloca o horizonte pelo mesmo focal da projeção.
   function pitchAngle() { return -effAimY * 0.78; }
+  // Olhar efetivo: no menu a câmera passeia devagar; jogando, é o
+  // yaw do arrasto com uma respiração mínima e o balanço da chuva.
+  // A assistência de mira chama de novo depois de acompanhar o
+  // zumbi, para o quadro já sair com a câmera no lugar novo.
+  function refreshEffectiveLook() {
+    if (state === "menu") {
+      effYaw = Math.sin(timeNow * 0.12) * 0.55;
+    } else {
+      effYaw = yaw + Math.sin(timeNow * 0.55) * 0.0035;
+      if (isRain() && state === "playing") {
+        effYaw += Math.sin(timeNow * 2.3) * 0.013 + Math.sin(timeNow * 5.7) * 0.005;
+      }
+    }
+    effAimX = Math.sin(effYaw);
+    effAimY = aimY + Math.sin(timeNow * 0.8 + 1.3) *
+      (state === "menu" ? 0.0275 : 0.0019);
+    if (isRain() && state === "playing") {
+      effAimY += Math.sin(timeNow * 3.1 + 0.7) * 0.009;
+    }
+  }
   var horizonMemo = { aim: null, shake: 0, bob: 0, w: 0, h: 0, value: 0 };
   function horizonY() {
     if (horizonMemo.aim === effAimY && horizonMemo.shake === shakeY &&
@@ -6441,7 +6445,6 @@ white-space: nowrap;
       pendingBonusToast = 0;
       showToast("Bônus de missões: +" + bonusCoins + " moedas<small>Recompensas guardadas entraram na partida.</small>", "#8fe3c0");
     }
-    if (accelerate && state === "playing") saveRunSessionNow(false);
   }
 
   /* ---------------- Zumbis ---------------- */
@@ -7432,6 +7435,110 @@ white-space: nowrap;
     return null;
   }
 
+
+  /* Assistência de mira discreta: com a mira perto de um zumbi
+     visível (cone curto ao redor do centro da tela), a câmera
+     acompanha uma fração do movimento dele, sem travar nem puxar
+     a mira para o centro sozinha: zumbi parado não move a câmera.
+     Chefe acompanha menos. Arrastar rápido na direção contrária
+     cancela o acompanhamento na hora, e arrasto muito rápido
+     (troca de alvo) desliga os dois eixos naquele quadro. Não
+     muda dano, hitbox nem headshot: só gira yaw/aimY um pouco,
+     com teto de graus por segundo. */
+  var aimAssistTarget = null, aimAssistHasPrev = false;
+  var aimAssistPrevBearing = 0, aimAssistPrevElev = 0;
+  var aimAssistPlayerVelX = 0, aimAssistPlayerVelY = 0;
+  var aimAssistPlayerVelAt = 0;
+  var aimAssistRateYaw = 0, aimAssistRatePitch = 0; // graus/s do quadro
+  var aimAssistTotalYaw = 0, aimAssistTotalPitch = 0; // graus acumulados
+  function notePlayerAimVelocity(vx, vy) {
+    aimAssistPlayerVelX = vx;
+    aimAssistPlayerVelY = vy;
+    aimAssistPlayerVelAt = performance.now();
+  }
+  function resetAimAssist() {
+    aimAssistTarget = null;
+    aimAssistHasPrev = false;
+    aimAssistRateYaw = 0;
+    aimAssistRatePitch = 0;
+  }
+  function applyAimAssist(dt) {
+    aimAssistRateYaw = 0;
+    aimAssistRatePitch = 0;
+    if (!aimAssist || state !== "playing" || playerDead ||
+        paused || orientPaused || dt <= 0) {
+      resetAimAssist();
+      return false;
+    }
+    // alvo: o zumbi visível mais perto da mira dentro do cone;
+    // o alvo atual tem vantagem, para não trocar por qualquer um
+    var best = null, bestScore = 0.16; // ~9 graus ao redor da mira
+    var f = focal();
+    for (var i = 0; i < zombies.length; i++) {
+      var z = zombies[i];
+      if (z.state !== "alive" || z.decorative) continue;
+      syncZombie(z);
+      if (z.camZ < 0.4) continue;
+      var g = zombieGeometry(z);
+      var score = Math.min(
+        Math.hypot((g.bodyX - W / 2) / f, (g.bodyY - H / 2) / f),
+        Math.hypot((g.headX - W / 2) / f, (g.headY - H / 2) / f));
+      if (z === aimAssistTarget) score *= 0.75;
+      if (score >= bestScore) continue;
+      if (!losClear(px, pz, z.wx, z.wz, true)) continue; // parede no meio
+      best = z;
+      bestScore = score;
+    }
+    if (!best) {
+      resetAimAssist();
+      return false;
+    }
+    var bearing = angleToPoint(best.wx, best.wz);
+    var bodyH = (best.climbH || 0) + ZOMBIE_H * best.sizeMul * 0.42 +
+      (best.type === "alien" ? ZOMBIE_H * best.sizeMul * 0.16 : 0);
+    var elev = Math.atan2(bodyH - EYE_H, Math.max(0.4, best.dist));
+    if (best !== aimAssistTarget || !aimAssistHasPrev) {
+      aimAssistTarget = best;
+      aimAssistPrevBearing = bearing;
+      aimAssistPrevElev = elev;
+      aimAssistHasPrev = true;
+      return false; // primeiro quadro no alvo só ancora, não puxa
+    }
+    var dBearing = wrapAngle(bearing - aimAssistPrevBearing);
+    var dElev = elev - aimAssistPrevElev;
+    aimAssistPrevBearing = bearing;
+    aimAssistPrevElev = elev;
+    // salto grande num quadro é teleporte/spawn, não movimento
+    if (Math.abs(dBearing) > 0.06 || Math.abs(dElev) > 0.06) return false;
+    var strength = best.boss ? 0.12 : 0.25;
+    var wantYaw = dBearing * strength;
+    var wantAimY = (-dElev / 0.78) * strength;
+    var maxYaw = (best.boss ? 0.035 : 0.07) * dt; // até ~4 graus/s
+    var maxAimY = (best.boss ? 0.025 : 0.05) * dt;
+    wantYaw = clamp(wantYaw, -maxYaw, maxYaw);
+    wantAimY = clamp(wantAimY, -maxAimY, maxAimY);
+    // jogador arrastando rápido manda na mira: contra o
+    // acompanhamento cancela o eixo; muito rápido cancela tudo
+    var recent = performance.now() - aimAssistPlayerVelAt < 180;
+    var pvx = (recent ? aimAssistPlayerVelX : 0) + slipVelX;
+    var pvy = (recent ? aimAssistPlayerVelY : 0) + slipVelY;
+    if (Math.abs(pvx) > 1.4 || Math.abs(pvy) > 0.9) {
+      wantYaw = 0;
+      wantAimY = 0;
+    } else {
+      if (pvx * wantYaw < 0 && Math.abs(pvx) > 0.55) wantYaw = 0;
+      if (pvy * wantAimY < 0 && Math.abs(pvy) > 0.35) wantAimY = 0;
+    }
+    if (!wantYaw && !wantAimY) return false;
+    yaw += wantYaw;
+    aimY = clamp(aimY + wantAimY, AIM_Y_MIN, AIM_Y_MAX);
+    aimAssistRateYaw = wantYaw / dt * 180 / Math.PI;
+    aimAssistRatePitch = wantAimY * 0.78 / dt * 180 / Math.PI;
+    aimAssistTotalYaw += Math.abs(wantYaw) * 180 / Math.PI;
+    aimAssistTotalPitch += Math.abs(wantAimY * 0.78) * 180 / Math.PI;
+    return true;
+  }
+
   function isRain() {
     return !!(currentEvent && currentEvent.kind === "rain");
   }
@@ -7611,16 +7718,10 @@ white-space: nowrap;
         Math.round(def.playerDmgMin + (def.playerDmg - def.playerDmgMin) * fp));
     }
     updateHUD();
-    saveRunSessionNow(false);
     return true;
   }
   function explodeExplosive(idx) {
-    beginRunSessionBatch();
-    try {
-      return explodeExplosiveInternal(idx);
-    } finally {
-      endRunSessionBatch();
-    }
+    return explodeExplosiveInternal(idx);
   }
 
   /* ---------------- Effects ---------------- */
@@ -7863,7 +7964,6 @@ white-space: nowrap;
     }
     playClick(1900, 0, 0.22);
     updateHUD();
-    saveRunSessionNow(false);
   }
 
   function rollAmmoDrop(g) {
@@ -8062,9 +8162,6 @@ white-space: nowrap;
       checkMissions();
       if (!headExploded) playSplat(head, true);
       if (navigator.vibrate) navigator.vibrate(headExploded ? [35, 25, 55] : crit ? 42 : head ? 30 : 16);
-      // abate, moedas, drops, alma e mutante dividido já estão no
-      // estado: fechar agora não ressuscita nem rerola nada
-      saveRunSessionNow(false);
       return true;
     }
     if (opts.hitPoints) {
@@ -8077,7 +8174,6 @@ white-space: nowrap;
     }
     playSplat(head, false);
     if (navigator.vibrate) navigator.vibrate(crit ? 34 : 10);
-    saveRunSessionNow(false);
     return false;
   }
 
@@ -8318,14 +8414,7 @@ white-space: nowrap;
     updateHUD();
   }
   function shoot() {
-    beginRunSessionBatch();
-    try {
-      shootInternal();
-    } finally {
-      endRunSessionBatch();
-      // munição ou fôlego gastos e dano causado salvam na hora
-      saveRunSessionNow(false);
-    }
+    shootInternal();
   }
 
   function startReload() {
@@ -8342,7 +8431,6 @@ white-space: nowrap;
     ensureAudio();
     playReload();
     updateHUD();
-    saveRunSessionNow(false);
   }
 
   function useBombInternal() {
@@ -8362,13 +8450,7 @@ white-space: nowrap;
     updateHUD();
   }
   function useBomb() {
-    beginRunSessionBatch();
-    try {
-      useBombInternal();
-    } finally {
-      endRunSessionBatch();
-      saveRunSessionNow(false);
-    }
+    useBombInternal();
   }
 
   /* ---------------- Game flow ---------------- */
@@ -8488,16 +8570,14 @@ white-space: nowrap;
     checkMissions();
     savePersistent();
     updateHUD();
-    saveRunSessionNow(false);
   }
 
-  function snapshotRun(nextWave, forSession) {
+  function snapshotRun(nextWave) {
     syncAmmo();
-    // forSession: o objeto é serializado imediatamente por
-    // captureRunSession, então referências diretas geram o mesmo
-    // JSON sem clonar tudo via stringify+parse a cada gravação.
+    // snapshot do checkpoint: cópia profunda, para a partida seguir
+    // mudando sem mexer no que ficou guardado
     function snap(value) {
-      return forSession ? value : JSON.parse(JSON.stringify(value));
+      return JSON.parse(JSON.stringify(value));
     }
     return {
       wave: nextWave, mode: mode, score: score, coins: coins, totalCoins: totalCoins,
@@ -8537,864 +8617,38 @@ white-space: nowrap;
     savePersistent();
     showToast("Checkpoint salvo!<small>Se morrer, você volta para a onda " + displayWave(nextWave) + " com tudo que tem agora.</small>");
     playDrop();
-    saveRunSessionNow(false);
   }
 
-  /* ---------------- Partida em andamento ----------------
-     Alguns visualizadores de HTML recarregam a página ao girar o
-     celular, então pausar no orientationchange não basta. A partida
-     viva é um único estado, sobrescrito continuamente e também na
-     hora em que algo importa muda: dano, morte, gasto ou ganho de
-     recurso, abate, drop, evento, mercador, compra e troca de onda.
-     Não existe histórico para voltar: cada gravação substitui a
-     anterior, com sequência crescente, e morte, vitória, menu e
-     nova campanha gravam uma lápide mais nova que qualquer estado
-     antigo. A retomada vale só dentro da mesma sessão: girar o
-     celular com o visualizador recarregando a página, ou voltar
-     dos recentes com a página ainda viva ou restaurada, traz a
-     partida exatamente como estava, pausada, sem curar, sem
-     ressuscitar zumbi, sem rerolar drop raro, alma, evento ou
-     oferta do mercador. Fechar o jogo de vez e abrir de novo é
-     abertura fria: cai no menu principal, com checkpoint e
-     progresso salvos, e a partida viva é encerrada sem perder
-     alma, missão, bestiário ou estatística ganhos no caminho.
-     Os canais são redundantes porque o visualizador exportado
-     pode não manter o mesmo armazenamento de uma abertura para
-     outra; na retomada, todos são sincronizados de novo. */
-  var RUN_SESSION_KEY = "noite-dos-zumbis-partida-v1";
-  // Marca de sessão viva: mora no sessionStorage, que sobrevive a
-  // recarregar e a girar na mesma sessão, mas some quando o jogo
-  // é fechado de vez. É ela, junto do estado do histórico e do
-  // tipo de navegação, que separa abertura fria de retomada.
-  var RUN_SESSION_ALIVE_KEY = RUN_SESSION_KEY + "-sessao-viva";
-  var RUN_SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-  var runSessionSeq = 0;
-  var runSessionLastSavedAt = 0;
-  var runSessionLastWriteAt = 0;
-  var runSessionLastHistoryAt = 0;
-  var runSessionBatchDepth = 0;
-  var runSessionBatchDirty = false;
-  var runSessionRestored = false;
-
-  function runSessionClone(value) {
-    return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
-  }
-  function runSessionIsObject(value) {
-    return !!value && typeof value === "object" && !Array.isArray(value);
-  }
-  function runSessionNum(value, fallback, min, max) {
-    var n = typeof value === "number" && isFinite(value) ? value : fallback;
-    if (typeof min === "number") n = Math.max(min, n);
-    if (typeof max === "number") n = Math.min(max, n);
-    return n;
-  }
-  function runSessionInt(value, fallback, min, max) {
-    return Math.floor(runSessionNum(value, fallback, min, max));
-  }
-  function runSessionPlainText(value) {
-    // Texto restaurado nunca volta a virar HTML: tags saem e entidades
-    // de < > não são decodificadas, porque banner/toast da fila são
-    // exibidos pelas funções internas que aceitam marcação.
-    return String(value || "").slice(0, 1000)
-      .replace(/<[^>]*>/g, " ")
-      .replace(/&nbsp;/g, " ")
-      .replace(/&amp;/g, "&")
-      .replace(/\s+/g, " ").trim();
-  }
-  function runSessionColor(value) {
-    return /^#[0-9a-f]{6}$/i.test(value) ? value : "";
-  }
-  function sanitizeRunEvent(ev) {
-    if (!runSessionIsObject(ev)) return null;
-    if (["bonus", "rain", "fog", "dogs"].indexOf(ev.kind) < 0) return null;
-    var out = { kind: ev.kind };
-    if (ev.kind === "bonus") out.type = TYPE_DEFS[ev.type] ? ev.type : "classic";
-    if (ev.guaranteedByClover) out.guaranteedByClover = true;
-    return out;
-  }
-  function sanitizeMerchantOffer(offer) {
-    if (!runSessionIsObject(offer)) return null;
-    if (offer.kind === "clover") {
-      return { kind: "clover", id: "clover", rarity: "lendaria", target: null };
-    }
-    if (!RARITIES[offer.rarity]) return null;
-    if (offer.kind === "player" && PLAYER_ITEMS[offer.id]) {
-      return { kind: "player", id: offer.id, rarity: offer.rarity, target: null };
-    }
-    if (offer.kind === "mod" && WEAPON_MODS[offer.id] &&
-        WEAPONS[offer.target] && offer.target !== "bazooka") {
-      return { kind: "mod", id: offer.id, rarity: offer.rarity, target: offer.target };
-    }
-    return null;
-  }
-  var RUN_ZOMBIE_SKIP = {
-    path: 1, x: 1, baseX: 1, camX: 1, camZ: 1, dist: 1, p: 1,
-    angleDiff: 1, pathTx: 1, pathTz: 1, hitFlash: 1, bloodT: 1,
-    hitT: 1, hitPower: 1, hitDir: 1, headHitT: 1, voiceCd: 1,
-    voiceStage: 1, stepSide: 1, dmgNumT: 1, pendingDmgNum: 1,
-    pendingDmgCrit: 1
-  };
-  function serializeRunZombie(z) {
-    var out = {};
-    Object.keys(z).forEach(function (key) {
-      // derivados da posição/câmera e timers só visuais não entram:
-      // são recalculados ou nascem zerados sem mudar a partida
-      if (RUN_ZOMBIE_SKIP[key]) return;
-      var value = z[key];
-      if (value === null || typeof value === "string" ||
-          typeof value === "boolean" ||
-          (typeof value === "number" && isFinite(value))) {
-        out[key] = value;
-      }
-    });
-    out.decorative = false;
-    return out;
-  }
-  function sanitizeRunZombie(raw) {
-    if (!runSessionIsObject(raw) || !TYPE_DEFS[raw.type]) return null;
-    var def = TYPE_DEFS[raw.type];
-    var z = {
-      type: raw.type, wx: px, wz: pz - WORLD_DIST,
-      path: null, pathIdx: 0, pathT: 0, biteAngle: 0,
-      hp: def.hp, maxHp: def.hp, speed: def.speed, points: def.points,
-      woundSeed: 0, sizeMul: def.size, widthMul: def.width, phase: 0,
-      state: "alive", dieT: 0, attackT: 0, fallDir: 1, seed: 0,
-      skin: def.skin || SKINS[0], shirt: def.shirt || SHIRTS[0],
-      pants: def.pants || PANTS[0], hairStyle: 0, decorative: false,
-      dmg: def.dmg || 14, boss: false, bossName: "",
-      spitCd: 3, dashCd: 2, attackCd: 2.6, attackIdx: 0, mode: "advance",
-      modeT: 0, pendingAttack: null, spitQueue: 0, spitQueueT: 0,
-      telegraphAimX: 0, telegraphAimY: 0, chargeAimX: 0, chargeAimY: 0,
-      telePx: 0, telePz: 0, chargeTx: 0, chargeTz: 0, chargeT: 0,
-      spitTx: 0, spitTz: 0, lastWiggle: 0,
-      atPlayer: false, biting: false, biteCd: 0, biteOffset: 0, biteOffW: 0,
-      windowRoute: false, windowSide: 0, windowState: null, windowT: 0,
-      windowDur: 0, climbH: 0, windowFromX: 0, windowFromZ: 0, windowFromH: 0,
-      windowToX: 0, windowToZ: 0, windowToH: 0, headExploded: false,
-      voicePitch: 1, bossTier: null,
-      earlyBossBuff: false, attackCdMul: 1, chargeBlocked: false, soulsGained: 0,
-      x: 0, baseX: 0, camX: 0, camZ: WORLD_DIST, dist: WORLD_DIST, p: 0,
-      angleDiff: 0, hitFlash: 0, bloodT: 0, hitT: 0, hitPower: 0, hitDir: 1,
-      headHitT: 0, voiceCd: 2, voiceStage: 0, stepSide: 1,
-      dmgNumT: 0, pendingDmgNum: 0, pendingDmgCrit: false
-    };
-    Object.keys(z).forEach(function (key) {
-      if (raw[key] === undefined) return;
-      if (typeof z[key] === "number") z[key] = runSessionNum(raw[key], z[key]);
-      else if (typeof z[key] === "boolean") z[key] = !!raw[key];
-      else if (typeof z[key] === "string") z[key] = String(raw[key]).slice(0, 80);
-    });
-    z.type = raw.type;
-    z.state = raw.state === "dying" ? "dying" : "alive";
-    z.mode = ["advance", "telegraph", "charge"].indexOf(raw.mode) >= 0
-      ? raw.mode : "advance";
-    z.pendingAttack = z.mode === "telegraph" &&
-      ["charge", "summon", "spit"].indexOf(raw.pendingAttack) >= 0
-      ? raw.pendingAttack : null;
-    z.windowState = ["approach", "climb", "traverse", "fall", "land"]
-      .indexOf(raw.windowState) >= 0 ? raw.windowState : null;
-    z.decorative = false;
-    z.path = null; z.pathIdx = 0;
-    z.wx = clamp(z.wx, -30, 30);
-    z.wz = clamp(z.wz, -40, 30);
-    z.maxHp = Math.max(1, z.maxHp);
-    z.hp = clamp(z.hp, 0, z.maxHp);
-    if (z.state === "alive" && z.hp <= 0) z.state = "dying";
-    z.speed = clamp(z.speed, 0, 0.5);
-    z.sizeMul = clamp(z.sizeMul, 0.2, 3);
-    z.widthMul = clamp(z.widthMul, 0.2, 3);
-    z.dmg = clamp(z.dmg, 0, 500);
-    z.points = clamp(z.points, 0, 100000);
-    z.hairStyle = runSessionInt(z.hairStyle, 0, 0, 2);
-    z.fallDir = z.fallDir < 0 ? -1 : 1;
-    z.attackIdx = runSessionInt(z.attackIdx, 0, 0, 100000);
-    z.spitQueue = runSessionInt(z.spitQueue, 0, 0, 20);
-    z.windowSide = z.windowSide < 0 ? -1 : (z.windowSide > 0 ? 1 : 0);
-    z.soulsGained = runSessionInt(z.soulsGained, 0, 0, 100);
-    ["dieT", "attackT", "spitCd", "dashCd", "attackCd", "modeT",
-     "spitQueueT", "chargeT", "biteCd", "windowT", "windowDur", "climbH",
-     "pathT"].forEach(function (key) { z[key] = clamp(z[key], 0, 100); });
-    if (!/^#[0-9a-f]{6}$/i.test(z.skin)) z.skin = def.skin || SKINS[0];
-    if (!/^#[0-9a-f]{6}$/i.test(z.shirt)) z.shirt = def.shirt || SHIRTS[0];
-    if (!/^#[0-9a-f]{6}$/i.test(z.pants)) z.pants = def.pants || PANTS[0];
-    if (!z.boss) {
-      z.bossName = "";
-      z.bossTier = null;
-      z.mode = "advance";
-      z.pendingAttack = null;
-    } else {
-      z.bossTier = runSessionInt(raw.bossTier, 0, 0, 1000);
-    }
-    syncZombie(z);
-    return z;
-  }
-  function sanitizeRunArray(raw, limit, fn) {
-    if (!Array.isArray(raw)) return [];
-    var out = [];
-    raw.slice(0, limit).forEach(function (item) {
-      var value = fn(item);
-      if (value) out.push(value);
-    });
-    return out;
-  }
-  function captureRunSession() {
-    if (state !== "playing" || playerDead || hp <= 0 || pendingEndT >= 0) {
-      return null;
-    }
-    syncAmmo();
-    var run = snapshotRun(wave, true);
-    run.combo = combo;
-    run.comboT = comboT;
-    run.scenarioIdx = scenarioIdx;
-    run.totalThisWave = totalThisWave;
-    run.toSpawn = toSpawn;
-    run.bigSpawnedThisWave = bigSpawnedThisWave;
-    run.spawnTimer = spawnTimer;
-    run.intermissionT = intermissionT;
-    run.bossPending = bossPending;
-    run.bossSpawnT = bossSpawnT;
-    run.bossWaveNoDamage = bossWaveNoDamage;
-    run.spitterWarned = spitterWarned;
-    run.currentEvent = sanitizeRunEvent(currentEvent);
-    run.pendingEvent = sanitizeRunEvent(pendingEvent);
-    run.merchantOffer = sanitizeMerchantOffer(merchantOffer);
-    run.panelOpen = ["shop", "inv", "pause", "merchant"].indexOf(panelOpen) >= 0
-      ? panelOpen : null;
-    run.shopTab = shopTab === "weapons" ? "weapons" : "items";
-    run.medkitUsedThisWave = medkitUsedThisWave;
-    run.ammoBoughtThisWave = ammoBoughtThisWave;
-    run.ammoCrateTaken = ammoCrateTaken;
-    run.windowBroken = windowBroken;
-    run.windowRouteCounter = windowRouteCounter;
-    run.rareDropsThisWave = rareDropsThisWave;
-    run.stamina = stamina;
-    run.staminaDelayT = staminaDelayT;
-    run.aimY = aimY;
-    run.effYaw = effYaw;
-    run.ammo = ammo;
-    run.reloading = reloading;
-    run.reloadT = reloadT;
-    run.pendingReload = pendingReload;
-    run.fireCooldown = fireCooldown;
-    run.meleeSwing = meleeSwing;
-    run.meleeSwingDecay = meleeSwingDecay;
-    run.swapT = swapT;
-    run.swapTarget = swapTarget;
-    run.swapSwitched = swapSwitched;
-    run.timeNow = timeNow;
-    run.groanTimer = groanTimer;
-    run.lastBiteT = lastBiteT;
-    run.slipVelX = slipVelX;
-    run.slipVelY = slipVelY;
-    run.bobPhase = bobPhase;
-    run.placeLabel = placeLabelShown;
-    run.bannerT = bannerT;
-    run.bannerQueue = bannerQueue.map(function (item) {
-      return [runSessionPlainText(item[0]), item[1], item[2]];
-    });
-    run.banner = waveBanner.classList.contains("show")
-      ? { title: znOrigTextOf(bannerTitle), sub: znOrigTextOf(bannerSub) } : null;
-    run.storyIntroT = storyIntroT;
-    run.pendingStoryIntro = pendingStoryIntro;
-    run.pendingBonusToast = pendingBonusToast;
-    run.bossIntroT = bossIntroT;
-    run.bossIntro = bossIntroEl.classList.contains("show")
-      ? { name: znOrigTextOf(bossIntroNameEl), sub: znOrigTextOf(bossIntroSubEl) }
-      : null;
-    run.toastT = toastT;
-    run.toast = toastEl.classList.contains("show")
-      ? { html: znOrigTextOf(toastEl), color: toastEl.style.color,
-          borderColor: toastEl.style.borderColor }
-      : null;
-    run.toastQueue = toastQueue.map(function (item) {
-      return [runSessionPlainText(item[0]), item[1]];
-    });
-    run.explosivesAlive = explosivesAlive.slice();
-    run.pendingExplosions = pendingExplosions;
-    run.explosionFx = explosionFx;
-    run.scorchDecals = scorchDecals;
-    run.bloodDecals = bloodDecals;
-    run.acid = acid;
-    var liveZombies = zombies.filter(function (z) { return !z.decorative; });
-    run.zombies = liveZombies.map(serializeRunZombie);
-    run.bossIndex = bossRef ? liveZombies.indexOf(bossRef) : -1;
-    // Progresso permanente junto, só para não perder alma, missão,
-    // bestiário ou estatística ganhos instantes antes do fechamento.
-    // Checkpoint e configurações continuam no save de sempre.
-    run.progress = {
-      stats: stats,
-      missionsDone: missionsDone,
-      bankCoins: bankCoins,
-      bestiary: bestiary,
-      souls: souls,
-      soulUpgrades: soulUpgrades,
-      campaignDone: campaignDone,
-      record: record,
-      storyUnlocked: storyUnlocked
-    };
-    return run;
-  }
-  function nextRunSessionStamp() {
-    var savedAt = Math.max(Date.now(), runSessionLastSavedAt + 1);
-    runSessionLastSavedAt = savedAt;
-    runSessionSeq++;
-    return { seq: runSessionSeq, savedAt: savedAt };
-  }
-  function writeRunSessionRecord(record, forceHistory) {
-    var raw;
-    try { raw = JSON.stringify(record); } catch (e) { return false; }
-    var stored = false;
-    try { localStorage.setItem(RUN_SESSION_KEY, raw); stored = true; } catch (e) {}
-    try { sessionStorage.setItem(RUN_SESSION_KEY, raw); stored = true; } catch (e) {}
-    var now = Date.now();
-    if (forceHistory || !stored || now - runSessionLastHistoryAt >= 2000) {
-      try {
-        var prev = null;
-        try { prev = window.history.state; } catch (e) {}
-        var wrapper = { __zombieNightmareRun: raw };
-        if (prev && typeof prev === "object" && prev.__zombieNightmarePrev) {
-          wrapper.__zombieNightmarePrev = prev.__zombieNightmarePrev;
-        } else if (prev && typeof prev === "object" &&
-                   !prev.__zombieNightmareRun) {
-          wrapper.__zombieNightmarePrev = prev;
-        }
-        window.history.replaceState(wrapper, "");
-        runSessionLastHistoryAt = now;
-        stored = true;
-      } catch (e) {}
-    }
-    runSessionLastWriteAt = now;
-    return stored;
-  }
-  function saveRunSessionNow(forceHistory) {
-    if (runSessionBatchDepth > 0) {
-      runSessionBatchDirty = true;
-      return false;
-    }
-    var run = captureRunSession();
-    if (!run) return false;
-    var stamp = nextRunSessionStamp();
-    return writeRunSessionRecord({
-      v: 1, kind: "run", seq: stamp.seq, savedAt: stamp.savedAt, run: run
-    }, !!forceHistory);
-  }
-  function maybeSaveRunSession(now) {
-    if (state !== "playing" || playerDead) return;
-    if (now - runSessionLastWriteAt >= (paused ? 1000 : 900)) {
-      saveRunSessionNow(false);
-    }
-  }
-  function beginRunSessionBatch() { runSessionBatchDepth++; }
-  function endRunSessionBatch() {
-    if (runSessionBatchDepth > 0) runSessionBatchDepth--;
-    if (!runSessionBatchDepth && runSessionBatchDirty) {
-      runSessionBatchDirty = false;
-      saveRunSessionNow(false);
-    }
-  }
-  function clearRunSession() {
-    runSessionBatchDirty = false;
-    var stamp = nextRunSessionStamp();
-    writeRunSessionRecord({
-      v: 1, kind: "cleared", seq: stamp.seq, savedAt: stamp.savedAt
-    }, true);
-  }
-  function parseRunSessionRecord(raw) {
-    if (!raw || typeof raw !== "string" || raw.length > 2000000) return null;
-    var record = null;
-    try { record = JSON.parse(raw); } catch (e) { return null; }
-    if (!runSessionIsObject(record) || record.v !== 1 ||
-        (record.kind !== "run" && record.kind !== "cleared")) return null;
-    if (typeof record.savedAt !== "number" || !isFinite(record.savedAt) ||
-        record.savedAt > Date.now() + 5 * 60 * 1000) return null;
-    record.seq = runSessionInt(record.seq, 0, 0, 9007199254740991);
-    if (record.kind === "run" && !runSessionIsObject(record.run)) return null;
-    return record;
-  }
-  function readRunSessionRecord() {
-    var candidates = [];
-    function add(raw) {
-      var record = parseRunSessionRecord(raw);
-      if (record) candidates.push(record);
-    }
-    try { add(localStorage.getItem(RUN_SESSION_KEY)); } catch (e) {}
-    try { add(sessionStorage.getItem(RUN_SESSION_KEY)); } catch (e) {}
+  /* Sem autosave da partida viva: nada da partida em andamento é
+     gravado durante o gameplay, nem por tempo nem por evento.
+     O que continua salvo é o checkpoint a cada 10 ondas e o
+     progresso permanente nos momentos manuais dele (fim de onda,
+     conclusão de missão, alma de boss, compra de melhoria,
+     troca de configuração, idioma, HUD, exportar/importar).
+     Girar o celular no aplicativo não recarrega a página e a
+     partida segue do mesmo ponto; recarregar no navegador volta
+     ao menu principal, com o checkpoint no botão Continuar,
+     igual a fechar e abrir de novo. Registros do autosave antigo
+     são apagados uma única vez na abertura, para nenhum estado
+     velho voltar por cima do checkpoint. */
+  function clearLegacyRunSession() {
+    var key = "noite-dos-zumbis-partida-v1";
+    try { localStorage.removeItem(key); } catch (e) {}
+    try { localStorage.removeItem("noite-dos-zumbis-render-scale-v1"); }
+    catch (e) {}
+    try {
+      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key + "-sessao-viva");
+    } catch (e) {}
     try {
       var hs = window.history.state;
-      if (hs && typeof hs.__zombieNightmareRun === "string") {
-        add(hs.__zombieNightmareRun);
+      if (hs && typeof hs === "object" &&
+          typeof hs.__zombieNightmareRun === "string") {
+        window.history.replaceState(
+          hs.__zombieNightmarePrev || null, "");
       }
     } catch (e) {}
-    candidates.sort(function (a, b) {
-      return (b.seq - a.seq) || (b.savedAt - a.savedAt);
-    });
-    return candidates[0] || null;
   }
-  function restoreRunProgress(progress) {
-    if (!runSessionIsObject(progress)) return;
-    if (runSessionIsObject(progress.stats)) {
-      Object.keys(stats).forEach(function (key) {
-        var value = progress.stats[key];
-        if (typeof stats[key] === "boolean") stats[key] = !!stats[key] || !!value;
-        else if (typeof value === "number" && isFinite(value)) {
-          stats[key] = Math.max(stats[key] || 0, value);
-        }
-      });
-      stats.maxWave = Math.max(stats.maxWave || 0, stats.bestWave || 0,
-        stats.endlessBest || 0);
-    }
-    if (runSessionIsObject(progress.missionsDone)) {
-      Object.keys(progress.missionsDone).forEach(function (key) {
-        if (progress.missionsDone[key]) missionsDone[key] = true;
-      });
-    }
-    if (runSessionIsObject(progress.bestiary)) {
-      Object.keys(progress.bestiary).forEach(function (key) {
-        if (progress.bestiary[key]) bestiary[key] = true;
-      });
-    }
-    bankCoins = Math.max(bankCoins || 0,
-      runSessionInt(progress.bankCoins, 0, 0, 100000000));
-    souls = Math.max(souls || 0,
-      runSessionInt(progress.souls, 0, 0, 1000000));
-    if (runSessionIsObject(progress.soulUpgrades)) {
-      SOUL_UPGRADES.forEach(function (u) {
-        soulUpgrades[u.id] = Math.max(soulLevel(u.id),
-          runSessionInt(progress.soulUpgrades[u.id], 0, 0, u.max));
-      });
-    }
-    campaignDone = !!campaignDone || !!progress.campaignDone;
-    record = Math.max(record || 0,
-      runSessionInt(progress.record, 0, 0, 1000000000));
-    storyUnlocked = Math.max(storyUnlocked || 0,
-      runSessionInt(progress.storyUnlocked, 0, 0, STORY_CHAPTERS.length));
-  }
-  function scheduleMerchantAfterRestore() {
-    if (!merchantPendingWave || panelOpen === "merchant") return;
-    var tries = 0;
-    var tryOpen = function () {
-      if (state !== "playing" || playerDead || !merchantPendingWave ||
-          panelOpen === "merchant") return;
-      if ((paused || orientPaused) && tries++ < 3000) {
-        setTimeout(tryOpen, 100);
-        return;
-      }
-      if (!paused && intermissionT > 0) openMerchant();
-    };
-    setTimeout(tryOpen, 100);
-  }
-  function restoreRunSession(record) {
-    var c = record.run;
-    var restoredMode = c.mode === "endless" ? "endless" : "campaign";
-    var restoredWave = runSessionInt(c.wave, 1, 1, 100000);
-    if (restoredMode === "campaign" && restoredWave > 50) return false;
-    if (restoredMode === "endless" && restoredWave < 51) return false;
-    if (typeof c.hp !== "number" || !isFinite(c.hp) || c.hp <= 0) return false;
-
-    mode = restoredMode;
-    wave = restoredWave;
-    scenarioIdx = scenarioForWave(wave);
-    restoreRunProgress(c.progress);
-    score = runSessionInt(c.score, 0, 0, 1000000000);
-    coins = runSessionInt(c.coins, 0, 0, 100000000);
-    totalCoins = runSessionInt(c.totalCoins, coins, 0, 1000000000);
-    hp = clamp(c.hp, 0.01, maxHp());
-    vest = clamp(runSessionNum(c.vest, 0), 0, VEST_MAX);
-    medkits = runSessionInt(c.medkits, 0, 0, 100000);
-    kills = runSessionInt(c.kills, 0, 0, 100000000);
-    headshots = runSessionInt(c.headshots, 0, 0, 100000000);
-    shots = runSessionInt(c.shots, 0, 0, 100000000);
-    hitShots = runSessionInt(c.hitShots, 0, 0, shots);
-    bestCombo = runSessionInt(c.bestCombo, 0, 0, 1000000);
-
-    owned = { knife: true };
-    if (runSessionIsObject(c.owned)) {
-      WEAPON_ORDER.forEach(function (id) { if (c.owned[id]) owned[id] = true; });
-    }
-    equipped = owned[c.equipped] ? c.equipped : "knife";
-    quickFavorites = Array.isArray(c.quickFavorites)
-      ? c.quickFavorites.filter(function (id) { return owned[id]; })
-          .slice(0, QUICK_SLOT_COUNT)
-      : null;
-    if (quickFavorites && !quickFavorites.length) quickFavorites = null;
-    weaponAcquiredSeq = {};
-    weaponAcquireCounter = runSessionInt(c.weaponAcquireCounter, 0, 0, 1000000);
-    WEAPON_ORDER.forEach(function (id) {
-      var seq = runSessionIsObject(c.weaponAcquiredSeq)
-        ? runSessionInt(c.weaponAcquiredSeq[id], 0, 0, 1000000) : 0;
-      if (seq) weaponAcquiredSeq[id] = seq;
-      if (owned[id] && !weaponAcquiredSeq[id]) {
-        weaponAcquireCounter++;
-        weaponAcquiredSeq[id] = weaponAcquireCounter;
-      }
-    });
-    weaponAmmo = {};
-    weaponReserve = {};
-    weaponUpgrades = {};
-    weaponRarity = {};
-    weaponMods = {};
-    weaponModList = {};
-    WEAPON_ORDER.forEach(function (id) {
-      if (runSessionIsObject(c.weaponAmmo) && c.weaponAmmo[id] !== undefined) {
-        weaponAmmo[id] = runSessionInt(c.weaponAmmo[id], 0, 0, 100000);
-      }
-      if (runSessionIsObject(c.weaponReserve) && c.weaponReserve[id] !== undefined) {
-        weaponReserve[id] = runSessionInt(c.weaponReserve[id], 0, 0, 100000000);
-      }
-      var up = runSessionIsObject(c.weaponUpgrades) &&
-        runSessionIsObject(c.weaponUpgrades[id]) ? c.weaponUpgrades[id] : {};
-      weaponUpgrades[id] = {
-        damage: runSessionInt(up.damage, 0, 0, UP_MAX),
-        rate: runSessionInt(up.rate, 0, 0, UP_MAX),
-        mag: runSessionInt(up.mag, 0, 0, UP_MAX)
-      };
-      if (runSessionIsObject(c.weaponRarity) && RARITIES[c.weaponRarity[id]]) {
-        weaponRarity[id] = c.weaponRarity[id];
-      }
-      weaponMods[id] = {};
-      if (runSessionIsObject(c.weaponMods) &&
-          runSessionIsObject(c.weaponMods[id])) {
-        Object.keys(WEAPON_MODS).forEach(function (kind) {
-          var value = c.weaponMods[id][kind];
-          if (typeof value === "number" && isFinite(value) && value > 0) {
-            weaponMods[id][kind] = Math.min(value, 10);
-          }
-        });
-      }
-      weaponModList[id] = sanitizeRunArray(
-        runSessionIsObject(c.weaponModList) ? c.weaponModList[id] : null, 20,
-        function (item) {
-          return runSessionIsObject(item) && WEAPON_MODS[item.kind] &&
-            RARITIES[item.rarity]
-            ? { kind: item.kind, rarity: item.rarity } : null;
-        });
-    });
-    playerItems = {};
-    Object.keys(PLAYER_ITEMS).forEach(function (id) {
-      if (!runSessionIsObject(c.playerItems) ||
-          !runSessionIsObject(c.playerItems[id])) return;
-      playerItems[id] = {};
-      ["rara", "epica", "lendaria"].forEach(function (rarity) {
-        var count = runSessionInt(c.playerItems[id][rarity], 0, 0,
-          PLAYER_ITEM_MAX_STACKS);
-        if (count) playerItems[id][rarity] = count;
-      });
-    });
-    bombs = runSessionInt(c.bombs, 0, 0, 100000);
-    hasGoldenClover = !!c.hasGoldenClover;
-    cloverWaves = runSessionInt(c.cloverWaves, 0, 0, 4);
-    merchantQuota = sanitizeRunArray(c.merchantQuota, 10, function (n) {
-      return typeof n === "number" && isFinite(n)
-        ? runSessionInt(n, 0, 1, 100000) : null;
-    });
-    merchantQuotaBlock = runSessionInt(c.merchantQuotaBlock, 0, 0, 100000);
-    merchantPendingWave = runSessionInt(c.merchantPendingWave, 0, 0, 100000);
-    restoreMerchantPending = 0;
-    rareDropFrontier = Math.max(wave - 1,
-      runSessionInt(c.rareDropFrontier, wave - 1, 0, 100000));
-    rareDropsThisWave = typeof c.rareDropsThisWave === "boolean"
-      ? c.rareDropsThisWave : wave >= rareDropFrontier;
-    lastDogWave = runSessionInt(c.lastDogWave, 0, 0, 100000);
-
-    px = c.playerPos ? clamp(runSessionNum(c.playerPos.x, 0),
-      -PLAYER_BOUNDS.x, PLAYER_BOUNDS.x) : 0;
-    pz = c.playerPos ? clamp(runSessionNum(c.playerPos.z, 0),
-      PLAYER_BOUNDS.zMin, PLAYER_BOUNDS.zMax) : 0;
-    yaw = runSessionNum(c.playerYaw, 0);
-    aimY = clamp(runSessionNum(c.aimY, 0), AIM_Y_MIN, AIM_Y_MAX);
-    effYaw = runSessionNum(c.effYaw, yaw);
-    combo = runSessionInt(c.combo, 0, 0, 1000000);
-    comboT = combo > 0
-      ? clamp(runSessionNum(c.comboT, 0), 0, comboWindow()) : 0;
-    if (combo > bestCombo) bestCombo = combo;
-    totalThisWave = runSessionInt(c.totalThisWave, 0, 0, 100000);
-    toSpawn = runSessionInt(c.toSpawn, 0, 0, 100000);
-    bigSpawnedThisWave = !!c.bigSpawnedThisWave;
-    spawnTimer = clamp(runSessionNum(c.spawnTimer, 0), 0, 100);
-    intermissionT = clamp(runSessionNum(c.intermissionT, 0), 0, 100);
-    bossPending = !!c.bossPending;
-    bossSpawnT = clamp(runSessionNum(c.bossSpawnT, 0), 0, 100);
-    bossWaveNoDamage = c.bossWaveNoDamage !== false;
-    spitterWarned = !!c.spitterWarned;
-    currentEvent = sanitizeRunEvent(c.currentEvent);
-    pendingEvent = sanitizeRunEvent(c.pendingEvent);
-    restorePendingEvent = null;
-    merchantOffer = sanitizeMerchantOffer(c.merchantOffer);
-    shopTab = c.shopTab === "weapons" ? "weapons" : "items";
-    medkitUsedThisWave = runSessionInt(c.medkitUsedThisWave, 0, 0, 100000);
-    ammoBoughtThisWave = runSessionInt(c.ammoBoughtThisWave, 0, 0, 100000);
-    ammoCrateTaken = !!c.ammoCrateTaken;
-    windowBroken = {};
-    if (runSessionIsObject(c.windowBroken)) {
-      [-1, 1].forEach(function (side) {
-        var key = scenarioIdx + ":" + side;
-        if (c.windowBroken[key]) windowBroken[key] = true;
-      });
-    }
-    windowRouteCounter = runSessionInt(c.windowRouteCounter, 0, 0, 100000000);
-    stamina = clamp(runSessionNum(c.stamina, staminaMax()), 0, staminaMax());
-    staminaDelayT = clamp(runSessionNum(c.staminaDelayT, 0), 0, 100);
-    staminaShown = Math.round(stamina);
-    ammo = curWeapon().kind === "fogo"
-      ? runSessionInt(c.ammo,
-          weaponAmmo[equipped] === undefined ? magFor(equipped)
-            : weaponAmmo[equipped], 0, magFor(equipped))
-      : 0;
-    if (curWeapon().kind === "fogo") weaponAmmo[equipped] = ammo;
-    reloading = !!c.reloading && curWeapon().kind === "fogo" &&
-      !curWeapon().infiniteAmmo;
-    reloadT = clamp(runSessionNum(c.reloadT, 0), 0, 100);
-    pendingReload = runSessionNum(c.pendingReload, -1, -1, 100);
-    fireCooldown = clamp(runSessionNum(c.fireCooldown, 0), 0, 100);
-    meleeSwing = clamp(runSessionNum(c.meleeSwing, 0), 0, 1);
-    meleeSwingDecay = clamp(runSessionNum(c.meleeSwingDecay, 3.2), 0.1, 20);
-    swapTarget = owned[c.swapTarget] && c.swapTarget !== equipped
-      ? c.swapTarget : null;
-    swapT = swapTarget ? clamp(runSessionNum(c.swapT, 0), 0, SWAP_DUR) : 0;
-    swapSwitched = swapT > 0 && !!c.swapSwitched;
-    if (!swapT) swapTarget = null;
-    quickSlotsSig = "";
-    timeNow = Math.max(0, runSessionNum(c.timeNow, 0));
-    groanTimer = clamp(runSessionNum(c.groanTimer, 4), 0, 100);
-    lastBiteT = runSessionNum(c.lastBiteT, -10);
-    slipVelX = clamp(runSessionNum(c.slipVelX, 0), -20, 20);
-    slipVelY = clamp(runSessionNum(c.slipVelY, 0), -20, 20);
-    bobPhase = runSessionNum(c.bobPhase, 0);
-
-    explosivesAlive = (EXPLOSIVES[scenarioIdx] || []).map(function (_, idx) {
-      return !Array.isArray(c.explosivesAlive) || c.explosivesAlive[idx] !== false;
-    });
-    pendingExplosions = sanitizeRunArray(c.pendingExplosions, 20, function (item) {
-      if (!runSessionIsObject(item)) return null;
-      var idx = runSessionInt(item.idx, -1, -1, 100);
-      return idx >= 0 && idx < explosivesAlive.length
-        ? { idx: idx, t: clamp(runSessionNum(item.t, 0), 0, 10) } : null;
-    });
-    explosionFx = sanitizeRunArray(c.explosionFx, 20, function (item) {
-      return runSessionIsObject(item) ? {
-        wx: clamp(runSessionNum(item.wx, 0), -30, 30),
-        wz: clamp(runSessionNum(item.wz, 0), -40, 30),
-        t: clamp(runSessionNum(item.t, 0), 0, 10),
-        dur: clamp(runSessionNum(item.dur, 0.85), 0.01, 10),
-        radius: clamp(runSessionNum(item.radius, 1), 0, 20),
-        kind: item.kind === "tank" ? "tank" : "barrel"
-      } : null;
-    });
-    scorchDecals = sanitizeRunArray(c.scorchDecals, 12, function (item) {
-      return runSessionIsObject(item) ? {
-        wx: clamp(runSessionNum(item.wx, 0), -30, 30),
-        wz: clamp(runSessionNum(item.wz, 0), -40, 30),
-        r: clamp(runSessionNum(item.r, 1), 0, 10),
-        seed: runSessionNum(item.seed, 0)
-      } : null;
-    });
-    bloodDecals = sanitizeRunArray(c.bloodDecals, 42, function (item) {
-      return runSessionIsObject(item) ? {
-        wx: clamp(runSessionNum(item.wx, 0), -30, 30),
-        wz: clamp(runSessionNum(item.wz, 0), -40, 30),
-        r: clamp(runSessionNum(item.r, 1), 0, 10),
-        age: clamp(runSessionNum(item.age, 0), 0, 100),
-        life: clamp(runSessionNum(item.life, 6), 0.01, 100),
-        color: /^#[0-9a-f]{6}$/i.test(item.color) ? item.color : "#7a1f1f",
-        seed: runSessionNum(item.seed, 0)
-      } : null;
-    });
-    acid = sanitizeRunArray(c.acid, 20, function (item) {
-      return runSessionIsObject(item) ? {
-        wx: clamp(runSessionNum(item.wx, 0), -30, 30),
-        wz: clamp(runSessionNum(item.wz, 0), -40, 30),
-        x0: runSessionNum(item.x0, W / 2), y0: runSessionNum(item.y0, H / 2),
-        t: clamp(runSessionNum(item.t, 0), 0, 10),
-        dur: clamp(runSessionNum(item.dur, 1.2), 0.01, 10),
-        tx: clamp(runSessionNum(item.tx, px), -30, 30),
-        tz: clamp(runSessionNum(item.tz, pz), -40, 30),
-        dmg: clamp(runSessionNum(item.dmg, 12), 0, 500),
-        boss: !!item.boss
-      } : null;
-    });
-    zombies = sanitizeRunArray(c.zombies, 80, sanitizeRunZombie);
-    var bossIndex = runSessionInt(c.bossIndex, -1, -1, 1000);
-    bossRef = bossIndex >= 0 && zombies[bossIndex] && zombies[bossIndex].boss
-      ? zombies[bossIndex]
-      : (zombies.filter(function (z) { return z.boss; })[0] || null);
-
-    state = "playing";
-    document.body.dataset.state = "playing";
-    playerDead = false;
-    pendingEndT = -1;
-    endMode = "death";
-    paused = true;
-    panelOpen = ["shop", "inv", "pause", "merchant"].indexOf(c.panelOpen) >= 0
-      ? c.panelOpen : "pause";
-    if (panelOpen === "merchant" && !merchantOffer) panelOpen = "pause";
-    orientPaused = false;
-    if (orientPauseTimer) clearTimeout(orientPauseTimer);
-    orientPauseTimer = null;
-    var orientPill = document.getElementById("orientPause");
-    if (orientPill) orientPill.classList.remove("show");
-    fireHeld = false; spaceHeld = false; mouseFireHeld = false;
-    mouseButtonHeld = false; padFireHeld = false; keys = {}; firePointers = {};
-    resetJoystick();
-    moveMag = 0; moveBobY = 0; smoothMoveX = 0; smoothMoveY = 0;
-    aimX = 0; effAimX = Math.sin(effYaw); effAimY = aimY;
-    gunAimX = 0; gunAimY = aimY; aimVelX = 0; aimVelY = 0;
-    recoil = 0; flash = 0; shake = 0; shakeX = 0; shakeY = 0;
-    damageFlash = 0; damageFlashShown = -1; comboBarShown = -1;
-    damageFlashEl.style.opacity = "0";
-    damageFlashEl.style.visibility = "hidden";
-    particles = []; floaters = []; impacts = []; casings = []; coinFx = [];
-    hoverInfo = null;
-    hideResourceWarn();
-    placeLabelShown = typeof c.placeLabel === "string"
-      ? c.placeLabel.slice(0, 80) : "";
-    placeLabelEl.textContent = placeLabelShown;
-    placeLabelEl.classList.toggle("show", !!placeLabelShown);
-
-    [startOverlay, endOverlay, shopOverlay, invOverlay, pauseOverlay,
-     bestiaryOverlay, missionsOverlay, statsOverlay, howtoOverlay,
-     settingsOverlay, soulsOverlay, storyOverlay, merchantOverlay]
-      .forEach(function (o) { o.classList.add("hidden"); });
-    bannerQueue = sanitizeRunArray(c.bannerQueue, 3, function (item) {
-      return Array.isArray(item)
-        ? [runSessionPlainText(item[0]),
-           runSessionPlainText(item[1]),
-           clamp(runSessionNum(item[2], 3.2), 0, 30)]
-        : null;
-    });
-    bannerT = clamp(runSessionNum(c.bannerT, 0), 0, 30);
-    if (bannerT > 0 && runSessionIsObject(c.banner)) {
-      bannerTitle.textContent = runSessionPlainText(c.banner.title);
-      bannerSub.textContent = runSessionPlainText(c.banner.sub);
-      waveBanner.classList.add("show");
-    } else {
-      bannerT = 0;
-      waveBanner.classList.remove("show");
-    }
-    storyIntroT = clamp(runSessionNum(c.storyIntroT, 0), 0, 30);
-    pendingStoryIntro = !!c.pendingStoryIntro;
-    pendingBonusToast = runSessionInt(c.pendingBonusToast, 0, 0, 100000000);
-    if (storyIntroT > 0) {
-      storyIntroTextEl.textContent = STORY_CHAPTERS[0].text;
-      storyIntroEl.classList.add("show");
-    } else {
-      storyIntroEl.classList.remove("show");
-    }
-    bossIntroT = clamp(runSessionNum(c.bossIntroT, 0), 0, 30);
-    if (bossIntroT > 0 && runSessionIsObject(c.bossIntro)) {
-      bossIntroNameEl.textContent = String(c.bossIntro.name || "").slice(0, 80);
-      bossIntroSubEl.textContent = String(c.bossIntro.sub || "").slice(0, 200);
-      bossIntroEl.classList.add("show");
-    } else {
-      bossIntroT = 0;
-      bossIntroEl.classList.remove("show");
-    }
-    toastQueue = sanitizeRunArray(c.toastQueue, 8, function (item) {
-      return Array.isArray(item)
-        ? [runSessionPlainText(item[0]), runSessionColor(item[1])]
-        : null;
-    });
-    toastT = clamp(runSessionNum(c.toastT, 0), 0, 30);
-    if (toastT > 0 && runSessionIsObject(c.toast)) {
-      toastEl.textContent = runSessionPlainText(c.toast.html);
-      toastEl.style.color = runSessionColor(c.toast.color);
-      toastEl.style.borderColor = runSessionColor(c.toast.borderColor);
-      toastEl.classList.add("show");
-    } else {
-      toastT = 0;
-      toastEl.classList.remove("show");
-    }
-
-    if (panelOpen === "shop") {
-      shopOverlay.classList.remove("hidden");
-      renderShop();
-    } else if (panelOpen === "inv") {
-      invOverlay.classList.remove("hidden");
-      renderInventory();
-    } else if (panelOpen === "merchant") {
-      renderMerchantOffer();
-    } else {
-      pauseOverlay.classList.remove("hidden");
-    }
-    beatRecord = score > record && record > 0;
-    refreshMenuButtons();
-    updateHUD();
-    applyHudLayout();
-    canvasDirty = true;
-    restoredAwaitingTap = panelOpen === "pause";
-    runSessionRestored = true;
-    // Sincroniza todos os canais com este mesmo estado: nenhum canal
-    // velho consegue ressuscitar um ponto anterior na próxima abertura.
-    saveRunSessionNow(true);
-    scheduleMerchantAfterRestore();
-    return true;
-  }
-  // Mesma sessão de verdade? Minimizado ou nos recentes a página
-  // continua viva e nem passa por aqui; se o sistema recriar a
-  // página na mesma sessão (giro que recarrega, volta dos
-  // recentes com estado restaurado), a marca de sessão, o estado
-  // do histórico ou a navegação de recarregar denunciam isso.
-  // Abertura fria, depois de fechar de vez, não tem nenhum dos
-  // três: marca e histórico somem com o fechamento.
-  function runSessionSameSession() {
-    var same = false;
-    try {
-      same = sessionStorage.getItem(RUN_SESSION_ALIVE_KEY) === "1";
-    } catch (e) {}
-    if (!same) {
-      try {
-        var hs = window.history.state;
-        same = !!(hs && typeof hs.__zombieNightmareRun === "string");
-      } catch (e) {}
-    }
-    if (!same) {
-      try {
-        var nav = performance.getEntriesByType("navigation")[0];
-        same = !!nav && (nav.type === "reload" ||
-                         nav.type === "back_forward");
-      } catch (e) {}
-    }
-    try { sessionStorage.setItem(RUN_SESSION_ALIVE_KEY, "1"); }
-    catch (e) {}
-    return same;
-  }
-  function tryRestoreRunSession() {
-    var sameSession = runSessionSameSession();
-    var record = readRunSessionRecord();
-    if (!record) return false;
-    runSessionSeq = Math.max(runSessionSeq, record.seq || 0);
-    runSessionLastSavedAt = Math.max(runSessionLastSavedAt, record.savedAt || 0);
-    if (record.kind !== "run" ||
-        Date.now() - record.savedAt > RUN_SESSION_MAX_AGE_MS) {
-      clearRunSession();
-      return false;
-    }
-    if (!sameSession) {
-      // Fechou de vez e abriu de novo: menu principal. O
-      // checkpoint já mora no save permanente e continua no
-      // botão Continuar; o progresso permanente que só estava
-      // na partida viva é incorporado antes de encerrá-la.
-      restoreRunProgress(record.run.progress);
-      savePersistent();
-      clearRunSession();
-      refreshMenuButtons();
-      updateHUD();
-      return false;
-    }
-    try {
-      if (restoreRunSession(record)) return true;
-    } catch (e) {
-      try { goMenu(); } catch (err) {}
-      return false;
-    }
-    clearRunSession();
-    return false;
-  }
-  window.addEventListener("pagehide", function () { saveRunSessionNow(true); });
-  window.addEventListener("beforeunload", function () { saveRunSessionNow(true); });
-  document.addEventListener("freeze", function () { saveRunSessionNow(true); });
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) saveRunSessionNow(true);
-  });
 
   function resetJoystick() {
     joyX = 0; joyY = 0; joyPointerId = null;
@@ -9403,6 +8657,7 @@ white-space: nowrap;
     joystickEl.classList.remove("active");
   }
   function beginRun(startWaveNum) {
+    resetAimAssist();
     ensureAudio();
     state = "playing";
     document.body.dataset.state = "playing";
@@ -9457,11 +8712,9 @@ white-space: nowrap;
     startWave(startWaveNum);
     updateHUD();
     applyHudLayout(); // controles visíveis agora: fixa os botões personalizados
-    saveRunSessionNow(true);
     requestPointerLockForGame();
   }
   function startGame(newMode) {
-    clearRunSession();
     // roguelike: nova partida zera equipamentos, upgrades, itens e checkpoint.
     // Moedas de missões completadas fora de partida entram como bônus inicial.
     mode = newMode === "endless" && campaignDone ? "endless" : "campaign";
@@ -9491,7 +8744,7 @@ white-space: nowrap;
     }
   }
   function goMenu() {
-    clearRunSession();
+    resetAimAssist();
     exitPointerLockForMenu();
     state = "menu";
     updateAmbience();
@@ -9528,7 +8781,6 @@ white-space: nowrap;
   }
   function restoreCheckpoint() {
     if (!checkpoint) { startGame(); return; }
-    clearRunSession();
     var c = JSON.parse(JSON.stringify(checkpoint));
     mode = c.mode === "endless" ? "endless" : "campaign";
     score = c.score || 0; coins = c.coins || 0; totalCoins = c.totalCoins || 0;
@@ -9632,7 +8884,6 @@ white-space: nowrap;
   }
 
   function endGame(victory) {
-    clearRunSession();
     exitPointerLockForMenu();
     mouseFireHeld = false; mouseButtonHeld = false;
     endMode = victory ? "victory" : "death";
@@ -9731,11 +8982,8 @@ white-space: nowrap;
       pendingEndT = 1.05;
       fireHeld = false; spaceHeld = false;
       fireBtn.classList.remove("firing");
-      // morte grava a lápide na hora: fechar não desfaz a queda
-      clearRunSession();
     }
     updateHUD();
-    if (!playerDead) saveRunSessionNow(false);
   }
 
   /* Zumbi que alcança o jogador NÃO some: continua vivo na frente dele,
@@ -9936,7 +9184,6 @@ white-space: nowrap;
     } else {
       damagePlayer(z.bossName + " te atropelou!", z.dmg + 10);
     }
-    saveRunSessionNow(false);
   }
 
   function launchAcid(z) {
@@ -9955,7 +9202,6 @@ white-space: nowrap;
       boss: !!z.boss
     });
     tone(520, 0.28, "sawtooth", 0.1, 180);
-    saveRunSessionNow(false);
   }
 
   var BOSS_ATTACKS = [
@@ -10023,7 +9269,6 @@ white-space: nowrap;
           z.spitQueueT = 0;
           addFloater(W / 2, H * 0.3, "Ácido! Saia do lugar para desviar!", "#b7e39a", 34);
         }
-        saveRunSessionNow(false);
       }
       return;
     }
@@ -10054,7 +9299,6 @@ white-space: nowrap;
           z.pendingAttack === "spit" ? "Ele está preparando ácido! Saia do lugar ou headshot!" :
           "Ele está chamando a horda! Saia do lugar ou headshot!",
           "#ffd98a", 31, { life: 1.05, rise: 34 });
-        saveRunSessionNow(false);
       }
     }
     syncZombie(z);
@@ -10202,22 +9446,7 @@ white-space: nowrap;
       }
     }
 
-    // olhar efetivo: no menu a câmera passeia devagar; jogando, é o
-    // yaw do arrasto com uma respiração mínima e o balanço da chuva
-    if (state === "menu") {
-      effYaw = Math.sin(timeNow * 0.12) * 0.55;
-    } else {
-      effYaw = yaw + Math.sin(timeNow * 0.55) * 0.0035;
-      if (isRain() && state === "playing") {
-        effYaw += Math.sin(timeNow * 2.3) * 0.013 + Math.sin(timeNow * 5.7) * 0.005;
-      }
-    }
-    effAimX = Math.sin(effYaw);
-    effAimY = aimY + Math.sin(timeNow * 0.8 + 1.3) *
-      (state === "menu" ? 0.0275 : 0.0019);
-    if (isRain() && state === "playing") {
-      effAimY += Math.sin(timeNow * 3.1 + 0.7) * 0.009;
-    }
+    refreshEffectiveLook();
     gunSwayX = lerp(gunSwayX, clamp(-aimVelX * 9, -22, 22), 1 - Math.pow(0.001, dt));
     gunSwayY = lerp(gunSwayY, clamp(-aimVelY * 18, -14, 14), 1 - Math.pow(0.001, dt));
     aimVelX *= Math.pow(0.02, dt);
@@ -10235,11 +9464,9 @@ white-space: nowrap;
           playClick(1750, 0, 0.3);
         }
         updateHUD();
-        saveRunSessionNow(false);
       }
       if (swapT <= 0) {
         swapT = 0; swapTarget = null; updateHUD();
-        saveRunSessionNow(false);
       }
     }
     if (state === "playing" && !playerDead) {
@@ -10271,9 +9498,10 @@ white-space: nowrap;
 
     if (state === "playing") {
       if (!playerDead) {
+        // tempo jogado só entra no save nos momentos manuais
+        // (fim de onda, checkpoint, morte, missão): nada grava
+        // por tempo durante o gameplay
         stats.playTime += dt;
-        statsSaveT += dt;
-        if (statsSaveT > 10) { statsSaveT = 0; savePersistent(); }
       }
       // Na transição entre ondas não há zumbi para derrubar, então
       // o relógio do combo congela: a sequência atravessa a troca
@@ -10283,7 +9511,6 @@ white-space: nowrap;
         setComboBar(clamp(comboT / comboWindow(), 0, 1));
         if (comboT <= 0) {
           combo = 0; comboT = 0; updateHUD();
-          saveRunSessionNow(false);
         }
       }
       if (pendingEndT > 0) {
@@ -10301,7 +9528,6 @@ white-space: nowrap;
             if (bossSpawnT <= 0) {
               bossPending = false;
               spawnBoss();
-              saveRunSessionNow(false);
             }
           }
           if (toSpawn > 0) {
@@ -10314,7 +9540,6 @@ white-space: nowrap;
               toSpawn--;
               spawnTimer = Math.max(0.42, 1.55 - Math.min(50, displayWave(wave) + endlessTier() * 6) * 0.022) * rand(0.75, 1.2);
               updateHUD();
-              saveRunSessionNow(false);
             }
           } else if (!bossPending && aliveCount() === 0 && pendingEndT < 0) {
             if (mode === "campaign" && wave >= 50) {
@@ -10338,7 +9563,6 @@ white-space: nowrap;
               // pendingEndT chama endGame: marca vitória
               endMode = "victoryPending";
               updateHUD();
-              clearRunSession();
             } else {
             var nextScenario = scenarioForWave(wave + 1);
             intermissionT = nextScenario !== scenarioIdx ? 3.4 : 2.6;
@@ -10403,9 +9627,6 @@ white-space: nowrap;
             if (displayWave(wave) % 10 === 0) saveCheckpoint(wave + 1);
             savePersistent();
             updateHUD();
-            // bônus, evento sorteado, cota do mercador e Trevo já
-            // estão gravados: reabrir não rerola nem paga de novo
-            saveRunSessionNow(false);
             }
           }
         }
@@ -10425,7 +9646,6 @@ white-space: nowrap;
             ammo += take;
             syncAmmo();
             updateHUD();
-            saveRunSessionNow(false);
           }
         }
         fireCooldown -= dt;
@@ -10457,7 +9677,6 @@ white-space: nowrap;
         if (z.dieT > 0.88) {
           zombies.splice(i, 1);
           updateHUD();
-          saveRunSessionNow(false);
         }
         continue;
       }
@@ -10618,7 +9837,6 @@ white-space: nowrap;
             damagePlayer("O ácido te acertou!", ac.dmg);
           }
         }
-        saveRunSessionNow(false);
       }
     }
 
@@ -10669,6 +9887,7 @@ white-space: nowrap;
       if (coinFx[cf].t > coinFx[cf].dur) coinFx.splice(cf, 1);
     }
 
+    if (applyAimAssist(dt)) refreshEffectiveLook();
     if (state === "playing" && !playerDead) {
       if (curWeapon().kind === "branca") {
         var mt = meleeTargets(equipped);
@@ -10686,12 +9905,7 @@ white-space: nowrap;
     }
   }
   function update(dt) {
-    beginRunSessionBatch();
-    try {
-      updateInternal(dt);
-    } finally {
-      endRunSessionBatch();
-    }
+    updateInternal(dt);
   }
 
   /* ---------------- Drawing helpers ---------------- */
@@ -16606,9 +15820,7 @@ white-space: nowrap;
     };
   }
   // Véu de luz sobre a silhueta já desenhada na camada (origem nos pés).
-  // rx/ry/rw/rh é o recorte visível da camada; os degradês continuam
-  // nas coordenadas do corpo inteiro, então o véu não muda de lugar.
-  function gradeZombieLayer(amb, halfW, topY, lh, rx, ry, rw, rh, skipSide) {
+  function gradeZombieLayer(amb, halfW, topY, lw, lh) {
     ctx.globalCompositeOperation = "source-atop";
     // véu do cenário já composto com a luz de cima (lua/lâmpada), o
     // reflexo do chão nas pernas e o escurecimento de contato junto
@@ -16631,13 +15843,10 @@ white-space: nowrap;
     vg.addColorStop(1, over(amb.groundDarkParts,
       Math.max(amb.groundA, 0.22)));
     ctx.fillStyle = vg;
-    ctx.fillRect(rx, ry, rw, rh);
+    ctx.fillRect(-halfW, topY, lw, lh);
     // lado da luz acende, lado oposto entra na sombra do mundo
-    // (só no alto: é a segunda passada de gradiente por zumbi;
-    // em camada gigante, de zumbi colado, ela é pulada: o custo
-    // cresce com a área e o efeito some no tamanho da tela)
-    if (!skipSide && graphicsQuality === "alto" &&
-        (amb.lightA > 0.01 || amb.shadeA > 0.01)) {
+    // (só no alto: é a segunda passada de gradiente por zumbi)
+    if (graphicsQuality === "alto" && (amb.lightA > 0.01 || amb.shadeA > 0.01)) {
       var bodyHalf = halfW * 0.64;
       var hg = ctx.createLinearGradient(-bodyHalf, 0, bodyHalf, 0);
       var leftIsLight = amb.lightSide < 0;
@@ -16649,7 +15858,7 @@ white-space: nowrap;
         ? "rgba(7,9,13," + amb.shadeA.toFixed(3) + ")"
         : rgbaHex(amb.light, amb.lightA));
       ctx.fillStyle = hg;
-      ctx.fillRect(rx, ry, rw, rh);
+      ctx.fillRect(-halfW, topY, lw, lh);
     }
     ctx.globalCompositeOperation = "source-over";
   }
@@ -16812,12 +16021,8 @@ white-space: nowrap;
     /* Corpo desenhado numa camada própria, recebe o véu de luz do
        cenário sobre a silhueta e só então entra na cena, com as
        mesmas transformações de antes (mordida, cambaleio, queda,
-       janela). A camada é reaproveitada e só cresce. Zumbi colado
-       transborda a tela: a camada cobre só a interseção com a tela
-       (o retângulo da tela volta às coordenadas do corpo,
-       desfazendo translação, rotação e escala) e tem teto de
-       área e de lado, para o custo não explodir com a proximidade.
-       Longe, nada muda: recorte inteiro e mesma resolução. */
+       janela). A camada é reaproveitada e só cresce; o teto de
+       resolução evita custo quando o zumbi está colado na câmera. */
     var bob = Math.abs(Math.sin(z.phase)) * 2.4 * u;
     var halfW = (z.boss ? 21 * wm + 27
       : z.type === "dog" ? 54
@@ -16825,38 +16030,9 @@ white-space: nowrap;
       : Math.max(44, 30 * wm + 9)) * u + 5;
     var topY = -128 * u - 5, botY = 9 * u + 5;
     var lw = Math.ceil(halfW * 2), lh = Math.ceil(botY - topY);
-    var scaleX = attackScale * teleScaleX * windowSqueeze *
-      (1 - hitCurve * 0.025);
-    var scaleY = attackScale * teleScaleY * windowSquash *
-      (1 + hitCurve * 0.018);
-    var clipX0 = -halfW, clipY0 = topY;
-    var clipX1 = -halfW + lw, clipY1 = topY + lh;
-    if (scaleX > 0.01 && scaleY > 0.01) {
-      var cosR = Math.cos(bodyRot), sinR = Math.sin(bodyRot);
-      var invX0 = Infinity, invY0 = Infinity;
-      var invX1 = -Infinity, invY1 = -Infinity;
-      for (var ci = 0; ci < 4; ci++) {
-        var dxC = (ci === 1 || ci === 2 ? W : 0) - bodyX;
-        var dyC = (ci >= 2 ? H : 0) - bodyY;
-        var lxC = (dxC * cosR + dyC * sinR - bodyTx) / scaleX;
-        var lyC = (-dxC * sinR + dyC * cosR - bodyTy) / scaleY;
-        if (lxC < invX0) invX0 = lxC;
-        if (lxC > invX1) invX1 = lxC;
-        if (lyC < invY0) invY0 = lyC;
-        if (lyC > invY1) invY1 = lyC;
-      }
-      clipX0 = Math.max(clipX0, invX0 - 2);
-      clipY0 = Math.max(clipY0, invY0 - 2);
-      clipX1 = Math.min(clipX1, invX1 + 2);
-      clipY1 = Math.min(clipY1, invY1 + 2);
-    }
-    var clipW = clipX1 - clipX0, clipH = clipY1 - clipY0;
-    if (clipW > 0.5 && clipH > 0.5) {
     var rs = Math.min(DPR, graphicsQuality === "alto" ? 1.35 :
-      graphicsQuality === "medio" ? 1 : 0.75,
-      700 / Math.max(clipW, clipH),
-      Math.sqrt(350000 / (clipW * clipH)));
-    var needW = Math.ceil(clipW * rs), needH = Math.ceil(clipH * rs);
+      graphicsQuality === "medio" ? 1 : 0.75, 1300 / Math.max(lw, lh));
+    var needW = Math.ceil(lw * rs), needH = Math.ceil(lh * rs);
     if (zombieLayer.width < needW || zombieLayer.height < needH) {
       zombieLayer.width = Math.max(zombieLayer.width, needW);
       zombieLayer.height = Math.max(zombieLayer.height, needH);
@@ -16868,7 +16044,7 @@ white-space: nowrap;
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, needW, needH);
-    ctx.setTransform(rs, 0, 0, rs, -clipX0 * rs, -clipY0 * rs);
+    ctx.setTransform(rs, 0, 0, rs, halfW * rs, -topY * rs);
     // Boss sem aura nem contorno: quem indica é a barra de vida com nome,
     // o tamanho e o modelo (coroa de ossos, espinhos, chifres).
     if (z.type === "dog") {
@@ -16896,10 +16072,7 @@ white-space: nowrap;
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    if (graphicsQuality !== "baixo") {
-      gradeZombieLayer(amb, halfW, topY, lh, clipX0, clipY0,
-        clipW, clipH, needW * needH > 300000);
-    }
+    if (graphicsQuality !== "baixo") gradeZombieLayer(amb, halfW, topY, lw, lh);
     } finally {
       ctx = mainCtx; // a cena volta ao canvas visível, aconteça o que acontecer
     }
@@ -16909,11 +16082,11 @@ white-space: nowrap;
     ctx.translate(bodyX, bodyY);
     ctx.rotate(bodyRot);
     if (bodyTx || bodyTy) ctx.translate(bodyTx, bodyTy);
-    ctx.scale(scaleX, scaleY);
-    ctx.drawImage(zombieLayer, 0, 0, clipW * rs, clipH * rs,
-      clipX0, clipY0, clipW, clipH);
+    ctx.scale(attackScale * teleScaleX * windowSqueeze *
+        (1 - hitCurve * 0.025),
+      attackScale * teleScaleY * windowSquash * (1 + hitCurve * 0.018));
+    ctx.drawImage(zombieLayer, 0, 0, lw * rs, lh * rs, -halfW, topY, lw, lh);
     ctx.restore();
-    }
 
     // barra de vida
     if (!z.boss && (z.hp < z.maxHp || z.type === "big") && z.state === "alive" && !z.decorative) {
@@ -17898,7 +17071,6 @@ white-space: nowrap;
       adaptRenderScale(frameMs, lastWorkMs, dt);
       pollGamepad(dt);
       update(dt);
-      maybeSaveRunSession(performance.now());
     } catch (err) {
       ctx = sceneCtx;
       canvasDirty = true;
@@ -18089,6 +17261,7 @@ white-space: nowrap;
     var rate = 1 / clamp(dtSec || 1 / 60, 1 / 240, 1 / 20);
     aimVelX = dYaw * rate;
     aimVelY = dAimY * rate;
+    notePlayerAimVelocity(aimVelX, aimVelY);
     if (isRain()) {
       // inércia forte: ao soltar, o giro continua deslizando
       slipVelX = clamp(aimVelX * 0.5, -2.6, 2.6);
@@ -19007,7 +18180,6 @@ white-space: nowrap;
     if (name === "inv") renderInventory();
     canvasDirty = true;
     playClick(1500, 0, 0.25);
-    saveRunSessionNow(false);
   }
   function hidePanel() {
     paused = false;
@@ -19020,14 +18192,14 @@ white-space: nowrap;
     updateHUD();
     startMusic();
     updateAmbience();
-    saveRunSessionNow(false);
     requestPointerLockForGame();
   }
-  /* Partida retomada pausada volta a rodar ao tocar: o primeiro toque
-     fora de um controle do menu (botão, slider) fecha a pausa e o jogo
-     segue do mesmo ponto. O toque é consumido aqui, então ele não
-     golpeia nem atira ao retomar. Pausa aberta pelo jogador depois não
-     usa este atalho: a marca só nasce na restauração. */
+  /* Partida pausada ao sair do jogo volta a rodar ao tocar: o
+     primeiro toque fora de um controle do menu (botão, slider)
+     fecha a pausa e o jogo segue do mesmo ponto. O toque é
+     consumido aqui, então ele não golpeia nem atira ao retomar.
+     Pausa aberta pelo jogador depois não usa este atalho: a marca
+     só nasce quando o jogo pausa sozinho ao sair. */
   document.addEventListener("pointerdown", function (e) {
     if (!restoredAwaitingTap || state !== "playing" || !paused ||
         panelOpen !== "pause" || hudEditing) return;
@@ -19398,7 +18570,6 @@ white-space: nowrap;
       weaponReserve[wid] = reserveFor(wid) + magFor(wid) * 2;
       showToast(weaponDisplayName(wid) + " comprada!<small>Veio com munição. " + (quickSlotIds().indexOf(wid) >= 0 ? "Já está num slot de troca rápida: toque no slot para equipar." : "Equipe pelo Inventário.") + " Upe aqui na aba Armas.</small>");
       playBuy(); renderShop(); updateHUD();
-      saveRunSessionNow(false);
       return;
     }
     if (id.indexOf("up:") === 0) {
@@ -19416,7 +18587,6 @@ white-space: nowrap;
         if (uid === equipped) ammo = weaponAmmo[uid];
       }
       playBuy(); renderShop(); updateHUD();
-      saveRunSessionNow(false);
       return;
     }
     var item = null;
@@ -19438,7 +18608,6 @@ white-space: nowrap;
     playBuy();
     renderShop();
     updateHUD();
-    saveRunSessionNow(false);
   }
 
   function renderInventory() {
@@ -19575,10 +18744,10 @@ white-space: nowrap;
     startGame(mode);
   });
   document.getElementById("tabItems").addEventListener("click", function () {
-    shopTab = "items"; renderShop(); saveRunSessionNow(false);
+    shopTab = "items"; renderShop();
   });
   document.getElementById("tabWeapons").addEventListener("click", function () {
-    shopTab = "weapons"; renderShop(); saveRunSessionNow(false);
+    shopTab = "weapons"; renderShop();
   });
   document.getElementById("bestiaryBtn").addEventListener("click", function () { openBestiary("pause"); });
   document.getElementById("menuBestiaryBtn").addEventListener("click", function () { ensureAudio(); openBestiary("menu"); });
@@ -19647,6 +18816,29 @@ white-space: nowrap;
     });
   });
   syncQualityControls();
+
+  /* ---------------- Assistência de mira (configuração) ---------------- */
+  function syncAimAssistControls() {
+    document.querySelectorAll("[data-aim-assist]").forEach(function (btn) {
+      var on = (btn.getAttribute("data-aim-assist") === "on") === aimAssist;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function setAimAssist(on) {
+    aimAssist = !!on;
+    if (!aimAssist) resetAimAssist();
+    syncAimAssistControls();
+    savePersistent();
+    playClick(1500, 0, 0.25);
+  }
+  document.querySelectorAll("[data-aim-assist]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      ensureAudio();
+      setAimAssist(btn.getAttribute("data-aim-assist") === "on");
+    });
+  });
+  syncAimAssistControls();
 
   /* ---------------- Orientação da tela ----------------
      Horizontal e Vertical travam a orientação pedida: no aplicativo,
@@ -19857,6 +19049,7 @@ white-space: nowrap;
     if (!isPlainObject(d)) return null;
     var known = ["bestiary", "campaignDone", "checkpoint", "record",
       "missionsDone", "bankCoins", "stats", "aimSensitivity", "padSensitivity",
+      "aimAssist",
       "sfxVol", "musicVol", "graphicsQuality", "orientationMode", "lang",
       "souls", "soulUpgrades",
       "storyUnlocked", "hudLayout"];
@@ -19871,6 +19064,7 @@ white-space: nowrap;
       bankCoins: Math.max(0, Math.floor(Number(d.bankCoins) || 0)),
       stats: {},
       aimSensitivity: aimSensitivity, padSensitivity: padSensitivity,
+      aimAssist: aimAssist,
       sfxVol: sfxVol, musicVol: musicVol,
       graphicsQuality: graphicsQuality,
       orientationMode: orientationMode,
@@ -19899,6 +19093,7 @@ white-space: nowrap;
     if (typeof d.padSensitivity === "number" && isFinite(d.padSensitivity)) {
       out.padSensitivity = clamp(d.padSensitivity, 0.5, 1.8);
     }
+    if (typeof d.aimAssist === "boolean") out.aimAssist = d.aimAssist;
     if (typeof d.sfxVol === "number" && isFinite(d.sfxVol)) {
       out.sfxVol = clamp(d.sfxVol, 0, 1);
     }
@@ -19987,6 +19182,8 @@ white-space: nowrap;
     stamina = Math.min(stamina, staminaMax());
     aimSensitivity = d.aimSensitivity;
     padSensitivity = d.padSensitivity || 1;
+    aimAssist = d.aimAssist !== false;
+    if (!aimAssist) resetAimAssist();
     sfxVol = d.sfxVol;
     musicVol = d.musicVol;
     graphicsQuality = d.graphicsQuality;
@@ -19997,6 +19194,7 @@ white-space: nowrap;
     savePersistent();
     syncVolumeControls();
     syncQualityControls();
+    syncAimAssistControls();
     syncOrientationControls();
     applyOrientation(false);
     resize();
@@ -20005,10 +19203,7 @@ white-space: nowrap;
     updateAmbience();
     refreshMenuButtons();
     updateHUD();
-    // importar substitui o progresso: nenhum estado antigo volta por
-    // cima dele; se há partida viva, ela é regravada já com o novo
-    clearRunSession();
-    saveRunSessionNow(true);
+    // importar substitui o progresso salvo neste aparelho
   }
   function hideImportConfirm() {
     pendingImport = null;
@@ -20150,6 +19345,7 @@ white-space: nowrap;
       el.getAttribute("data-equip") || el.getAttribute("data-slot-fav") ||
       el.getAttribute("data-quality") || el.getAttribute("data-orientation") ||
       el.getAttribute("data-lang") ||
+      el.getAttribute("data-aim-assist") ||
       el.textContent.trim().slice(0, 40);
   }
   function padSetFocus(el) {
@@ -20385,7 +19581,6 @@ white-space: nowrap;
         // LB/RB troca a aba da loja
         shopTab = pressed(5) ? "weapons" : "items";
         renderShop();
-        saveRunSessionNow(false);
         playClick(1400, 0, 0.18);
         padFocusKey = null;
         padEnsureFocus(overlay);
@@ -20434,6 +19629,7 @@ white-space: nowrap;
         aimY = clamp(aimY + aimYRate * dt, AIM_Y_MIN, AIM_Y_MAX);
         aimVelX = yawRate * 1.7;
         aimVelY = aimYRate * 1.7;
+        notePlayerAimVelocity(yawRate, aimYRate);
         if (isRain()) {
           slipVelX = clamp(yawRate * 0.45, -2.6, 2.6);
           slipVelY = clamp(aimYRate * 0.45, -1.2, 1.2);
@@ -20486,7 +19682,6 @@ white-space: nowrap;
       suspendPointers();
       exitPointerLockForMenu();
       spaceHeld = false;
-      saveRunSessionNow(false);
     } else {
       padMapReturn = state === "playing" ? "panel" : "menu";
     }
@@ -20634,10 +19829,10 @@ white-space: nowrap;
     if (state === "playing" && !paused && !playerDead && panelOpen !== "merchant") showPanel("pause");
   });
 
-  // Na mesma sessão a partida volta pausada, sem passar pelo
-  // menu; em abertura fria fica o menu principal. Isto roda no
-  // fim do script, antes do primeiro quadro desenhado.
-  tryRestoreRunSession();
+  // Sem autosave: a abertura é sempre o menu principal, com o
+  // checkpoint salvo no botão Continuar. A limpeza apaga os
+  // registros do autosave antigo uma única vez.
+  clearLegacyRunSession();
 
   // Gancho de teste, inerte sem ?debug na URL: leitura do estado
   // para conferir câmera e gestos com toques simultâneos simulados.
@@ -20663,15 +19858,12 @@ white-space: nowrap;
               wz: z.wz, boss: !!z.boss };
           });
       },
-      get merchantOffer() { return runSessionClone(merchantOffer); },
+      get merchantOffer() { return merchantOffer ? JSON.parse(JSON.stringify(merchantOffer)) : null; },
       get merchantPendingWave() { return merchantPendingWave; },
-      get currentEvent() { return runSessionClone(currentEvent); },
-      get pendingEvent() { return runSessionClone(pendingEvent); },
+      get currentEvent() { return currentEvent ? JSON.parse(JSON.stringify(currentEvent)) : null; },
+      get pendingEvent() { return pendingEvent ? JSON.parse(JSON.stringify(pendingEvent)) : null; },
       get rareDropsThisWave() { return rareDropsThisWave; },
       get souls() { return souls; },
-      get runSessionRestored() { return runSessionRestored; },
-      get runSessionSeq() { return runSessionSeq; },
-      saveRunSession: function () { return saveRunSessionNow(true); },
       get hudLayout() { return cloneHudLayout(hudLayout); },
       get hudEditing() { return hudEditing; },
       openHudEditor: function () { openHudEditor("settings"); },
@@ -20692,6 +19884,44 @@ white-space: nowrap;
       },
       get shopTab() { return shopTab; },
       get padSensitivity() { return padSensitivity; },
+      get aimAssist() {
+        return { enabled: aimAssist,
+          target: aimAssistTarget ? { type: aimAssistTarget.type,
+            boss: !!aimAssistTarget.boss,
+            dist: aimAssistTarget.dist } : null,
+          rateYawDeg: aimAssistRateYaw, ratePitchDeg: aimAssistRatePitch,
+          totalYawDeg: aimAssistTotalYaw,
+          totalPitchDeg: aimAssistTotalPitch };
+      },
+      placeTestZombie: function (dx, dist) {
+        var z = null;
+        for (var i = 0; i < zombies.length; i++) {
+          if (zombies[i].state === "alive" && !zombies[i].decorative) {
+            z = zombies[i]; break;
+          }
+        }
+        if (!z) return false;
+        z.wx = px + dx; z.wz = pz - dist;
+        z.atPlayer = false; z.biting = false;
+        syncZombie(z);
+        return true;
+      },
+      aimAtTestZombie: function () {
+        var z = null;
+        for (var i = 0; i < zombies.length; i++) {
+          if (zombies[i].state === "alive" && !zombies[i].decorative) {
+            z = zombies[i]; break;
+          }
+        }
+        if (!z) return false;
+        syncZombie(z);
+        yaw = angleToPoint(z.wx, z.wz);
+        var bodyH = ZOMBIE_H * z.sizeMul * 0.42;
+        aimY = clamp(-Math.atan2(bodyH - EYE_H,
+          Math.max(0.4, z.dist)) / 0.78, AIM_Y_MIN, AIM_Y_MAX);
+        refreshEffectiveLook();
+        return true;
+      },
       get audioState() { return audioCtx ? audioCtx.state : "none"; },
       get leaveSuspended() { return leaveSuspended; },
       get draggingId() { return dragging ? dragging.id : null; },
@@ -20717,24 +19947,24 @@ white-space: nowrap;
       },
       relayout: function () { resize(); },
       hurt: function (n) {
-        hp = Math.max(1, hp - n); updateHUD(); saveRunSessionNow(true);
+        hp = Math.max(1, hp - n); updateHUD();
       },
       damage: function (n) { damagePlayer("Teste", n); },
       giveKit: function () {
-        medkits += 1; updateHUD(); saveRunSessionNow(true);
+        medkits += 1; updateHUD();
       },
       giveBomb: function () {
-        bombs += 1; updateHUD(); saveRunSessionNow(true);
+        bombs += 1; updateHUD();
       },
       get bombs() { return bombs; },
       setAmmo: function (n) {
-        ammo = n; syncAmmo(); updateHUD(); saveRunSessionNow(true);
+        ammo = n; syncAmmo(); updateHUD();
       },
       setCoins: function (n) {
-        coins = n; updateHUD(); saveRunSessionNow(true);
+        coins = n; updateHUD();
       },
       setCombo: function (n, t) {
-        combo = n; comboT = t; updateHUD(); saveRunSessionNow(true);
+        combo = n; comboT = t; updateHUD();
       }
     };
   }
