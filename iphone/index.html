@@ -3227,6 +3227,11 @@ white-space: nowrap;
     // mercador e drops
     [/^instala na (.+)$/, function (m) { return "installs on the " + translateString(m[1]); }],
     [/^Instalado na (.+)\.$/, function (m) { return "Installed on the " + translateString(m[1]) + "."; }],
+    [/^Guardado para a (.+): vale quando você tiver ela\.$/, function (m) {
+      return "Saved for the " + translateString(m[1]) + ": it applies once you have it."; }],
+    [/^Você já tem essa arma nessa raridade ou melhor: \+(\d+) moedas$/, function (m) {
+      return "You already have this weapon at that rarity or better: +" + m[1] + " coins"; }],
+    [/^Sua arma subiu de raridade\.$/, function () { return "Your weapon went up in rarity."; }],
     [/^(Drop do boss|Drop lendário|Item raro|Mercador misterioso|Trevo Dourado): (.+)!$/, function (m) {
       return translateString(m[1]) + ": " + translateString(m[2]) + "!"; }],
     [/^Drop raro: (.+)!$/, function (m) { return "Rare drop: " + translateString(m[1]) + "!"; }],
@@ -3395,6 +3400,15 @@ white-space: nowrap;
     }
     return s;
   }
+  var znTranslateCache = new Map();
+  function translateCached(s) {
+    var hit = znTranslateCache.get(s);
+    if (hit !== undefined) return hit;
+    var out = translateString(s);
+    if (znTranslateCache.size > 3000) znTranslateCache.clear();
+    znTranslateCache.set(s, out);
+    return out;
+  }
   var znOrigText = new WeakMap();
   var znOrigAttr = new WeakMap();
   var znOrigProse = new WeakMap();
@@ -3406,7 +3420,9 @@ white-space: nowrap;
     } else if (node.nodeValue !== rec.shown) {
       rec.pt = node.nodeValue;
     }
-    var out = gameLang === "en" ? translateString(rec.pt) : rec.pt;
+    if (node.nodeValue === rec.shown && rec.lang === gameLang) return;
+    var out = gameLang === "en" ? translateCached(rec.pt) : rec.pt;
+    rec.lang = gameLang;
     if (node.nodeValue !== out) node.nodeValue = out;
     rec.shown = out;
   }
@@ -3422,7 +3438,9 @@ white-space: nowrap;
     } else if (val !== rec.shown) {
       rec.pt = val;
     }
-    var out = gameLang === "en" ? translateString(rec.pt) : rec.pt;
+    if (val === rec.shown && rec.lang === gameLang) return;
+    var out = gameLang === "en" ? translateCached(rec.pt) : rec.pt;
+    rec.lang = gameLang;
     if (val !== out) el.setAttribute(attr, out);
     rec.shown = out;
   }
@@ -3538,19 +3556,19 @@ white-space: nowrap;
     var znMeasureText = CanvasRenderingContext2D.prototype.measureText;
     CanvasRenderingContext2D.prototype.fillText = function (text) {
       if (gameLang === "en" && typeof text === "string") {
-        arguments[0] = translateString(text);
+        arguments[0] = translateCached(text);
       }
       return znFillText.apply(this, arguments);
     };
     CanvasRenderingContext2D.prototype.strokeText = function (text) {
       if (gameLang === "en" && typeof text === "string") {
-        arguments[0] = translateString(text);
+        arguments[0] = translateCached(text);
       }
       return znStrokeText.apply(this, arguments);
     };
     CanvasRenderingContext2D.prototype.measureText = function (text) {
       if (gameLang === "en" && typeof text === "string") {
-        arguments[0] = translateString(text);
+        arguments[0] = translateCached(text);
       }
       return znMeasureText.apply(this, arguments);
     };
@@ -3638,8 +3656,18 @@ white-space: nowrap;
   var CLOVER_DUPLICATE_COINS = 250;
   var AMMO_DROP_CHANCE = 0.25; // 25% por abate; munição é recurso comum
   var CRIT_CHANCE = 0.05; // 5% por tiro ou golpe que acerta: dano dobrado
-  // Quantidade por drop com -15% (para baixo, mínimo 1); a chance não muda
+  // Base por drop com -15% (para baixo, mínimo 1); a chance não muda.
+  // A quantidade dentro do drop de munição é aleatória de verdade,
+  // fora da seed: varia em volta da base (pistola 4-8, escopeta 1-3,
+  // metralhadora 9-17, rifle 2-4), com a mesma média da base, para a
+  // economia de munição continuar na mesma faixa. Caixa de munição,
+  // pacote do Trevo e pacotes da loja seguem com valor definido.
   var AMMO_DROP_AMOUNT = { pistol: 6, shotgun: 2, smg: 13, rifle: 3 };
+  function randomAmmoDropAmount(id) {
+    var base = Math.max(1, AMMO_DROP_AMOUNT[id] || 5);
+    var spread = Math.max(1, Math.round(base / 3));
+    return base - spread + Math.floor(Math.random() * (spread * 2 + 1));
+  }
   var UP_MAX = 5;
   /* Raridades dos drops raros: arma e itens de status usam os mesmos tiers. */
   var RARITIES = {
@@ -3647,8 +3675,8 @@ white-space: nowrap;
     epica:    { name: "Épica",    color: "#d8a8f0", weaponDmg: 0.30, weaponRate: 0.15 },
     lendaria: { name: "Lendária", color: "#ffc44d", weaponDmg: 0.50, weaponRate: 0.25 }
   };
-  function rollRarity(merchant) {
-    var r = runRand();
+  function rollRarity(merchant, rng) {
+    var r = rng();
     if (merchant) return r < 0.15 ? "lendaria" : (r < 0.55 ? "epica" : "rara");
     return r < 0.06 ? "lendaria" : (r < 0.30 ? "epica" : "rara");
   }
@@ -3871,7 +3899,6 @@ white-space: nowrap;
      cair dentro; cachorro e boss nunca usam a janela. */
   var WINDOW_W = 1.15, WINDOW_SILL = 1.02, WINDOW_TOP = 2.18, WINDOW_Z_OFF = 0.15;
   var windowBroken = {};      // vidro quebrado por cenário/lado, volta a cada onda
-  var windowRouteCounter = 0; // alterna rota: parte janela, parte porta
   /* Escala única do mundo, em metros: 1 unidade de x/z = 1 metro e
      toda altura (h) também é em metros. Zumbi comum tem altura de
      pessoa, cachorro é bem menor, boss é maior mas ainda passa pela
@@ -4056,6 +4083,10 @@ white-space: nowrap;
   var shots = 0, hitShots = 0, kills = 0, headshots = 0;
   var hp = MAX_HP, vest = 0, medkits = 0, medkitUsedThisWave = 0, ammoBoughtThisWave = 0;
   var wave = 1, totalThisWave = 0, toSpawn = 0, bigSpawnedThisWave = false;
+  // identidade de cada zumbi da onda na seed: o n-ésimo nascimento
+  // regular da onda é sempre o mesmo zumbi (tipo, direção, drops),
+  // independente do ritmo em que o jogador mata os anteriores
+  var waveSpawnSeq = 0, devSpawnSeq = 0;
   var ammoCrateTaken = false; // caixa de munição do interior, reaparece a cada onda
   var spawnTimer = 0, intermissionT = 0, bannerT = 0;
   var playerDead = false, pendingEndT = -1;
@@ -4115,6 +4146,7 @@ white-space: nowrap;
     bossFlawless: 0, bestCombo: 0, coinsCollected: 0, reachedMoon: false, wins: 0, soulsEarned: 0,
     endlessBest: 0, endlessRecord: 0, maxWave: 0 };
   var currentEvent = null, pendingEvent = null, merchantOffer = null;
+  var merchantVisitWave = 0; // onda da visita aberta: estoque e preço são dela
   var lastDogWave = 0; // última onda de cachorros, para o intervalo mínimo
   var restorePendingEvent = null; // evento salvo no checkpoint, reaplicado ao restaurar
   // Trevo Dourado (lendário, máx. 1): cloverWaves conta as ondas completadas
@@ -4240,18 +4272,30 @@ white-space: nowrap;
   var padMoveX = 0, padMoveY = 0;
   var beatRecord = false;
   /* ---------------- Seed, desafio diário, vidas e desenvolvedor ----------------
-     Toda run tem uma seed curta legível que alimenta um gerador
-     próprio (mulberry32): spawns, tipos, drops, eventos, mercador,
-     crítico e moedas da run saem dele, então a mesma seed com as
-     mesmas ações repete a mesma sequência de aleatoriedade. Efeito
-     visual e som continuam no Math.random comum, para não mexer na
-     sequência da run. São 3 vidas por run no total, contando as
+     Toda run tem uma seed curta legível e cada sorteio da run sai
+     de uma sub-seed própria, derivada da seed + contexto (onda,
+     zumbi, visita do mercador): evento da onda 2, estoque
+     do mercador da onda 15, tipo/direção de cada zumbi e quais
+     drops acontecem (e de que tipo/arma) são sempre os mesmos na
+     mesma seed, jogue como jogar, morra e volte do checkpoint
+     quantas vezes for. Não há fluxo sequencial para a ação do
+     jogador deslocar: matar em outra ordem, comprar outra coisa
+     ou demorar mais não muda o que a seed oferece. Três coisas
+     ficam fora da seed de propósito, sorteadas na hora com
+     Math.random: as moedas que cada zumbi morto dropa, o golpe
+     crítico (a taxa segue 5%) e quantas balas vêm dentro do
+     drop de munição. Bônus fixo de fim de onda e demais valores
+     definidos não mudam. Efeito visual e som também continuam
+     no Math.random comum. São 3 vidas por run no total, contando as
      voltas ao checkpoint; na terceira morte a run acaba. O desafio
      diário é uma run com a seed da data e uma regra do dia. O menu
      de desenvolvedor fica escondido até tocar 10 vezes no logo do
      menu principal. */
   var SEED_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   var runSeed = "";
+  var runSeedHash = 0;
+  // mantido só para compatibilidade com checkpoint antigo: nenhum
+  // sorteio consome mais um estado sequencial
   var runRngState = 0;
   var livesLeft = 3;
   var partialDeath = false;
@@ -4300,16 +4344,35 @@ white-space: nowrap;
   }
   function seedRunRng(seed) {
     runSeed = seed;
-    runRngState = hashSeedString(seed) || 1;
+    runSeedHash = hashSeedString(seed) || 1;
+    runRngState = runSeedHash;
   }
-  function runRand() {
-    runRngState = (runRngState + 0x6D2B79F5) >>> 0;
-    var t = runRngState;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  /* Gerador de um contexto só: a sub-seed nasce do hash da seed da
+     run misturado ao nome do contexto ("w15:merchant",
+     "w7:z3:drop:ammo"...) e roda um mulberry32 local. Mesmo contexto,
+     mesma sequência, sempre; contextos vizinhos não se influenciam
+     e nenhum sorteio consome o sorteio do outro. */
+  function seedStream(context) {
+    var h = runSeedHash || hashSeedString(runSeed) || 1;
+    var text = String(context);
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x7feb352d);
+    h ^= h >>> 15;
+    var state = h >>> 0 || 1;
+    return function () {
+      state = (state + 0x6D2B79F5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
-  function srand(a, b) { return a + runRand() * (b - a); }
+  function ctxRand(context) { return seedStream(context)(); }
+  function ctxRange(context, a, b) { return a + ctxRand(context) * (b - a); }
   function dailyRuleById(id) {
     for (var i = 0; i < DAILY_RULES.length; i++) {
       if (DAILY_RULES[i].id === id) return DAILY_RULES[i];
@@ -4618,7 +4681,7 @@ white-space: nowrap;
     sky.addColorStop(1, "#05080a");
     g.fillStyle = sky;
     g.fillRect(0, 0, 1080, 1350);
-    // estrelas fixas (semente própria, sem tocar no gerador da run)
+    // estrelas fixas (semente própria, fora da seed da run)
     var s = 987654321;
     var rnd = function () {
       s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
@@ -5141,7 +5204,7 @@ white-space: nowrap;
             o.classList.add("hidden");
           });
           paused = false; panelOpen = null;
-          openMerchant();
+          openMerchant(wave + 1);
           return;
         }
         dev.forceEvent = kind;
@@ -5678,48 +5741,41 @@ white-space: nowrap;
   }
 
   /* ---------------- Itens de status: drops e mercador ---------------- */
-  function modCountFor(weaponId, kind) {
-    var list = weaponModList[weaponId] || [];
-    return list.filter(function (m) { return m.kind === kind; }).length;
-  }
-  function modTargetWeapon() {
-    if (curWeapon().kind === "fogo") return equipped;
-    var best = null;
-    WEAPON_ORDER.forEach(function (id) {
-      if (owned[id] && WEAPONS[id].kind === "fogo" && id !== "bazooka") {
-        if (!best || WEAPON_PRICES[id] > WEAPON_PRICES[best]) best = id;
-      }
-    });
-    return best;
-  }
-  function makeStatusOffer(merchant) {
-    // o mercador às vezes carrega o Trevo Dourado, mas é sorte pura:
-    // chance bem baixa por visita e nunca se o jogador já tiver o item
-    if (merchant && !hasGoldenClover && runRand() < MERCHANT_CLOVER_CHANCE) {
+  /* A oferta é identidade da seed, não do inventário do momento:
+     sai inteira do contexto (visita do mercador naquela onda, ou
+     aquele zumbi) sobre as listas completas. Comprar outra arma,
+     já ter o Trevo ou estar no limite de um item não troca o que
+     a seed oferece; se o mercador da onda 15 vende o Trevo e o
+     jogador morre e volta do checkpoint, na onda 15 ele vende o
+     Trevo de novo, nunca um óculos. Mod de arma que o jogador
+     ainda não tem fica guardado nela e vale quando ele a comprar;
+     item repetido além do limite acumula com o bônus já no teto,
+     e Trevo repetido vira moedas, como sempre. */
+  function makeStatusOffer(merchant, context) {
+    var rng = seedStream(context ||
+      (merchant ? "w" + (wave + 1) + ":merchant" : "w" + wave + ":status"));
+    // o mercador às vezes carrega o Trevo Dourado: chance bem
+    // baixa por visita, fixa na seed daquela visita
+    if (merchant && rng() < MERCHANT_CLOVER_CHANCE) {
       return { kind: "clover", id: "clover", rarity: "lendaria", target: null };
     }
-    var rarity = rollRarity(merchant);
-    var wantMod = runRand() < 0.5;
-    var target = modTargetWeapon();
-    var playerPool = Object.keys(PLAYER_ITEMS).filter(function (id) {
-      return playerItemStacks(id) < PLAYER_ITEM_MAX_STACKS;
-    });
-    var modPool = target ? Object.keys(WEAPON_MODS).filter(function (kind) {
-      return modCountFor(target, kind) < MOD_MAX_PER_TYPE;
-    }) : [];
-    if (wantMod && modPool.length) {
-      return { kind: "mod", id: modPool[Math.floor(runRand() * modPool.length)],
-               rarity: rarity, target: target };
+    var rarity = rollRarity(merchant, rng);
+    // no desafio só faca e machado, mod de arma de fogo não entra:
+    // a oferta daquele dia é item do jogador, fixa como o resto
+    var wantMod = rng() < 0.5 &&
+      !(dailyRule && dailyRule.id === "melee");
+    if (wantMod) {
+      var modPool = Object.keys(WEAPON_MODS);
+      var targetPool = ["pistol", "shotgun", "smg", "rifle"];
+      return { kind: "mod",
+               id: modPool[Math.floor(rng() * modPool.length)],
+               rarity: rarity,
+               target: targetPool[Math.floor(rng() * targetPool.length)] };
     }
-    if (playerPool.length) {
-      return { kind: "player", id: playerPool[Math.floor(runRand() * playerPool.length)],
-               rarity: rarity, target: null };
-    }
-    if (modPool.length) {
-      return { kind: "mod", id: modPool[Math.floor(runRand() * modPool.length)],
-               rarity: rarity, target: target };
-    }
-    return null;
+    var playerPool = Object.keys(PLAYER_ITEMS);
+    return { kind: "player",
+             id: playerPool[Math.floor(rng() * playerPool.length)],
+             rarity: rarity, target: null };
   }
   function offerDef(offer) {
     if (offer.kind === "clover") return CLOVER_DEF;
@@ -5728,13 +5784,18 @@ white-space: nowrap;
   function offerValue(offer) {
     return offer.kind === "clover" ? 0 : offerDef(offer).values[RARITY_IDX[offer.rarity]];
   }
-  function offerPrice(offer) {
+  function offerPrice(offer, visitWave) {
+    // preço da visita, pelo cenário da onda que acabou de limpar:
+    // abrir no intervalo ou restaurar do checkpoint na onda da
+    // visita cobra exatamente o mesmo
+    var priceScenario = visitWave
+      ? scenarioForWave(Math.max(1, visitWave - 1)) : scenarioIdx;
     if (offer.kind === "clover") {
-      return Math.round(750 * (1 + scenarioIdx * 0.08) / 5) * 5;
+      return Math.round(750 * (1 + priceScenario * 0.08) / 5) * 5;
     }
     var base = { rara: 180, epica: 340, lendaria: 600 }[offer.rarity];
     if (offer.kind === "mod") base *= 1.2;
-    return Math.round(base * (1 + scenarioIdx * 0.08) / 5) * 5;
+    return Math.round(base * (1 + priceScenario * 0.08) / 5) * 5;
   }
   function grantStatusItem(offer, sourceLabel) {
     if (offer && offer.kind === "clover") {
@@ -5781,7 +5842,10 @@ white-space: nowrap;
           (weaponAmmo[offer.target] === undefined ? oldMag : weaponAmmo[offer.target]) + extra);
         if (offer.target === equipped) ammo = weaponAmmo[offer.target];
       }
-      where = "Instalado na " + weaponDisplayName(offer.target) + ".";
+      where = owned[offer.target]
+        ? "Instalado na " + WEAPONS[offer.target].name + "."
+        : "Guardado para a " + WEAPONS[offer.target].name +
+          ": vale quando você tiver ela.";
     }
     showToast((sourceLabel || "Item raro") + ": " + def.name + " " + rar.name + "!<small>" +
       def.desc(value) + ". " + where + "</small>", rar.color);
@@ -5792,16 +5856,17 @@ white-space: nowrap;
     updateHUD();
     return true;
   }
-  function rollStatusDrop(g, isBoss) {
+  function rollStatusDrop(g, z, isBoss) {
     if (!rareDropsThisWave) return; // onda repetida pelo checkpoint não rerola raro
     var chance = (isBoss ? BOSS_STATUS_CHANCE : STATUS_DROP_CHANCE) * (hasGoldenClover ? 1.5 : 1) * soulLuckMult();
-    if (runRand() >= chance) return;
-    grantStatusItem(makeStatusOffer(false), isBoss ? "Drop do boss" : "Drop raro");
+    if (ctxRand(z.seedKey + ":drop:status") >= chance) return;
+    grantStatusItem(makeStatusOffer(false, z.seedKey + ":drop:statusOffer"),
+      isBoss ? "Drop do boss" : "Drop raro");
   }
-  function rollCloverDrop(g, isBoss) {
+  function rollCloverDrop(g, z, isBoss) {
     if (!rareDropsThisWave) return; // onda repetida pelo checkpoint não rerola raro
     var chance = (isBoss ? BOSS_CLOVER_CHANCE : CLOVER_DROP_CHANCE) * (hasGoldenClover ? 1.5 : 1) * soulLuckMult();
-    if (runRand() >= chance) return;
+    if (ctxRand(z.seedKey + ":drop:clover") >= chance) return;
     grantStatusItem({ kind: "clover", id: "clover", rarity: "lendaria", target: null },
       isBoss ? "Drop do boss" : "Drop lendário");
   }
@@ -5810,19 +5875,22 @@ white-space: nowrap;
      aleatório entregue na hora, sorteado entre item de status e um pacote
      generoso de moedas e munição. */
   function grantCloverDrop() {
-    if (runRand() < 0.55) {
-      var offer = makeStatusOffer(false);
-      if (offer) { grantStatusItem(offer, "Trevo Dourado"); return; }
+    if (ctxRand("w" + wave + ":cloverGuarantee:drop") < 0.55) {
+      grantStatusItem(makeStatusOffer(false, "w" + wave + ":cloverGuarantee:offer"),
+        "Trevo Dourado");
+      return;
     }
     var coinAmt = 160 + scenarioIdx * 30;
     coins += coinAmt; totalCoins += coinAmt;
     var ammoParts = [];
-    WEAPON_ORDER.forEach(function (id) {
-      if (owned[id] && WEAPONS[id].kind === "fogo" && !WEAPONS[id].infiniteAmmo) {
-        var amt = Math.max(1, AMMO_DROP_AMOUNT[id] || 5) * 2;
-        weaponReserve[id] = reserveFor(id) + amt;
-        ammoParts.push("+" + amt + " " + WEAPONS[id].name);
-      }
+    // pacote fixo da seed: munição das quatro armas de fogo,
+    // tenha o jogador comprado elas ou não; fica na reserva
+    // (no desafio só faca e machado, o pacote é só moedas)
+    (dailyRule && dailyRule.id === "melee" ? []
+      : ["pistol", "shotgun", "smg", "rifle"]).forEach(function (id) {
+      var amt = Math.max(1, AMMO_DROP_AMOUNT[id] || 5) * 2;
+      weaponReserve[id] = reserveFor(id) + amt;
+      ammoParts.push("+" + amt + " " + WEAPONS[id].name);
     });
     showToast("Trevo Dourado: drop garantido!<small>+" + coinAmt + " moedas" +
       (ammoParts.length ? " · munição: " + ammoParts.join(", ") : "") + ".</small>",
@@ -5846,11 +5914,15 @@ white-space: nowrap;
      intervalo. A exceção é a onda de cachorros: chance baixa de 3%,
      só depois que os cães aparecem na campanha (onda 11 em diante; no
      infinito, sempre), nunca em onda de boss e com intervalo mínimo
-     de 7 ondas entre uma onda de cachorros e outra. O
-     sorteio roda uma única vez ao limpar a onda, porque intermissionT
-     é marcado antes dele; abrir/fechar menu congela o intervalo sem
-     rerolar, e o checkpoint guarda pendingEvent/merchantPendingWave e
-     a cota já consumida, então restaurar não duplica nem rerola. Com
+     de 7 ondas entre uma onda de cachorros e outra. Cada onda tem
+     o seu evento derivado da seed (chuva na onda 2 é chuva em toda
+     repetição da seed, não só "algum evento"), e a cota do
+     mercador também: as três ondas são as mesmas em toda run da
+     seed. O sorteio roda uma única vez ao limpar a onda, porque
+     intermissionT é marcado antes dele; abrir/fechar menu congela
+     o intervalo sem rerolar, e o checkpoint guarda
+     pendingEvent/merchantPendingWave e a cota já consumida, então
+     restaurar não duplica nem rerola. Com
      o Trevo Dourado, todas as chances extras sobem um pouco. Se
      guaranteed (garantia do Trevo), um dos eventos é sorteado com os
      mesmos pesos relativos e acontece com certeza. */
@@ -5860,16 +5932,18 @@ white-space: nowrap;
   function rollMerchantQuota(blockStart, fromWave) {
     merchantQuotaBlock = blockStart;
     merchantQuota = [];
-    // uma visita por terço do bloco, posição aleatória, nunca antes de
-    // onda de boss (múltiplo de 5 nos dois modos)
-    [[2, 17], [18, 34], [35, 49]].forEach(function (third) {
+    // uma visita por terço do bloco, onda fixa da seed naquele
+    // terço, nunca onda de boss (múltiplo de 5 nos dois modos). A
+    // cota nasce sempre do bloco inteiro: fromWave só descarta
+    // visita que já passou (checkpoint antigo sem cota), sem
+    // ressortear as que restam para outras ondas.
+    [[2, 17], [18, 34], [35, 49]].forEach(function (third, ti) {
       var lo = blockStart + third[0] - 1, hi = blockStart + third[1] - 1;
-      if (fromWave) lo = Math.max(lo, fromWave);
       var options = [];
       for (var n = lo; n <= hi; n++) if (n % 5 !== 0) options.push(n);
-      if (options.length) {
-        merchantQuota.push(options[Math.floor(runRand() * options.length)]);
-      }
+      var picked = options[Math.floor(
+        ctxRand("merchantQuota:" + blockStart + ":" + ti) * options.length)];
+      if (!fromWave || picked >= fromWave) merchantQuota.push(picked);
     });
   }
   function ensureMerchantQuota(nextWave) {
@@ -5901,7 +5975,12 @@ white-space: nowrap;
     if (dogWaveEligible(nextWave)) chances.push({ kind: "dogs", p: 0.03 * luck });
     var total = 0;
     chances.forEach(function (c) { total += c.p; });
-    var r = runRand() * (guaranteed ? total : 1);
+    // o evento da onda é da seed: mesmo valor em toda repetição e
+    // em toda volta de checkpoint; a garantia do Trevo tem o
+    // contexto dela, separado do evento normal da onda
+    var rng = seedStream("w" + nextWave + ":event" +
+      (guaranteed ? ":cloverGuarantee" : ""));
+    var r = rng() * (guaranteed ? total : 1);
     var chosen = null;
     for (var i = 0; i < chances.length; i++) {
       r -= chances[i].p;
@@ -5912,7 +5991,7 @@ white-space: nowrap;
     var ev;
     if (chosen === "bonus") {
       var unlocked = SCENARIOS.slice(0, scenarioForWave(nextWave) + 1).map(function (sc) { return sc.type; });
-      ev = { kind: "bonus", type: unlocked[Math.floor(runRand() * unlocked.length)] };
+      ev = { kind: "bonus", type: unlocked[Math.floor(rng() * unlocked.length)] };
     } else {
       ev = { kind: chosen };
     }
@@ -5941,7 +6020,7 @@ white-space: nowrap;
   function renderMerchantOffer() {
     if (!merchantOffer) return false;
     var def = offerDef(merchantOffer), rar = RARITIES[merchantOffer.rarity];
-    var price = offerPrice(merchantOffer);
+    var price = offerPrice(merchantOffer, merchantVisitWave);
     document.getElementById("merchantCoins").textContent = coins;
     document.getElementById("merchantCard").innerHTML =
       '<div class="item-card merchant-card" style="border-color:' + rar.color + '">' +
@@ -5949,7 +6028,7 @@ white-space: nowrap;
       '<div class="item-main"><div class="item-name" style="color:' + rar.color + '">' +
         def.name + " " + rar.name + "</div>" +
       '<div class="item-desc">' + def.desc(offerValue(merchantOffer)) +
-        (merchantOffer.kind === "mod" ? " · instala na " + weaponDisplayName(merchantOffer.target)
+        (merchantOffer.kind === "mod" ? " · instala na " + WEAPONS[merchantOffer.target].name
           : merchantOffer.kind === "clover" ? " · item lendário único (máx. 1)" : " · item do jogador") +
         "</div></div></div>";
     var buyBtn = document.getElementById("merchantBuyBtn");
@@ -5959,9 +6038,15 @@ white-space: nowrap;
     merchantOverlay.classList.remove("hidden");
     return true;
   }
-  function openMerchant() {
+  function openMerchant(visitWave) {
     merchantPendingWave = 0;
-    merchantOffer = makeStatusOffer(true);
+    merchantVisitWave = visitWave || wave + 1;
+    // estoque da visita é o da seed naquela onda: morrer, voltar
+    // do checkpoint e chegar de novo na mesma onda encontra a
+    // exata mesma coisa à venda. visitWave é a onda da visita (a
+    // próxima, no intervalo; a do checkpoint, ao restaurar).
+    merchantOffer = makeStatusOffer(true,
+      "w" + merchantVisitWave + ":merchant");
     if (!merchantOffer) {
       merchantOffer = null;
       return;
@@ -5986,7 +6071,7 @@ white-space: nowrap;
   }
   function buyMerchant() {
     if (!merchantOffer) return;
-    var price = offerPrice(merchantOffer);
+    var price = offerPrice(merchantOffer, merchantVisitWave);
     if (!canAfford(price)) return;
     spendCoins(price);
     var offer = merchantOffer;
@@ -8226,21 +8311,24 @@ white-space: nowrap;
   var SHIRTS = ["#7a3b3b", "#3d5a73", "#6b5a2e", "#4a4e69", "#71563a", "#37594a"];
   var PANTS = ["#3a3f4a", "#4a3a30", "#2e4038", "#54453a", "#33383f"];
 
-  function pickType() {
+  function pickType(seedKey) {
     if (currentEvent && currentEvent.kind === "dogs") return "dog";
     if (currentEvent && currentEvent.kind === "bonus") return currentEvent.type;
+    // o tipo é do slot daquele zumbi na onda: mesma seed, mesma
+    // sequência de tipos em toda repetição e volta de checkpoint
+    var rng = seedStream(seedKey + ":type");
     // Tipo do cenário atual domina; os anteriores seguem misturados em menor proporção.
     // Na Lua, todos os tipos aparecem misturados por igual.
-    if (wave >= 3 && runRand() < 0.045) return "big";
+    if (wave >= 3 && rng() < 0.045) return "big";
     var unlocked = SCENARIOS.slice(0, scenarioIdx + 1).map(function (sc) { return sc.type; });
     if (scenarioIdx === SCENARIOS.length - 1) {
-      return unlocked[Math.floor(runRand() * unlocked.length)];
+      return unlocked[Math.floor(rng() * unlocked.length)];
     }
-    if (runRand() < 0.55 || unlocked.length === 1) return currentScenario().type;
+    if (rng() < 0.55 || unlocked.length === 1) return currentScenario().type;
     var prev = unlocked.slice(0, -1);
     // anteriores mais recentes pesam mais que os antigos
     var total = 0, weights = prev.map(function (_, i) { var w = i + 1; total += w; return w; });
-    var r = runRand() * total;
+    var r = rng() * total;
     for (var i = 0; i < prev.length; i++) { r -= weights[i]; if (r <= 0) return prev[i]; }
     return prev[prev.length - 1];
   }
@@ -8997,25 +9085,59 @@ white-space: nowrap;
     syncZombie(z);
   }
 
+  /* Direção de nascimento em volta do jogador, em radianos a partir
+     do olhar: metade nasce na frente, num leque de cerca de 34 graus
+     para cada lado, 30% nasce dos lados e 20% nasce atrás. Antes
+     todo mundo nascia só no leque da frente, então parar no início
+     do mapa sem girar a câmera e atirar sempre na mesma direção
+     nunca perdia: nenhum zumbi chegava pelas costas. A distância de
+     nascimento continua a mesma de sempre (16,2 m, camuflado a
+     11,4 m), então quem nasce atrás ou dos lados demora o mesmo
+     tempo para chegar que quem nasce na frente, e a setinha de
+     perigo fora da tela avisa a partir de 8,5 m, com segundos de
+     sobra para virar. A direção de cada zumbi é a da seed para
+     aquele slot da onda, em relação ao olhar: mesma seed, mesmo
+     padrão de nascimento em volta do jogador, jogue como jogar. */
+  function spawnAngleOffset(rng) {
+    var roll = rng();
+    if (roll < 0.5) return -0.6 + rng() * 1.2;
+    var side = rng() < 0.5 ? -1 : 1;
+    if (roll < 0.8) return side * (0.6 + rng() * 1.4);
+    return side * (2.0 + rng() * (Math.PI - 2.0));
+  }
+
   function spawnZombie(type, decorative, startP, opts) {
     opts = opts || {};
-    type = type || pickType();
+    // identidade na seed: nascimento regular é o slot da onda;
+    // boss, reforço do boss, mini do mutante e zumbi de teste
+    // trazem a identidade deles em opts.seedKey, sem deslocar os
+    // slots regulares da onda
+    var seedKey = decorative ? null
+      : opts.seedKey || (opts.boss ? "w" + wave + ":boss"
+        : "w" + wave + ":z" + (waveSpawnSeq++));
+    type = type || pickType(seedKey);
     var def = TYPE_DEFS[type] || TYPE_DEFS.classic;
     var p0 = startP || 0;
     if (type === "camo" && !decorative && startP === undefined) p0 = 0.3; // surge perto, camuflado
-    // nasce longe, na frente de para onde o jogador está olhando,
-    // espalhado num leque como sempre. Decorativo do menu nasce ao
-    // norte, atrás do painel. Quem nasce dentro de construção ou
-    // prop é empurrado para fora: ninguém surge dentro da parede.
+    // nasce longe, em volta do jogador em qualquer direção (ver
+    // spawnAngleOffset), sempre à mesma distância: atrás e dos
+    // lados ele surge fora da vista, nunca do nada na frente dos
+    // olhos. Decorativo do menu nasce ao norte, atrás do painel.
+    // Ponto dentro de parede, prop ou do local enterável com o
+    // jogador fora é descartado e a direção é sorteada de novo, sem
+    // encurtar a distância; se todas as tentativas falharem, o
+    // empurrão para fora de sempre continua valendo abaixo.
     var wx, wz;
     if (opts.wx !== undefined || opts.wz !== undefined) {
       wx = opts.wx !== undefined ? opts.wx : px;
       wz = opts.wz !== undefined ? opts.wz : pz - WORLD_DIST;
     } else {
       var spawnDist = WORLD_DIST * (1 - p0) + 0.2;
+      var spawnRadius = type === "big" ? 0.46 : type === "dog" ? 0.3 : 0.34;
+      var angleRng = decorative ? null : seedStream(seedKey + ":spawnAngle");
       var spawnAngle = decorative ? rand(-0.34, 0.34)
-        : effYaw + srand(-0.36, 0.36);
-      for (var tries = 0; tries < 7; tries++) {
+        : effYaw + spawnAngleOffset(angleRng);
+      for (var tries = 0; tries < 12; tries++) {
         var sf = forwardVec(spawnAngle);
         wx = px + sf.x * spawnDist;
         wz = pz + sf.z * spawnDist;
@@ -9025,8 +9147,16 @@ white-space: nowrap;
           if (o.state === "alive" && o.p < 0.16 &&
               Math.hypot(o.wx - wx, o.wz - wz) < 1.8) { clash = true; break; }
         }
+        if (!clash && !decorative &&
+            (pointBlocked(wx, wz, spawnRadius, false) ||
+             (pointInBuilding(wx, wz, 0.1) && !playerInsideBuilding()))) {
+          clash = true;
+        }
         if (!clash) break;
-        spawnAngle = (decorative ? 0 : effYaw) + srand(-0.4, 0.4);
+        // nova tentativa de direção sai da sequência daquele
+        // zumbi: a lista de direções dele é a mesma na seed
+        spawnAngle = decorative ? rand(-0.34, 0.34)
+          : effYaw + spawnAngleOffset(angleRng);
       }
     }
     // Escala suave por cenário: cada cenário é mais duro que o anterior em
@@ -9045,23 +9175,33 @@ white-space: nowrap;
     // nerf só do cachorro comum: o Cão Alfa (boss) e os decorativos
     // do menu não entram; a vida acima fica como estava
     var commonDog = type === "dog" && !opts.boss && !decorative;
-    var seed = Math.random() * 100;
+    var seed = decorative ? Math.random() * 100
+      : ctxRand(seedKey + ":look") * 100;
     var z = {
-      type: type,
+      type: type, seedKey: seedKey,
+      hitSeq: 0, biteSeq: 0, attackEntrySeq: 0, dashSeq: 0,
+      spitSeq: 0, chargeSeq: 0, pendingAttackIdx: 0,
       wx: wx, wz: wz, x: 0, baseX: 0, camX: 0, camZ: WORLD_DIST, angleDiff: 0,
       path: null, pathIdx: 0, pathTx: 0, pathTz: 0, pathT: 0, biteAngle: 0,
       p: p0, dist: WORLD_DIST,
       hp: hp, maxHp: hp,
-      speed: def.speed * srand(0.92, 1.08) * speedMul * (opts.speedMul || 1)
+      speed: def.speed * (decorative ? rand(0.92, 1.08)
+        : ctxRange(seedKey + ":speed", 0.92, 1.08)) * speedMul * (opts.speedMul || 1)
         * (commonDog ? DOG_COMMON_SPEED : 1),
       points: Math.round(def.points * (1 + scenarioIdx * 0.15) * (1 + endlessTier() * 0.1)),
-      bloodT: 0, woundSeed: Math.random() * 10,
-      sizeMul: def.size * (type === "classic" || type === "big" ? srand(0.96, 1.06) : 1) * (opts.sizeMul || 1),
+      bloodT: 0,
+      woundSeed: decorative ? Math.random() * 10
+        : ctxRand(seedKey + ":wound") * 10,
+      sizeMul: def.size * (type === "classic" || type === "big"
+        ? (decorative ? rand(0.96, 1.06)
+          : ctxRange(seedKey + ":size", 0.96, 1.06)) : 1) * (opts.sizeMul || 1),
       widthMul: def.width * (opts.widthMul || 1),
-      phase: rand(0, Math.PI * 2),
+      phase: decorative ? rand(0, Math.PI * 2)
+        : ctxRange(seedKey + ":phase", 0, Math.PI * 2),
       state: "alive",
       dieT: 0, attackT: 0, hitFlash: 0,
-      fallDir: Math.random() < 0.5 ? -1 : 1,
+      fallDir: (decorative ? Math.random()
+        : ctxRand(seedKey + ":fallDir")) < 0.5 ? -1 : 1,
       seed: seed,
       skin: def.skin || SKINS[Math.floor(hash(seed + 1) * SKINS.length)],
       shirt: def.shirt || SHIRTS[Math.floor(hash(seed + 2) * SHIRTS.length)],
@@ -9074,8 +9214,10 @@ white-space: nowrap;
         * (opts.boss ? 1 : DIFF_BITE_DMG) * (commonDog ? DOG_COMMON_BITE_DMG : 1)),
       boss: !!opts.boss,
       bossName: opts.bossName || "",
-      spitCd: srand(2.2, 3.6),
-      dashCd: srand(1.6, 2.8),
+      spitCd: decorative ? rand(2.2, 3.6)
+        : ctxRange(seedKey + ":spitCd:initial", 2.2, 3.6),
+      dashCd: decorative ? rand(1.6, 2.8)
+        : ctxRange(seedKey + ":dashCd:initial", 1.6, 2.8),
       attackCd: 2.6, attackIdx: 0, mode: "advance", modeT: 0, pendingAttack: null, spitQueue: 0, spitQueueT: 0,
       telegraphAimX: 0, telegraphAimY: 0, chargeAimX: 0, chargeAimY: 0,
       telePx: 0, telePz: 0, chargeTx: 0, chargeTz: 0, chargeT: 0,
@@ -9085,8 +9227,12 @@ white-space: nowrap;
       windowDur: 0, climbH: 0, windowFromX: 0, windowFromZ: 0, windowFromH: 0,
       windowToX: 0, windowToZ: 0, windowToH: 0,
       hitT: 0, hitPower: 0, hitDir: 1, headHitT: 0, headExploded: false,
-      voiceCd: rand(1.2, 3.4), voiceStage: 0, stepSide: 1,
-      voicePitch: rand(0.95, 1.05), bossTier: opts.bossTier,
+      voiceCd: decorative ? rand(1.2, 3.4)
+        : ctxRange(seedKey + ":voiceCd", 1.2, 3.4),
+      voiceStage: 0, stepSide: 1,
+      voicePitch: decorative ? rand(0.95, 1.05)
+        : ctxRange(seedKey + ":voicePitch", 0.95, 1.05),
+      bossTier: opts.bossTier,
       dmgNumT: 0, pendingDmgNum: 0, pendingDmgCrit: false
     };
     // ninguém nasce dentro de parede, mobília ou prop; e quem nasce
@@ -9100,11 +9246,11 @@ white-space: nowrap;
       z.wz = bpl.z + bdz / blen * (BUILDING_D / 2 + 1.4);
     }
     // Rota quando o jogador se esconde dentro do local: um em cada
-    // três zumbis elegíveis tenta a janela lateral; os outros dois
-    // continuam contornando até a porta. Cachorro e boss, nunca.
+    // três zumbis elegíveis tenta a janela lateral, decidido pela
+    // seed daquele zumbi; os outros contornam até a porta.
+    // Cachorro e boss, nunca.
     if (!decorative && windowEligible(z)) {
-      windowRouteCounter++;
-      z.windowRoute = windowRouteCounter % 3 === 0;
+      z.windowRoute = ctxRand(seedKey + ":windowRoute") < 1 / 3;
     }
     resolveCollision(z, actorRadius(z));
     syncZombie(z);
@@ -9133,7 +9279,7 @@ white-space: nowrap;
     // e cooldown dos ataques especiais continuam como estavam
     var hp = Math.round(36 * (1 + tier * 0.36) * (isFinal ? 1.3 : 1) * (earlyBoss ? 1.25 : 1)
       * DIFF_BOSS_HP);
-    var bossAngle = effYaw + srand(-0.1, 0.1);
+    var bossAngle = effYaw + ctxRange("w" + wave + ":boss:angle", -0.1, 0.1);
     var bossF = forwardVec(bossAngle);
     var z = spawnZombie(sc.type, false, 0, {
       wx: px + bossF.x * (WORLD_DIST + 0.2), wz: pz + bossF.z * (WORLD_DIST + 0.2),
@@ -9571,7 +9717,8 @@ white-space: nowrap;
       if (segmentBlocked(wx, wz, other.x, other.z, 0.02, true)) return;
       var already = pendingExplosions.some(function (pe) { return pe.idx === j; });
       if (!already) {
-        pendingExplosions.push({ idx: j, t: srand(0.14, 0.3) });
+        pendingExplosions.push({ idx: j,
+          t: ctxRange("w" + wave + ":explosive:" + j + ":chain", 0.14, 0.3) });
         chained++;
       }
     });
@@ -9778,40 +9925,50 @@ white-space: nowrap;
     capFx(coinFx, 48);
   }
 
-  function rollWeaponDrop(g, chance) {
+  function rollWeaponDrop(g, z, chance) {
     if (!rareDropsThisWave) return; // onda repetida pelo checkpoint não rerola raro
     var effChance = (chance === undefined ? DROP_CHANCE : chance) * (hasGoldenClover ? 1.4 : 1) * soulLuckMult();
-    if (runRand() >= effChance) return;
-    var pool = WEAPON_ORDER.filter(function (id) {
-      return id !== "bazooka" && !owned[id] &&
-        !(dailyRule && dailyRule.id === "melee" && WEAPONS[id].kind === "fogo");
-    });
-    if (!pool.length) {
-      coins += 20; totalCoins += 20;
-      showToast("Drop raro!<small>Você já tem todas as armas: +20 moedas</small>");
-      playDrop();
-      return;
-    }
+    if (ctxRand(z.seedKey + ":drop:weapon") >= effChance) return;
+    // a arma do drop é a daquele zumbi na seed, tenha o jogador
+    // comprado ela antes ou não; repetida, ela melhora a raridade
+    // da que ele já tem (ou vira moedas, se já estiver no topo)
+    var pool = dailyRule && dailyRule.id === "melee"
+      ? ["axe"] : ["pistol", "shotgun", "smg", "rifle", "axe"];
     var weights = { pistol: 3, shotgun: 2.6, smg: 2.2, rifle: 1.6, axe: 2.2 };
     var total = 0;
     pool.forEach(function (id) { total += weights[id]; });
-    var r = runRand() * total, chosen = pool[0];
+    var rng = seedStream(z.seedKey + ":drop:weaponOffer");
+    var r = rng() * total, chosen = pool[0];
     for (var i = 0; i < pool.length; i++) {
       r -= weights[pool[i]];
       if (r <= 0) { chosen = pool[i]; break; }
     }
-    owned[chosen] = true;
-    markAcquired(chosen);
-    var rarity = rollRarity(false);
-    weaponRarity[chosen] = rarity;
-    weaponAmmo[chosen] = magFor(chosen);
-    weaponReserve[chosen] = (weaponReserve[chosen] || 0) + magFor(chosen) * 2;
+    var rarity = rollRarity(false, rng);
     var rar = RARITIES[rarity];
+    if (owned[chosen] && weaponRarity[chosen] &&
+        RARITY_IDX[weaponRarity[chosen]] >= RARITY_IDX[rarity]) {
+      coins += 20; totalCoins += 20;
+      showToast("Drop raro: " + WEAPONS[chosen].name + " " + rar.name +
+        "!<small>Você já tem essa arma nessa raridade ou melhor: +20 moedas</small>",
+        rar.color);
+      playDrop();
+      return;
+    }
+    var wasOwned = !!owned[chosen];
+    owned[chosen] = true;
+    if (!wasOwned) markAcquired(chosen);
+    weaponRarity[chosen] = rarity;
+    if (!wasOwned) {
+      weaponAmmo[chosen] = magFor(chosen);
+      weaponReserve[chosen] = (weaponReserve[chosen] || 0) + magFor(chosen) * 2;
+    }
     showToast("Drop raro: " + WEAPONS[chosen].name + " " + rar.name + "!<small>+" +
       Math.round(rar.weaponDmg * 100) + "% de dano e +" + Math.round(rar.weaponRate * 100) +
-      "% de cadência. " + (quickSlotIds().indexOf(chosen) >= 0
-        ? "Entrou num slot de troca rápida: toque no slot para equipar."
-        : "Foi para o inventário, toque em Inventário para equipar.") + "</small>", rar.color);
+      "% de cadência. " + (wasOwned
+        ? "Sua arma subiu de raridade."
+        : quickSlotIds().indexOf(chosen) >= 0
+          ? "Entrou num slot de troca rápida: toque no slot para equipar."
+          : "Foi para o inventário, toque em Inventário para equipar.") + "</small>", rar.color);
     addFloater(g.headX, g.headY - g.hgt * 0.22,
       (WEAPONS[chosen].name + " " + rar.name).toUpperCase() + "!", rar.color, 36);
     playDrop();
@@ -9849,27 +10006,23 @@ white-space: nowrap;
     updateHUD();
   }
 
-  function rollAmmoDrop(g) {
+  function rollAmmoDrop(g, z) {
     // munição é recurso comum: dropa também em onda repetida pelo
-    // checkpoint. O Trevo mantém o bônus relativo (x1,25:
-    // 25% vira 31,25%).
-    if (runRand() >= AMMO_DROP_CHANCE * (hasGoldenClover ? 1.25 : 1)) return;
-    var target = null;
-    if (curWeapon().kind === "fogo" && !curWeapon().infiniteAmmo) target = equipped;
-    else {
-      // arma de fogo possuída com a menor reserva
-      WEAPON_ORDER.forEach(function (id) {
-        if (owned[id] && WEAPONS[id].kind === "fogo" && !WEAPONS[id].infiniteAmmo) {
-          if (!target || reserveFor(id) < reserveFor(target)) target = id;
-        }
-      });
-    }
-    if (!target) {
+    // checkpoint. Se há drop e para qual arma é da seed daquele
+    // zumbi, troque o jogador de arma ou não; quantas balas vêm
+    // dentro é sorteio na hora, fora da seed. O Trevo mantém
+    // o bônus relativo (x1,25: 25% vira 31,25%).
+    if (ctxRand(z.seedKey + ":drop:ammo") >=
+        AMMO_DROP_CHANCE * (hasGoldenClover ? 1.25 : 1)) return;
+    if (dailyRule && dailyRule.id === "melee") {
       coins += 6; totalCoins += 6;
       addFloater(g.headX, g.headY + g.hgt * 0.28, "+6 moedas", "#ffc44d", 22);
       return;
     }
-    var amount = Math.max(1, AMMO_DROP_AMOUNT[target] || 5);
+    var ammoPool = ["pistol", "shotgun", "smg", "rifle"];
+    var target = ammoPool[Math.floor(
+      ctxRand(z.seedKey + ":drop:ammoItem") * ammoPool.length)];
+    var amount = randomAmmoDropAmount(target);
     weaponReserve[target] = reserveFor(target) + amount;
     var rect = hudTarget(ammoCount);
     for (var i = 0; i < 3; i++) {
@@ -9901,7 +10054,10 @@ white-space: nowrap;
     } else if (z.type === "armored") {
       dmg *= head ? 0.75 : 0.5;
     }
-    var crit = !opts.noCrit && runRand() < CRIT_CHANCE;
+    // crítico é sorteio na hora, fora da seed: a taxa continua 5%
+    // por golpe que acerta, mas quantos críticos saem numa jogada
+    // varia a cada repetição da mesma seed e a cada checkpoint
+    var crit = !opts.noCrit && Math.random() < CRIT_CHANCE;
     if (crit) dmg *= 2;
     // Faca depois da terceira onda: nunca derruba zumbi comum de vida
     // cheia num golpe só, nem com crítico na cabeça (sem explosão de
@@ -10012,10 +10168,14 @@ white-space: nowrap;
       }
       if (!opts.noDrop) {
         var coinRange = (TYPE_DEFS[z.type] || TYPE_DEFS.classic).coins;
+        // moedas do zumbi morto são sorteio na hora, fora da seed:
+        // mesma faixa de sempre por tipo (e o extra do boss), mas o
+        // valor muda a cada jogada e a cada volta de checkpoint
         var amount = z.boss
-          ? Math.round(130 + Math.floor((wave - 1) / 5) * 45 + srand(0, 30))
-          : Math.round(srand(coinRange[0], coinRange[1]) * (1 + scenarioIdx * 0.12) *
-              (EARLY_COIN_MULT[wave] || 1));
+          ? Math.round(130 + Math.floor((wave - 1) / 5) * 45 +
+              rand(0, 30))
+          : Math.round(rand(coinRange[0], coinRange[1]) *
+              (1 + scenarioIdx * 0.12) * (EARLY_COIN_MULT[wave] || 1));
         var coinDoubled = !!(currentEvent && currentEvent.kind === "bonus" && !z.boss);
         if (coinDoubled) amount *= 2;
         if (dailyRule && dailyRule.id === "coins") { amount *= 2; coinDoubled = true; }
@@ -10033,12 +10193,13 @@ white-space: nowrap;
         // de cada roll), boss repetido incluído
         if (dev.forceRareDrop) {
           dev.forceRareDrop = false;
-          grantStatusItem(makeStatusOffer(false), "Drop raro");
+          grantStatusItem(makeStatusOffer(false, z.seedKey + ":dev:statusOffer"),
+            "Drop raro");
         }
-        rollAmmoDrop(g);
-        rollWeaponDrop(g, z.boss ? BOSS_DROP_CHANCE : undefined);
-        rollStatusDrop(g, z.boss);
-        rollCloverDrop(g, z.boss);
+        rollAmmoDrop(g, z);
+        rollWeaponDrop(g, z, z.boss ? BOSS_DROP_CHANCE : undefined);
+        rollStatusDrop(g, z, z.boss);
+        rollCloverDrop(g, z, z.boss);
         if (z.boss) {
           showToast(z.bossName + " caiu!<small>+" + amount + " moedas" +
             (z.soulsGained ? " · +" + z.soulsGained +
@@ -10051,7 +10212,8 @@ white-space: nowrap;
       if (z.type === "mutant" && !opts.noDrop && state === "playing" && !playerDead) {
         // o mutante se divide em dois menores ao morrer
         for (var mi = 0; mi < 2; mi++) {
-          spawnZombie("mini", false, 0, { wx: z.wx + (mi === 0 ? -1.18 : 1.18), wz: z.wz - 0.64 });
+          spawnZombie("mini", false, 0, { wx: z.wx + (mi === 0 ? -1.18 : 1.18),
+            wz: z.wz - 0.64, seedKey: z.seedKey + ":mini" + mi });
           totalThisWave++;
         }
         addFloater(g.headX, g.headY - g.hgt * 0.24, "Ele se dividiu!", "#d8a8f0", 30);
@@ -10375,6 +10537,7 @@ white-space: nowrap;
     wave = n;
     ammoCrateTaken = false; // a caixa de munição volta a cada onda nova
     windowBroken = {}; // vidro das janelas laterais volta a cada onda
+    waveSpawnSeq = 0; // slots da onda: rejogar a onda repete os mesmos zumbis
     // primeira vez nesta onda na run: drops raros rolam e a fronteira
     // avança já no início, então morrer no meio da onda e rejogá-la pelo
     // checkpoint não rerola o raro. Onda já alcançada antes (rejogada)
@@ -10532,7 +10695,9 @@ white-space: nowrap;
       // o snapshot ao restaurar, então rejogar ondas não rerola drop raro
       rareDropFrontier: rareDropFrontier,
       lastDogWave: lastDogWave,
-      seed: runSeed, rngState: runRngState, livesLeft: livesLeft,
+      // só a seed: evento, mercador, zumbis e drops de cada onda
+      // derivam dela por contexto, então restaurar não rerola nada
+      seed: runSeed, livesLeft: livesLeft,
       daily: dailyMode, dailyRule: dailyRule ? dailyRule.id : null,
       dailyDateKey: dailyDateKey, runStartBankCoins: runStartBankCoins,
       // posição do jogador no cenário: o checkpoint volta para o mesmo lugar
@@ -10648,7 +10813,7 @@ white-space: nowrap;
     // Moedas de missões completadas fora de partida entram como bônus inicial.
     mode = newMode === "endless" && campaignDone ? "endless" : "campaign";
     // seed da run: a digitada, a do desafio diário ou uma nova sorteada;
-    // o gerador da run nasce dela antes de qualquer sorteio da partida
+    // todos os sorteios da partida derivam dela por contexto
     dailyMode = !!opts.daily;
     dailyRule = dailyMode ? (opts.rule || null) : null;
     dailyDateKey = dailyMode ? (opts.dateKey || "") : "";
@@ -10774,14 +10939,15 @@ white-space: nowrap;
     restoreMerchantPending = c.merchantPendingWave || 0;
     lastDogWave = c.lastDogWave || 0;
     restorePendingEvent = c.pendingEvent || null;
-    // seed e gerador voltam ao ponto do checkpoint; as vidas são as
-    // que restam na run (morte parcial já descontou), não as do snapshot
+    // a seed volta com o checkpoint e dela derivam, por contexto,
+    // os mesmos eventos, estoque, zumbis e drops das ondas
+    // rejogadas; as vidas são as que restam na run (morte parcial
+    // já descontou), não as do snapshot
     dailyMode = !!c.daily;
     dailyRule = dailyMode ? dailyRuleById(c.dailyRule) : null;
     dailyDateKey = c.dailyDateKey || "";
     if (seedIsValid(c.seed)) {
       seedRunRng(normalizeSeed(c.seed));
-      if (typeof c.rngState === "number") runRngState = c.rngState >>> 0;
     } else {
       seedRunRng(randomSeedCode());
     }
@@ -10811,7 +10977,7 @@ white-space: nowrap;
       var tryRestoreMerchant = function () {
         if (state !== "playing" || playerDead || !merchantPendingWave) return;
         if (paused && restoreTries++ < 300) { setTimeout(tryRestoreMerchant, 700); return; }
-        if (!paused) openMerchant();
+        if (!paused) openMerchant(merchantPendingWave);
       };
       setTimeout(tryRestoreMerchant, 1100);
     }
@@ -11006,13 +11172,18 @@ white-space: nowrap;
     // parede, cerca, carro ou árvore no meio: não morde através
     if (segmentBlocked(z.wx, z.wz, px, pz, 0, false)) return;
     var gate = 0.45 - (timeNow - lastBiteT);
-    if (gate > 0) { z.biteCd = gate + srand(0, 0.12); return; } // espera a vez: a pilha não morde toda no mesmo instante
+    if (gate > 0) { // espera a vez: a pilha não morde toda no mesmo instante
+      z.biteCd = gate + ctxRange(z.seedKey + ":biteGate:" + z.biteSeq, 0, 0.12);
+      return;
+    }
     lastBiteT = timeNow;
     z.biting = true;
     z.attackT = 0;
     // cachorro comum morde com intervalo maior; o Cão Alfa mantém 1,35
     var biteBase = z.type !== "dog" ? 1.65 : z.boss ? 1.35 : DOG_COMMON_BITE_CD;
-    z.biteCd = biteBase + srand(0, 0.25);
+    z.biteCd = biteBase +
+      ctxRange(z.seedKey + ":biteCd:" + z.biteSeq, 0, 0.25);
+    z.biteSeq++;
     damagePlayer(z.type === "dog" ? "O cão te mordeu!" : "Ele te pegou!", z.dmg, z.wx, z.wz);
   }
 
@@ -11151,7 +11322,8 @@ white-space: nowrap;
         if (zombies[i] !== z && zombies[i].atPlayer && zombies[i].state === "alive") taken++;
       }
       z.biteAngle = angleToPoint(z.wx, z.wz) +
-        slots[taken % slots.length] + srand(-0.1, 0.1);
+        slots[taken % slots.length] +
+        ctxRange(z.seedKey + ":biteAngle:" + (z.attackEntrySeq++), -0.1, 0.1);
     }
     if (z.biteCd <= 0 && z.dist <= BITE_MAX_DIST) bitePlayer(z);
   }
@@ -11160,6 +11332,7 @@ white-space: nowrap;
      quando o aviso começou. Sair de lá com o joystick faz ele passar
      direto; ficar no lugar custa o dano especial, maior que a mordida. */
   function resolveBossCharge(z) {
+    z.chargeSeq++;
     var dodged = z.chargeBlocked ||
       Math.hypot(px - z.chargeTx, pz - z.chargeTz) > 1.45 ||
       segmentBlocked(z.wx, z.wz, px, pz, 0, false); // carro ou tanque no meio segura a investida
@@ -11172,7 +11345,7 @@ white-space: nowrap;
     // teleportado para dentro do local onde o jogador se refugiou
     var bpl = enterablePlace();
     if (bpl && playerInsideBuilding() && !pointInBuilding(z.wx, z.wz, 0)) {
-      z.wx = bpl.x + srand(-1.2, 1.2);
+      z.wx = bpl.x + ctxRange(z.seedKey + ":chargePos:" + z.chargeSeq, -1.2, 1.2);
       z.wz = bpl.z + BUILDING_D / 2 + 5.4;
     } else {
       var bdx = z.wx - px, bdz = z.wz - pz;
@@ -11250,7 +11423,8 @@ white-space: nowrap;
         var movedAway = Math.hypot(px - z.telePx, pz - z.telePz) > 0.85;
         z.mode = "advance";
         z.pendingAttack = null;
-        z.attackCd = srand(3, 3.8) * (z.attackCdMul || 1);
+        z.attackCd = ctxRange(z.seedKey + ":attackCd:" + z.pendingAttackIdx,
+          3, 3.8) * (z.attackCdMul || 1);
         if (atk === "charge") {
           z.mode = "charge";
           z.chargeT = 0;
@@ -11263,7 +11437,13 @@ white-space: nowrap;
         } else if (atk === "summon") {
           var full = Math.min(2 + Math.floor(scenarioIdx / 3), Math.max(0, 8 - aliveCount()));
           var n = movedAway ? Math.min(1, full) : full;
-          for (var i = 0; i < n; i++) { spawnZombie(); totalThisWave++; }
+          // reforço é daquele chamado do boss na seed: interromper
+          // ou reduzir um chamado não desloca os zumbis da onda
+          for (var i = 0; i < n; i++) {
+            spawnZombie(null, false, undefined,
+              { seedKey: z.seedKey + ":summon" + z.pendingAttackIdx + ":" + i });
+            totalThisWave++;
+          }
           playBossRoar(z);
           if (movedAway) {
             addFloater(W / 2, H * 0.3, "Você quebrou o chamado!", "#8fe3c0", 36);
@@ -11298,6 +11478,7 @@ white-space: nowrap;
       if (z.attackCd <= 0) {
         var pattern = BOSS_ATTACKS[scenarioIdx];
         z.pendingAttack = pattern[z.attackIdx % pattern.length];
+        z.pendingAttackIdx = z.attackIdx;
         z.attackIdx++;
         z.mode = "telegraph";
         z.modeT = 1.05; // cerca de 1 segundo de aviso, sempre
@@ -11552,7 +11733,8 @@ white-space: nowrap;
             if (spawnTimer <= 0 && aliveCount() < maxConcurrent) {
               spawnZombie();
               toSpawn--;
-              spawnTimer = Math.max(0.42, 1.55 - Math.min(50, displayWave(wave) + endlessTier() * 6) * 0.022) * srand(0.75, 1.2);
+              spawnTimer = Math.max(0.42, 1.55 - Math.min(50, displayWave(wave) + endlessTier() * 6) * 0.022) *
+                ctxRange("w" + wave + ":spawnTimer:" + waveSpawnSeq, 0.75, 1.2);
               updateHUD();
             }
           } else if (!bossPending && aliveCount() === 0 && pendingEndT < 0) {
@@ -11607,7 +11789,8 @@ white-space: nowrap;
               // garantida; a garantia do Trevo, se caiu junto, vira drop
               ev = { kind: "merchant" };
               if (cloverGuarantee) grantCloverDrop();
-            } else if (cloverGuarantee && runRand() < 0.5) {
+            } else if (cloverGuarantee &&
+                ctxRand("w" + (wave + 1) + ":cloverGuarantee:event") < 0.5) {
               ev = rollNextEvent(wave + 1, true);
             } else {
               // fora da cota, mercador extra continua sendo sorte pura
@@ -11628,7 +11811,7 @@ white-space: nowrap;
               var tryMerchant = function () {
                 if (state !== "playing" || playerDead || intermissionT <= 0) return;
                 if ((paused || orientPaused) && merchantTries++ < 300) { setTimeout(tryMerchant, 700); return; }
-                if (!paused) openMerchant();
+                if (!paused) openMerchant(merchantPendingWave);
               };
               setTimeout(tryMerchant, 1100);
             } else if (ev) {
@@ -11761,16 +11944,18 @@ white-space: nowrap;
         if (!windowHandled && z.type === "alien" && !z.boss && !z.atPlayer) {
           z.dashCd -= dt;
           if (z.dashCd <= 0) { // teleporte curto para o lado
-            z.dashCd = srand(2, 3);
+            z.dashCd = ctxRange(z.seedKey + ":dashCd:" + z.dashSeq, 2, 3);
             var ag = zombieGeometry(z);
             if (z.camZ > 0.25) burst(ag.bodyX, ag.bodyY, ["#8fe3c0", "#c8f5e2"], 10, 130);
             playZombieVoice(z, "approach");
             var adx = px - z.wx, adz = pz - z.wz;
             var alen = Math.max(0.01, Math.hypot(adx, adz));
-            var side = runRand() < 0.5 ? -1 : 1;
+            var dashRng = seedStream(z.seedKey + ":dash:" + z.dashSeq);
+            z.dashSeq++;
+            var side = dashRng() < 0.5 ? -1 : 1;
             for (var attempt = 0; attempt < 2; attempt++) {
-              var candX = z.wx + (-adz / alen) * side * srand(2, 3.4);
-              var candZ = z.wz + (adx / alen) * side * srand(2, 3.4);
+              var candX = z.wx + (-adz / alen) * side * (2 + dashRng() * 1.4);
+              var candZ = z.wz + (adx / alen) * side * (2 + dashRng() * 1.4);
               var candFree = findFreePoint(candX, candZ, actorRadius(z));
               // teleporte nunca muda de lado da parede: quem está fora
               // continua fora (entra pela porta ou janela), quem está
@@ -11815,7 +12000,7 @@ white-space: nowrap;
             z.spitCd -= dt; // para longe e cospe ácido: atire nele antes
             if (z.spitCd < 0.85 && z.spitCd + dt >= 0.85) playZombieVoice(z, "approach");
             if (z.spitCd <= 0) {
-              z.spitCd = srand(3.6, 4.4);
+              z.spitCd = ctxRange(z.seedKey + ":spitCd:" + (z.spitSeq++), 3.6, 4.4);
               launchAcid(z);
               if (!spitterWarned) {
                 spitterWarned = true;
@@ -12042,6 +12227,39 @@ white-space: nowrap;
     });
     return out;
   }
+  /* Lote de desenho do mundo: polígonos opacos consecutivos da
+     mesma cor (e linhas opacas de mesma cor/espessura) entram num
+     caminho só, com um fill/stroke. Só junta o que já era
+     consecutivo no mesmo escopo, então a ordem de oclusão não muda;
+     qualquer desenho fora do lote descarrega o lote antes. Cor
+     translúcida nunca entra: sobreposição dela soma alfa e o
+     caminho único não somaria. */
+  var worldBatch = null, worldBatchDepth = 0;
+  function isOpaqueColor(c) {
+    return typeof c === "string" && (c.charAt(0) === "#" ||
+      c.indexOf("rgb(") === 0);
+  }
+  function beginWorldBatch(allowAlpha) {
+    if (!worldBatch) {
+      worldBatch = { kind: null, key: null, open: false, allowAlpha: false };
+    }
+    if (allowAlpha) worldBatch.allowAlpha = true;
+    worldBatchDepth++;
+  }
+  function flushWorldBatch() {
+    if (worldBatch && worldBatch.open) {
+      if (worldBatch.kind === "fill") ctx.fill(); else ctx.stroke();
+    }
+    if (worldBatch) {
+      worldBatch.kind = null; worldBatch.key = null; worldBatch.open = false;
+    }
+  }
+  function endWorldBatch() {
+    if (--worldBatchDepth <= 0) {
+      flushWorldBatch();
+      worldBatch = null; worldBatchDepth = 0;
+    }
+  }
   // Polígono do mundo: pontos {x, z, h}, h em metros de altura
   function drawWorldPolygon(points, fill, stroke, lineWidth) {
     if (sliceClipX) {
@@ -12064,7 +12282,21 @@ white-space: nowrap;
     var clipped = clipCamPolygon(camPoints);
     if (clipped.length < 3) return;
     var f = focal(), horizon = horizonY(), halfW = W / 2;
-    ctx.beginPath();
+    var batched = worldBatch && fill && !stroke &&
+      (isOpaqueColor(fill) || worldBatch.allowAlpha);
+    if (worldBatch && !batched) flushWorldBatch();
+    if (batched) {
+      var bkey = "f|" + fill;
+      if (worldBatch.key !== bkey) {
+        flushWorldBatch();
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        worldBatch.kind = "fill"; worldBatch.key = bkey;
+        worldBatch.open = true;
+      }
+    } else {
+      ctx.beginPath();
+    }
     for (var spi = 0; spi < clipped.length; spi++) {
       var spt = clipped[spi];
       var sScale = f / Math.max(0.05, spt.camZ);
@@ -12074,7 +12306,7 @@ white-space: nowrap;
       else ctx.lineTo(sx, sy);
     }
     ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (fill && !batched) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) {
       ctx.strokeStyle = stroke;
       // contorno também em metros: longe afina, perto engrossa
@@ -12110,13 +12342,34 @@ white-space: nowrap;
                              worldToCamPoint(b.x, b.z, b.h || 0));
     if (!seg) return;
     var pa = projectCamPoint(seg[0]), pb = projectCamPoint(seg[1]);
-    ctx.strokeStyle = color;
     // espessura em metros, na profundidade média do segmento
     var midZ = Math.max(0.05, (seg[0].camZ + seg[1].camZ) / 2);
-    ctx.lineWidth = clamp((lineWidth || 0.04) * focal() / midZ, 1, buttCap ? 6 : 16);
+    var widthPx = clamp((lineWidth || 0.04) * focal() / midZ, 1, buttCap ? 6 : 16);
     // contorno em segmentos usa ponta reta: ponta redonda deixava
     // um ponto escuro em cada emenda de parede e mobília
-    ctx.lineCap = buttCap ? "butt" : "round";
+    var cap = buttCap ? "butt" : "round";
+    if (worldBatch && (isOpaqueColor(color) || worldBatch.allowAlpha)) {
+      // espessura quantizada em 1/4 de pixel para o lote juntar
+      // segmentos vizinhos; diferença máxima de 1/8 de pixel
+      var qw = Math.round(widthPx * 4) / 4;
+      var lkey = "l|" + color + "|" + qw + "|" + cap;
+      if (worldBatch.key !== lkey) {
+        flushWorldBatch();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = qw;
+        ctx.lineCap = cap;
+        ctx.beginPath();
+        worldBatch.kind = "stroke"; worldBatch.key = lkey;
+        worldBatch.open = true;
+      }
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      return;
+    }
+    if (worldBatch) flushWorldBatch();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = widthPx;
+    ctx.lineCap = cap;
     ctx.beginPath();
     ctx.moveTo(pa.x, pa.y);
     ctx.lineTo(pb.x, pb.y);
@@ -12322,10 +12575,13 @@ white-space: nowrap;
     if (items.length > 1) {
       items.sort(function (a, b) { return b._camZ - a._camZ; });
     }
+    beginWorldBatch(true);
     for (var j = 0; j < items.length; j++) {
       if (bspItemCulled(items[j])) continue;
+      if (!items[j].line) flushWorldBatch();
       items[j].draw();
     }
+    endWorldBatch();
   }
   function bspItemCulled(item) {
     if (!bspCullBox || item.interior === undefined ||
@@ -12350,7 +12606,9 @@ white-space: nowrap;
   function drawBSP(node, items, depth) {
     if (!node) { drawPointItems(items); return; }
     if (!node.plane) {
+      beginWorldBatch(true);
       for (var i = 0; i < node.polys.length; i++) drawBSPPoly(node.polys[i]);
+      endWorldBatch();
       drawPointItems(items);
       return;
     }
@@ -12371,7 +12629,9 @@ white-space: nowrap;
     function drawNodeLayer() {
       if (!onItems.length) {
         // sem item sobre o plano, as faces já estão em ordem de prio
+        beginWorldBatch(true);
         for (var i = 0; i < node.polys.length; i++) drawBSPPoly(node.polys[i]);
+        endWorldBatch();
         return;
       }
       // faces do plano e itens sobre o plano, em camadas: zumbi no
@@ -12380,10 +12640,16 @@ white-space: nowrap;
         return { prio: poly.prio, draw: function () { drawBSPPoly(poly); } };
       }).concat(onItems);
       layer.sort(function (a, b) { return a.prio - b.prio; });
+      beginWorldBatch(true);
       layer.forEach(function (entry) {
         if (entry.interior !== undefined && bspItemCulled(entry)) return;
+        // item (zumbi/prop) desenha fora do lote: descarrega antes
+        // para a face anterior não pintar por cima dele; segmento
+        // de contorno entra no lote com os vizinhos
+        if (entry.x !== undefined && !entry.line) flushWorldBatch();
         entry.draw();
       });
+      endWorldBatch();
     }
     if (bspPlaneDist(node.plane, px, pz, EYE_H) >= 0) {
       drawBSP(node.back, backItems, depth + 1);
@@ -12515,12 +12781,21 @@ white-space: nowrap;
            y2 >= bspCullBox.y1 && y1 <= bspCullBox.y2;
   }
 
+  var hexRgbCache = {};
+  function hexRgb(hex) {
+    var hit = hexRgbCache[hex];
+    if (!hit) {
+      var n = parseInt(hex.slice(1), 16);
+      hit = hexRgbCache[hex] = [n >> 16, (n >> 8) & 255, n & 255];
+    }
+    return hit;
+  }
   function tintColor(hex, fr, fg, fb) {
     if (!hex || hex[0] !== "#") return hex;
-    var n = parseInt(hex.slice(1), 16);
-    var r = clamp(Math.round((n >> 16) * fr), 0, 255);
-    var g = clamp(Math.round(((n >> 8) & 255) * fg), 0, 255);
-    var b = clamp(Math.round((n & 255) * fb), 0, 255);
+    var rgb = hexRgb(hex), n = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
+    var r = clamp(Math.round((n >> 16) * fr / 4) * 4, 0, 255);
+    var g = clamp(Math.round(((n >> 8) & 255) * fg / 4) * 4, 0, 255);
+    var b = clamp(Math.round((n & 255) * fb / 4) * 4, 0, 255);
     return "rgb(" + r + "," + g + "," + b + ")";
   }
   /* Iluminação separada, sem sobreposição: fora, quem ilumina é a
@@ -12550,10 +12825,10 @@ white-space: nowrap;
     };
   }
   function shadeColor(hex, factor) {
-    var n = parseInt(hex.slice(1), 16);
-    var r = clamp(Math.round((n >> 16) * factor), 0, 255);
-    var g = clamp(Math.round(((n >> 8) & 255) * factor), 0, 255);
-    var b = clamp(Math.round((n & 255) * factor), 0, 255);
+    var rgb = hexRgb(hex), n = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
+    var r = clamp(Math.round((n >> 16) * factor / 4) * 4, 0, 255);
+    var g = clamp(Math.round(((n >> 8) & 255) * factor / 4) * 4, 0, 255);
+    var b = clamp(Math.round((n & 255) * factor / 4) * 4, 0, 255);
     return "rgb(" + r + "," + g + "," + b + ")";
   }
 
@@ -12630,16 +12905,31 @@ white-space: nowrap;
       // outras, e voltar traz as mesmas de volta (mais densas na Lua)
       var starCount = Math.round((idx === 9 ? 260 : 130) *
         (graphicsQuality === "alto" ? 1 : graphicsQuality === "medio" ? 0.55 : 0.3));
+      // estrelas agrupadas por faixa de alfa (cintilação quantizada
+      // em 1/12): um caminho e um fill por faixa, não por estrela
+      var starBuckets = [];
       for (var si = 0; si < starCount; si++) {
         var star = STAR_TABLE[si];
         var sx = panoX(star[0]);
         if (sx === null || sx < -10 || sx > W + 10) continue;
         var sy = star[1] * horizon * 0.78 - effAimY * H * 0.06;
         var tw = 0.35 + 0.65 * Math.abs(Math.sin(timeNow * star[2] + si));
-        ctx.globalAlpha = tw * (idx === 9 ? 0.95 : (1 - sy / (horizon + 1)) * 0.85);
-        ctx.fillStyle = "#e8eef7";
+        var sAlpha = tw * (idx === 9 ? 0.95 :
+          (1 - sy / (horizon + 1)) * 0.85);
+        var bucket = clamp(Math.round(sAlpha * 12), 0, 12);
+        (starBuckets[bucket] || (starBuckets[bucket] = []))
+          .push(sx, sy, star[3]);
+      }
+      ctx.fillStyle = "#e8eef7";
+      for (var sb = 0; sb < starBuckets.length; sb++) {
+        var stars = starBuckets[sb];
+        if (!stars) continue;
+        ctx.globalAlpha = sb / 12;
         ctx.beginPath();
-        ctx.arc(sx, sy, star[3], 0, Math.PI * 2);
+        for (var sj = 0; sj < stars.length; sj += 3) {
+          ctx.moveTo(stars[sj] + stars[sj + 2], stars[sj + 1]);
+          ctx.arc(stars[sj], stars[sj + 1], stars[sj + 2], 0, Math.PI * 2);
+        }
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -12649,6 +12939,7 @@ white-space: nowrap;
       // nuvens escuras em direções fixas (não na Lua nem na floresta)
       if (idx !== 9 && idx !== 3 && graphicsQuality !== "baixo") {
         ctx.fillStyle = "rgba(16,22,38,0.5)";
+        ctx.beginPath();
         for (var ci = 0; ci < 9; ci++) {
           var cAngle = CLOUD_TABLE[ci][0] + timeNow * 0.004;
           // nuvem não cobre a lua (nem o sol baixo): ela é a luz de fora
@@ -12658,11 +12949,12 @@ white-space: nowrap;
           if (cx === null) continue;
           var cy = H * (0.05 + CLOUD_TABLE[ci][1] * 0.18) - effAimY * H * 0.1;
           var cw = 80 + CLOUD_TABLE[ci][2] * 130;
-          ctx.beginPath();
+          ctx.moveTo(cx + cw, cy);
           ctx.ellipse(cx, cy, cw, cw * 0.15, 0, 0, Math.PI * 2);
+          ctx.moveTo(cx + cw * 0.42 + cw * 0.62, cy + 6);
           ctx.ellipse(cx + cw * 0.42, cy + 6, cw * 0.62, cw * 0.11, 0, 0, Math.PI * 2);
-          ctx.fill();
         }
+        ctx.fill();
       }
     }
 
@@ -12703,6 +12995,7 @@ white-space: nowrap;
 
     } else if (sc.interior) {
       // piso de concreto com grade fixa no mundo e trilhos no túnel
+      beginWorldBatch(true);
       for (var gx2 = -8; gx2 <= 8; gx2 += 2) {
         drawWorldLine({ x: gx2, z: -18, h: 0 }, { x: gx2, z: 10, h: 0 },
           "rgba(0,0,0,0.32)", 0.035);
@@ -12717,6 +13010,7 @@ white-space: nowrap;
             "rgba(190,200,210,0.5)", 0.06);
         });
       }
+      endWorldBatch();
     } else {
       // caminho / estrada norte-sul de verdade no mundo: olhando para
       // o sul ele continua na frente; olhando para o lado, cruza a tela
@@ -12726,18 +13020,21 @@ white-space: nowrap;
         { x: pathHalf, z: 11, h: 0 }, { x: -pathHalf, z: 11, h: 0 }
       ], sc.path);
       if (idx === 2 || idx === 5 || idx === 6) {
+        beginWorldBatch(true);
         for (var dz = -19; dz < 11; dz += 2.4) {
           drawWorldPolygon([
             { x: -0.09, z: dz, h: 0 }, { x: 0.09, z: dz, h: 0 },
             { x: 0.09, z: dz + 1.1, h: 0 }, { x: -0.09, z: dz + 1.1, h: 0 }
           ], idx === 6 ? "rgba(232,220,180,0.2)" : "rgba(232,220,180,0.4)");
         }
+        endWorldBatch();
       }
     }
 
     // textura do chão: pedras e tufos em pontos fixos do mundo
     // (tabela montada uma vez por passo: o hash é determinístico)
     var tufts = tuftTable(graphicsQuality);
+    beginWorldBatch(true);
     for (var ti2 = 0; ti2 < tufts.length; ti2++) {
       var tuft = tufts[ti2];
       var tProj = projectWorld(tuft[0], tuft[1]);
@@ -12749,6 +13046,7 @@ white-space: nowrap;
       TUFT_PTS[3].x = tuft[0]; TUFT_PTS[3].z = tuft[1] + tuftR * 0.8;
       drawWorldPolygon(TUFT_PTS, tuft[3]);
     }
+    endWorldBatch();
 
     drawFog(horizon, currentEvent && currentEvent.kind === "fog" ? 1 : idx === 9 ? 0.12 : idx === 3 ? 0.75 : sc.interior ? 0.3 : 0.5);
 
@@ -12767,6 +13065,7 @@ white-space: nowrap;
     });
     bspCullBox = bsp ? computeBspCullBox(bspPlace) : null;
     if (bsp) {
+      beginWorldBatch(true);
       bsp.groundPolys.forEach(function (gp) {
         if (!bspPlayerInside && !bspOtherSideVisible(gp.pts)) return;
         drawWorldPolygon(gp.pts, gp.fill, null);
@@ -12776,6 +13075,7 @@ white-space: nowrap;
             !bspOtherSideVisible([gl.a, gl.b])) return;
         drawWorldLine(gl.a, gl.b, gl.color, gl.width, true);
       });
+      endWorldBatch();
     }
 
     // respingos de sangue no chão, nos lugares onde caíram: cada
@@ -13134,6 +13434,22 @@ white-space: nowrap;
     ctx.restore();
   }
 
+  /* Lua, sol baixo e Terra como sprite em cache: o desenho com
+     degradês radiais é o mesmo todo quadro, só a posição anda com
+     a câmera. Renderiza uma vez por tamanho de tela e cola com
+     drawImage; girar a câmera não regenera nada. */
+  var skySpriteCache = {};
+  function skySprite(key, size, drawFn) {
+    var hit = skySpriteCache[key];
+    if (hit && hit.size === size) return hit.canvas;
+    var c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    var g = c.getContext("2d");
+    g.translate(size / 2, size / 2);
+    drawFn(g);
+    skySpriteCache[key] = { size: size, canvas: c };
+    return c;
+  }
   // A lua da lore: vermelha em todos os cenários externos, com o
   // clarão avermelhado combinando com o luar de moonShade.
   function drawMoon(horizon) {
@@ -13141,89 +13457,105 @@ white-space: nowrap;
     if (moonX === null) return;
     var moonY = horizon - H * 0.26;
     var moonR = Math.max(20, H * 0.038);
-    var glow = ctx.createRadialGradient(moonX, moonY, 4, moonX, moonY, H * 0.24);
-    glow.addColorStop(0, "rgba(255,110,70,0.5)");
-    glow.addColorStop(0.3, "rgba(215,70,45,0.18)");
-    glow.addColorStop(1, "rgba(215,70,45,0)");
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, H * 0.24, 0, Math.PI * 2);
-    ctx.fill();
-    var disc = ctx.createRadialGradient(
-      moonX - moonR * 0.35, moonY - moonR * 0.35, moonR * 0.15,
-      moonX, moonY, moonR);
-    disc.addColorStop(0, "#e8765a");
-    disc.addColorStop(0.65, "#cf4a34");
-    disc.addColorStop(1, "#a83226");
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-    ctx.fillStyle = disc;
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,150,110,0.4)";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    ctx.fillStyle = "rgba(120,40,28,0.55)";
-    [[-0.3, -0.2, 0.22], [0.25, 0.3, 0.16], [0.4, -0.35, 0.12], [-0.05, 0.45, 0.13]].forEach(function (cr) {
-      ctx.beginPath();
-      ctx.arc(moonX + cr[0] * moonR, moonY + cr[1] * moonR, cr[2] * moonR, 0, Math.PI * 2);
-      ctx.fill();
+    var glowR = H * 0.24;
+    var size = Math.ceil(glowR * 2 * DPR);
+    var sprite = skySprite("moon", size, function (g) {
+      g.scale(DPR, DPR);
+      var glow = g.createRadialGradient(0, 0, 4, 0, 0, glowR);
+      glow.addColorStop(0, "rgba(255,110,70,0.5)");
+      glow.addColorStop(0.3, "rgba(215,70,45,0.18)");
+      glow.addColorStop(1, "rgba(215,70,45,0)");
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(0, 0, glowR, 0, Math.PI * 2); g.fill();
+      var disc = g.createRadialGradient(
+        -moonR * 0.35, -moonR * 0.35, moonR * 0.15, 0, 0, moonR);
+      disc.addColorStop(0, "#e8765a");
+      disc.addColorStop(0.65, "#cf4a34");
+      disc.addColorStop(1, "#a83226");
+      g.beginPath(); g.arc(0, 0, moonR, 0, Math.PI * 2);
+      g.fillStyle = disc; g.fill();
+      g.strokeStyle = "rgba(255,150,110,0.4)";
+      g.lineWidth = 1.6; g.stroke();
+      g.fillStyle = "rgba(120,40,28,0.55)";
+      [[-0.3, -0.2, 0.22], [0.25, 0.3, 0.16], [0.4, -0.35, 0.12],
+       [-0.05, 0.45, 0.13]].forEach(function (cr) {
+        g.beginPath();
+        g.arc(cr[0] * moonR, cr[1] * moonR, cr[2] * moonR, 0, Math.PI * 2);
+        g.fill();
+      });
     });
+    ctx.drawImage(sprite, moonX - glowR, moonY - glowR, glowR * 2, glowR * 2);
   }
   function drawLowSun(horizon) {
     var sx = panoX(-0.45);
     if (sx === null) return;
     var sy = horizon - H * 0.09, sr = H * 0.045;
-    var glow = ctx.createRadialGradient(sx, sy, 4, sx, sy, H * 0.3);
-    glow.addColorStop(0, "rgba(255,105,60,0.75)");
-    glow.addColorStop(1, "rgba(210,60,36,0)");
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(sx, sy, H * 0.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-    ctx.fillStyle = "#dd5f3a"; ctx.fill();
+    var glowR = H * 0.3;
+    var size = Math.ceil(glowR * 2 * DPR);
+    var sprite = skySprite("sun", size, function (g) {
+      g.scale(DPR, DPR);
+      var glow = g.createRadialGradient(0, 0, 4, 0, 0, glowR);
+      glow.addColorStop(0, "rgba(255,105,60,0.75)");
+      glow.addColorStop(1, "rgba(210,60,36,0)");
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(0, 0, glowR, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(0, 0, sr, 0, Math.PI * 2);
+      g.fillStyle = "#dd5f3a"; g.fill();
+    });
+    ctx.drawImage(sprite, sx - glowR, sy - glowR, glowR * 2, glowR * 2);
   }
   function drawEarth(horizon) {
     var ex = panoX(0.5);
     if (ex === null) return;
     var ey = horizon - H * 0.3, er = Math.max(30, H * 0.062);
-    var glow = ctx.createRadialGradient(ex, ey, 4, ex, ey, er * 3.2);
-    glow.addColorStop(0, "rgba(120,180,255,0.45)");
-    glow.addColorStop(1, "rgba(120,180,255,0)");
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(ex, ey, er * 3.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2);
-    ctx.fillStyle = "#3d7ac2"; ctx.fill();
-    ctx.save();
-    ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = "#5da86a";
-    [[-0.45,-0.25,0.5,0.34],[0.3,0.15,0.55,0.4],[-0.1,0.55,0.4,0.26],[0.55,-0.5,0.34,0.24]].forEach(function (c) {
-      ctx.beginPath();
-      ctx.ellipse(ex + c[0] * er, ey + c[1] * er, c[2] * er, c[3] * er, 0.4, 0, Math.PI * 2);
-      ctx.fill();
+    var glowR = er * 3.2;
+    var size = Math.ceil(glowR * 2 * DPR);
+    var sprite = skySprite("earth", size, function (g) {
+      g.scale(DPR, DPR);
+      var glow = g.createRadialGradient(0, 0, 4, 0, 0, glowR);
+      glow.addColorStop(0, "rgba(120,180,255,0.45)");
+      glow.addColorStop(1, "rgba(120,180,255,0)");
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(0, 0, glowR, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(0, 0, er, 0, Math.PI * 2);
+      g.fillStyle = "#3d7ac2"; g.fill();
+      g.save();
+      g.beginPath(); g.arc(0, 0, er, 0, Math.PI * 2); g.clip();
+      g.fillStyle = "#5da86a";
+      [[-0.45,-0.25,0.5,0.34],[0.3,0.15,0.55,0.4],[-0.1,0.55,0.4,0.26],
+       [0.55,-0.5,0.34,0.24]].forEach(function (c) {
+        g.beginPath();
+        g.ellipse(c[0] * er, c[1] * er, c[2] * er, c[3] * er, 0.4, 0, Math.PI * 2);
+        g.fill();
+      });
+      g.fillStyle = "rgba(255,255,255,0.75)";
+      [[-0.2,-0.55,0.5,0.14],[0.35,0.45,0.55,0.15],[0,-0.05,0.7,0.12]]
+        .forEach(function (c) {
+          g.beginPath();
+          g.ellipse(c[0] * er, c[1] * er, c[2] * er, c[3] * er, -0.15, 0, Math.PI * 2);
+          g.fill();
+        });
+      g.beginPath();
+      g.ellipse(er * 0.55, 0, er * 0.75, er * 1.05, 0, 0, Math.PI * 2);
+      g.fillStyle = "rgba(2,6,18,0.42)";
+      g.fill();
+      g.restore();
     });
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
-    [[-0.2,-0.55,0.5,0.14],[0.35,0.45,0.55,0.15],[0,-0.05,0.7,0.12]].forEach(function (c) {
-      ctx.beginPath();
-      ctx.ellipse(ex + c[0] * er, ey + c[1] * er, c[2] * er, c[3] * er, -0.15, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.beginPath();
-    ctx.ellipse(ex + er * 0.55, ey, er * 0.75, er * 1.05, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(2,6,18,0.42)";
-    ctx.fill();
-    ctx.restore();
+    ctx.drawImage(sprite, ex - glowR, ey - glowR, glowR * 2, glowR * 2);
   }
 
   function drawPine(x, baseY, s, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x - 2.5 * s, baseY - 14 * s, 5 * s, 14 * s);
+    ctx.beginPath();
     for (var i = 0; i < 3; i++) {
       var w = (34 - i * 8) * s, y = baseY - (12 + i * 22) * s;
-      poly([[x - w / 2, y], [x + w / 2, y], [x, y - 34 * s]], color);
+      ctx.moveTo(x - w / 2, y);
+      ctx.lineTo(x + w / 2, y);
+      ctx.lineTo(x, y - 34 * s);
+      ctx.closePath();
     }
+    ctx.fill();
   }
   function drawBuilding(x, baseY, w, h, color, litRatio, broken, seed) {
     ctx.fillStyle = color;
@@ -13238,13 +13570,19 @@ white-space: nowrap;
     var cols = Math.max(2, Math.min(10, Math.floor(w / 24)));
     var rows = Math.max(3, Math.min(12, Math.floor(h / 28)));
     var cellW = (w - 10) / cols, cellH = (h - 12) / rows;
-    for (var cx = 0; cx < cols; cx++) {
-      for (var cy = 0; cy < rows; cy++) {
-        var lit = hash(seed + cx * 13 + cy * 29) < litRatio;
-        ctx.fillStyle = lit ? "rgba(255,205,120,0.9)" : "rgba(8,12,18,0.75)";
-        ctx.fillRect(x + 5 + cx * cellW + cellW * 0.28,
-          baseY - h + 7 + cy * cellH + cellH * 0.24,
-          Math.max(1.5, cellW * 0.44), Math.max(2, cellH * 0.52));
+    // janelas em duas passadas (acesas, apagadas): uma troca de cor
+    // por passada em vez de uma por janela; elas não se sobrepõem
+    for (var pass = 0; pass < 2; pass++) {
+      ctx.fillStyle = pass === 0
+        ? "rgba(255,205,120,0.9)" : "rgba(8,12,18,0.75)";
+      for (var cx = 0; cx < cols; cx++) {
+        for (var cy = 0; cy < rows; cy++) {
+          var lit = hash(seed + cx * 13 + cy * 29) < litRatio;
+          if ((pass === 0) !== lit) continue;
+          ctx.fillRect(x + 5 + cx * cellW + cellW * 0.28,
+            baseY - h + 7 + cy * cellH + cellH * 0.24,
+            Math.max(1.5, cellW * 0.44), Math.max(2, cellH * 0.52));
+        }
       }
     }
   }
@@ -13800,6 +14138,56 @@ white-space: nowrap;
     }
     return out;
   }
+  /* Arte de face renderizada uma vez num canvas fora da tela e
+     colada por triângulo com a mesma transformação afim de antes.
+     Antes a arte inteira (dezenas de caminhos) era redesenhada em
+     cada triângulo de cada célula, recortada: era o custo escondido
+     de placa, carro, caixa e parede com desenho. A resolução do
+     sprite acompanha o tamanho da face na tela, com teto para não
+     virar textura gigante quando encosta na câmera. O canvas é
+     reaproveitado e só cresce. */
+  var faceArtCanvas = null, faceArtCtx = null;
+  function renderFaceArtSprite(corners, art, dMin) {
+    var minU = Infinity, maxU = -Infinity, minV = Infinity, maxV = -Infinity;
+    corners.forEach(function (c) {
+      if (c.u < minU) minU = c.u;
+      if (c.u > maxU) maxU = c.u;
+      if (c.v < minV) minV = c.v;
+      if (c.v > maxV) maxV = c.v;
+    });
+    var uExtent = Math.max(0.01, maxU - minU);
+    var vExtent = Math.max(0.01, maxV - minV);
+    var ppm = clamp(focal() / Math.max(0.12, dMin) * DPR, 32, 260);
+    var w = Math.ceil(uExtent * ppm), h = Math.ceil(vExtent * ppm);
+    if (w * h > 720000) {
+      var shrink = Math.sqrt(720000 / (w * h));
+      ppm *= shrink;
+      w = Math.ceil(uExtent * ppm); h = Math.ceil(vExtent * ppm);
+    }
+    if (!faceArtCanvas) {
+      faceArtCanvas = document.createElement("canvas");
+      faceArtCtx = faceArtCanvas.getContext("2d");
+    }
+    if (faceArtCanvas.width < w || faceArtCanvas.height < h) {
+      faceArtCanvas.width = Math.max(faceArtCanvas.width, w);
+      faceArtCanvas.height = Math.max(faceArtCanvas.height, h);
+    }
+    var mainCtx = ctx;
+    ctx = faceArtCtx;
+    try {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.setLineDash([]);
+      ctx.clearRect(0, 0, w, h);
+      ctx.setTransform(ppm, 0, 0, ppm, -minU * ppm, -minV * ppm);
+      art();
+    } finally {
+      ctx = mainCtx;
+    }
+    return { canvas: faceArtCanvas, w: w, h: h,
+             minU: minU, minV: minV, uExtent: uExtent, vExtent: vExtent };
+  }
   function drawFaceArt(corners, art) {
     // corners: [TL, TR, BR, BL] com {x, z, h, u, v}
     var uExtent = Math.abs(corners[1].u - corners[0].u);
@@ -13815,6 +14203,12 @@ white-space: nowrap;
     var qMul = graphicsQuality === "baixo" ? 0.6 : 1;
     var nu = clamp(Math.ceil(uExtent / 0.85 * distort * qMul), 1, 9);
     var nv = clamp(Math.ceil(vExtent / 0.85 * Math.min(distort, 1.7) * qMul), 1, 6);
+    // face pequena na tela não precisa de grade fina: a subdivisão
+    // existe para a perspectiva, e longe o erro é subpixel
+    var facePxW = uExtent * focal() / Math.max(0.12, dMin);
+    var facePxH = vExtent * focal() / Math.max(0.12, dMin);
+    nu = Math.min(nu, clamp(Math.ceil(facePxW / 110), 1, 9));
+    nv = Math.min(nv, clamp(Math.ceil(facePxH / 110), 1, 6));
     function at(fu, fv) {
       function lerpPt(a, b, t) {
         return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t,
@@ -13824,6 +14218,7 @@ white-space: nowrap;
       return lerpPt(lerpPt(corners[0], corners[1], fu),
                     lerpPt(corners[3], corners[2], fu), fv);
     }
+    var sprite = nu * nv >= 8 ? renderFaceArtSprite(corners, art, dMin) : null;
     var drew = false;
     for (var j = 0; j < nv; j++) {
       for (var i = 0; i < nu; i++) {
@@ -13881,7 +14276,12 @@ white-space: nowrap;
             ctx.closePath();
             ctx.clip();
             ctx.transform(ax, bx, cx2, cy2, ox, oy);
-            art();
+            if (sprite) {
+              ctx.drawImage(sprite.canvas, 0, 0, sprite.w, sprite.h,
+                sprite.minU, sprite.minV, sprite.uExtent, sprite.vExtent);
+            } else {
+              art();
+            }
             ctx.restore();
             drew = true;
           }
@@ -13974,21 +14374,31 @@ white-space: nowrap;
             (0.72 + 0.28 * Math.max(0, cosView));
     return shadeColor(baseColor, f);
   }
-  function drawCylinderSide(fr, r, h0, h1, baseColor, alpha) {
-    var steps = graphicsQuality === "baixo" ? 14 : 24;
+  // Segmentos conforme o raio na tela: cilindro longe com 24 faixas
+  // gastava caminho por faixa de 2 pixels. Perto mantém o teto de
+  // antes, então silhueta e sombreamento próximos não mudam.
+  function cylSteps(fr, r) {
+    var maxSteps = graphicsQuality === "baixo" ? 14 : 24;
+    var pxR = r * (fr.proj ? fr.proj.scale : 120);
+    return clamp(Math.ceil(pxR / 3), 8, maxSteps);
+  }
+  function drawCylinderSide(fr, r, h0, h1, baseColor, alpha, off) {
+    var steps = cylSteps(fr, r);
     var az0 = fr.angCam - Math.PI / 2;
     if (alpha !== undefined && alpha < 1) {
       ctx.save();
       ctx.globalAlpha = alpha;
     }
+    beginWorldBatch(true);
     for (var i = 0; i < steps; i++) {
       var a0 = az0 + i / steps * Math.PI;
       var a1 = az0 + (i + 1) / steps * Math.PI;
       drawWorldPolygon([
-        cylPt(fr, r, a0, h0), cylPt(fr, r, a1, h0),
-        cylPt(fr, r, a1, h1), cylPt(fr, r, a0, h1)
+        cylPt(fr, r, a0, h0, off), cylPt(fr, r, a1, h0, off),
+        cylPt(fr, r, a1, h1, off), cylPt(fr, r, a0, h1, off)
       ], cylShade(fr, baseColor, (a0 + a1) / 2));
     }
+    endWorldBatch();
     if (alpha !== undefined && alpha < 1) ctx.restore();
   }
   function cylinderBody(fr, g, baseColor) {
@@ -13996,8 +14406,9 @@ white-space: nowrap;
   }
   // faixa enrolada na superfície, entre duas alturas
   function drawCylinderStrip(fr, r, h0, h1, color, off) {
-    var steps = graphicsQuality === "baixo" ? 14 : 24;
+    var steps = cylSteps(fr, r);
     var az0 = fr.angCam - Math.PI / 2;
+    beginWorldBatch(true);
     for (var i = 0; i < steps; i++) {
       var a0 = az0 + i / steps * Math.PI;
       var a1 = az0 + (i + 1) / steps * Math.PI;
@@ -14006,6 +14417,7 @@ white-space: nowrap;
         cylPt(fr, r, a1, h1, off), cylPt(fr, r, a0, h1, off)
       ], color);
     }
+    endWorldBatch();
   }
   function cylinderBand(fr, g, hb, color, widthM) {
     var w = widthM || 0.025;
@@ -14013,7 +14425,8 @@ white-space: nowrap;
   }
   // tampa como disco no plano dela, amostrado ao redor
   function drawCylinderCap(fr, r, h, color) {
-    var steps = graphicsQuality === "baixo" ? 14 : 24;
+    var steps = clamp(cylSteps(fr, r) * 2, 12,
+      graphicsQuality === "baixo" ? 14 : 24);
     var pts = [];
     for (var i = 0; i < steps; i++) {
       pts.push(cylPt(fr, r, i / steps * Math.PI * 2, h));
@@ -14035,7 +14448,10 @@ white-space: nowrap;
   }
   // retalho da superfície entre dois azimutes e duas alturas
   function drawSurfacePatch(fr, r, az0, az1, h0, h1, fill, off) {
-    var steps = Math.max(2, Math.ceil(Math.abs(az1 - az0) / 0.16));
+    var arcPx = Math.abs(az1 - az0) * r * (fr.proj ? fr.proj.scale : 120);
+    var steps = clamp(Math.ceil(arcPx / 16), 2,
+      Math.max(2, Math.ceil(Math.abs(az1 - az0) / 0.16)));
+    beginWorldBatch(true);
     for (var i = 0; i < steps; i++) {
       var a0 = az0 + (az1 - az0) * i / steps;
       var a1 = az0 + (az1 - az0) * (i + 1) / steps;
@@ -14044,11 +14460,14 @@ white-space: nowrap;
         cylPt(fr, r, a1, h1, off), cylPt(fr, r, a0, h1, off)
       ], fill);
     }
+    endWorldBatch();
   }
   // linha sobre a superfície, em azimute ou altura fixos
   function drawSurfaceLine(fr, r, az0, az1, h0, h1, color, widthM, off) {
-    var steps = Math.max(2, Math.ceil(Math.max(
-      Math.abs(az1 - az0) * r, Math.abs(h1 - h0)) / 0.14));
+    var lenM = Math.max(Math.abs(az1 - az0) * r, Math.abs(h1 - h0));
+    var steps = clamp(Math.ceil(lenM * (fr.proj ? fr.proj.scale : 120) / 18),
+      2, Math.max(2, Math.ceil(lenM / 0.14)));
+    beginWorldBatch(true);
     for (var i = 0; i < steps; i++) {
       var t0 = i / steps, t1 = (i + 1) / steps;
       drawWorldLine(
@@ -14056,6 +14475,7 @@ white-space: nowrap;
         cylPt(fr, r, az0 + (az1 - az0) * t1, h0 + (h1 - h0) * t1, off),
         color, widthM || 0.03);
     }
+    endWorldBatch();
   }
   /* Tubo deitado com eixo leste-oeste (fardo, tanque de
      combustível): anéis ao longo do eixo e faixas ao redor,
@@ -14065,9 +14485,13 @@ white-space: nowrap;
     return objWorld(fr, a, r * Math.cos(theta), cH + r * Math.sin(theta));
   }
   function drawTubeX(fr, L, r, cH, baseColor) {
-    var na = clamp(Math.ceil(L / 0.45), 2, 8);
-    var nt = graphicsQuality === "baixo" ? 12 : 20;
+    var pxScale = fr.proj ? fr.proj.scale : 120;
+    var na = clamp(Math.ceil(L * pxScale / 90), 2,
+      clamp(Math.ceil(L / 0.45), 2, 8));
+    var nt = clamp(Math.ceil(r * pxScale / 3), 8,
+      graphicsQuality === "baixo" ? 12 : 20);
     var vCam = pz - fr.wz, hCam = EYE_H - cH;
+    beginWorldBatch();
     for (var i = 0; i < na; i++) {
       var a0 = -L / 2 + L * i / na, a1 = -L / 2 + L * (i + 1) / na;
       for (var j = 0; j < nt; j++) {
@@ -14085,6 +14509,7 @@ white-space: nowrap;
         ], shadeColor(baseColor, f));
       }
     }
+    endWorldBatch();
     // tampas das pontas: a longe primeiro, a perto por cima do corpo
     var nearSign = px >= fr.wx ? 1 : -1;
     [-nearSign, nearSign].forEach(function (sign) {
@@ -14319,6 +14744,7 @@ white-space: nowrap;
     var iron = pr[4] === "#141a20";
     var fenceH = iron ? 1.08 : 0.95;
     var color = pr[4] || "#3a2f24";
+    beginWorldBatch();
     drawWorldLine({ x: x1, z: z1, h: 0.6 * fenceH },
                   { x: x2, z: z2, h: 0.6 * fenceH },
                   color, iron ? 0.035 : 0.07);
@@ -14334,6 +14760,7 @@ white-space: nowrap;
                     { x: postX, z: postZ, h: fenceH },
                     color, iron ? 0.04 : 0.09);
       if (iron) {
+        flushWorldBatch();
         var tip = projectWorld(postX, postZ, fenceH);
         if (tip.camZ > 0.1) {
           var tipW = 0.045 * tip.scale;
@@ -14342,6 +14769,7 @@ white-space: nowrap;
         }
       }
     }
+    endWorldBatch();
   }
   var PROP_SIZE = {
     tomb: [42, 0.95, 0.35], sign: [85, 1.6, 0.3], car: [42, 1.35, 1.55],
@@ -14889,6 +15317,7 @@ white-space: nowrap;
           var p2 = at(Math.min(1, (i2 + 1) / segs + ext));
           var mid = at((i2 + 0.5) / segs);
           items.push({
+            line: true,
             x: mid.x + (offsetN ? offsetN.x * 0.02 : 0),
             z: mid.z + (offsetN ? offsetN.z * 0.02 : 0),
             h: mid.h + (offsetN ? offsetN.h * 0.02 : 0),
@@ -17885,6 +18314,50 @@ white-space: nowrap;
     ctx.globalCompositeOperation = "source-over";
   }
 
+  /* Cache de sprite do corpo do zumbi, autorizado pelo usuário.
+     O corpo (dezenas de caminhos) é desenhado uma vez por quadro de
+     animação e reusado com drawImage nos ciclos seguintes. A chave
+     guarda tudo que muda o desenho: tipo, chefe, semente (paleta e
+     feridas), quadro da fase (16 por ciclo), faixa de tamanho na
+     tela e faixa de iluminação (véu, névoa, lado da luz). Sangue,
+     impacto na cabeça, mordida e janela desenham direto, sem cache,
+     porque são poses transitórias. Zumbi grande na tela (u alto)
+     também desenha direto: é um só, e sprite gigante custaria
+     memória e nitidez. Teto de memória com despejo do mais antigo. */
+  var zombieSpriteCache = new Map();
+  var zombieSpriteBytes = 0;
+  var ZOMBIE_SPRITE_CAP = 40 * 1024 * 1024;
+  var ZOMBIE_SPRITE_FRAMES = 16;
+  function zombieSpriteKey(z, amb, uR, frame) {
+    return z.type + "|" + (z.boss ? 1 : 0) + "|" + z.seed.toFixed(3) +
+      "|" + z.widthMul.toFixed(3) + "|" + frame + "|" + uR +
+      "|" + scenarioIdx + "|" + graphicsQuality +
+      "|" + Math.round(amb.veilParts[0] / 8) + "," +
+      Math.round(amb.veilParts[1] / 8) + "," +
+      Math.round(amb.veilParts[2] / 8) +
+      "|" + Math.round(amb.veilA * 25) +
+      "|" + Math.round(amb.lightSide * 4) + "|" + amb.light +
+      "|" + Math.round(amb.topA * 50) + "|" + Math.round(amb.groundA * 50);
+  }
+  function zombieSpriteGet(key) {
+    var hit = zombieSpriteCache.get(key);
+    if (hit) {
+      // toque LRU: o mais usado fica, o esquecido sai primeiro
+      zombieSpriteCache.delete(key);
+      zombieSpriteCache.set(key, hit);
+    }
+    return hit || null;
+  }
+  function zombieSpritePut(key, entry) {
+    zombieSpriteCache.set(key, entry);
+    zombieSpriteBytes += entry.bytes;
+    while (zombieSpriteBytes > ZOMBIE_SPRITE_CAP &&
+           zombieSpriteCache.size > 1) {
+      var oldest = zombieSpriteCache.keys().next().value;
+      zombieSpriteBytes -= zombieSpriteCache.get(oldest).bytes;
+      zombieSpriteCache.delete(oldest);
+    }
+  }
   function drawZombie(z) {
     syncZombie(z);
     if (z.camZ < 0.05) return;
@@ -18060,56 +18533,114 @@ white-space: nowrap;
     /* Corpo desenhado numa camada própria, recebe o véu de luz do
        cenário sobre a silhueta e só então entra na cena, com as
        mesmas transformações de antes (mordida, cambaleio, queda,
-       janela). A camada é reaproveitada e só cresce; o teto de
-       resolução evita custo quando o zumbi está colado na câmera. */
+       janela). Com cache de sprite, a camada de cada quadro de
+       animação é guardada e reusada; sem cache, é a camada
+       reaproveitada de antes, com teto de resolução. */
     var bob = Math.abs(Math.sin(z.phase)) * 2.4 * u;
     var topY = -124 * u - 5, botY = 4 * u + 5;
     var lw = Math.ceil(halfW * 2), lh = Math.ceil(botY - topY);
     var rs = Math.min(DPR, graphicsQuality === "alto" ? 1.35 :
       graphicsQuality === "medio" ? 1 : 0.75, 1300 / Math.max(lw, lh));
     var needW = Math.ceil(lw * rs), needH = Math.ceil(lh * rs);
-    if (zombieLayer.width < needW || zombieLayer.height < needH) {
-      zombieLayer.width = Math.max(zombieLayer.width, needW);
-      zombieLayer.height = Math.max(zombieLayer.height, needH);
-    }
-    var mainCtx = sceneCtx;
-    ctx = zombieLayerCtx;
-    try {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = "source-over";
-    ctx.globalAlpha = 1;
-    ctx.clearRect(0, 0, needW, needH);
-    ctx.setTransform(rs, 0, 0, rs, halfW * rs, -topY * rs);
-    // Boss sem aura nem contorno: quem indica é a barra de vida com nome,
-    // o tamanho e o modelo (coroa de ossos, espinhos, chifres).
-    if (z.type === "dog") {
-      drawDog(z, u);
-    } else if (z.type === "alien") {
-      drawAlien(z, u);
-    } else {
-      // todos os humanoides no desenho de terror aprovado
-      drawHorrorHuman(z, u, bob, headCurve);
-    }
-    // mancha de sangue breve no corpo, onde o tiro pegou
-    if (z.bloodT > 0.02) {
-      var bc = bloodColorFor(z)[0];
-      ctx.globalAlpha = Math.min(0.75, z.bloodT);
-      for (var bi = 0; bi < 4; bi++) {
-        var bx2 = (hash(z.woundSeed + bi * 3) - 0.5) * 30 * u * wm;
-        var by2 = -(34 + hash(z.woundSeed + bi * 7) * 42) * u;
-        ellipse(bx2, by2, (4 + hash(z.woundSeed + bi) * 6) * u, (5 + hash(z.woundSeed + bi * 5) * 8) * u, 0.3, bc);
+
+    var cacheable = u <= 1.6 && !z.biting && z.bloodT <= 0.02 &&
+      headCurve === 0 && !z.windowState;
+    var spriteEntry = null, spriteKey = null;
+    var renderU = u, renderBob = bob, renderPhase = z.phase;
+    var layerCanvas = zombieLayer, layerCtx = zombieLayerCtx;
+    var drawW = needW, drawH = needH;
+    if (cacheable) {
+      var uR = Math.ceil(u * 2) / 2;
+      var frame = Math.floor(((z.phase % (Math.PI * 2)) + Math.PI * 2) %
+        (Math.PI * 2) / (Math.PI * 2) * ZOMBIE_SPRITE_FRAMES);
+      spriteKey = zombieSpriteKey(z, amb, uR, frame);
+      spriteEntry = zombieSpriteGet(spriteKey);
+      if (!spriteEntry) {
+        // renderiza na faixa de tamanho acima da atual: colar
+        // encolhendo mantém a nitidez, nunca estica borrando
+        var k = uR / u;
+        renderU = uR;
+        renderPhase = (frame + 0.5) / ZOMBIE_SPRITE_FRAMES * Math.PI * 2;
+        renderBob = Math.abs(Math.sin(renderPhase)) * 2.4 * uR;
+        var cHalfW = halfW * k, cTopY = topY * k;
+        var cLw = lw * k, cLh = lh * k;
+        var cRs = Math.min(rs, 1300 / Math.max(cLw, cLh));
+        var cW = Math.ceil(cLw * cRs), cH = Math.ceil(cLh * cRs);
+        var cCanvas = document.createElement("canvas");
+        cCanvas.width = cW; cCanvas.height = cH;
+        spriteEntry = { canvas: cCanvas, w: cW, h: cH,
+          halfW: cHalfW, topY: cTopY, lw: cLw, lh: cLh, rs: cRs,
+          bytes: cW * cH * 4, fresh: true };
+        layerCanvas = cCanvas;
+        layerCtx = cCanvas.getContext("2d");
+        drawW = cW; drawH = cH;
+        // geometria de renderização na escala do sprite
+        halfW = cHalfW; topY = cTopY; lw = cLw; lh = cLh; rs = cRs;
       }
-      // escorrimento
-      ctx.strokeStyle = bc; ctx.lineWidth = Math.max(1.2, 2.4 * u); ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo((hash(z.woundSeed) - 0.5) * 18 * u, -62 * u);
-      ctx.lineTo((hash(z.woundSeed) - 0.5) * 18 * u, -62 * u + 16 * u * z.bloodT);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
     }
-    if (graphicsQuality !== "baixo") gradeZombieLayer(amb, halfW, topY, lw, lh);
-    } finally {
-      ctx = mainCtx; // a cena volta ao canvas visível, aconteça o que acontecer
+    if (!spriteEntry || spriteEntry.fresh) {
+      if (!cacheable) {
+        if (zombieLayer.width < needW || zombieLayer.height < needH) {
+          zombieLayer.width = Math.max(zombieLayer.width, needW);
+          zombieLayer.height = Math.max(zombieLayer.height, needH);
+        }
+      }
+      var mainCtx = sceneCtx;
+      var savedPhase = z.phase;
+      if (cacheable) z.phase = renderPhase;
+      ctx = layerCtx;
+      try {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, drawW, drawH);
+        ctx.setTransform(rs, 0, 0, rs, halfW * rs, -topY * rs);
+        // Boss sem aura nem contorno: quem indica é a barra de vida
+        // com nome, o tamanho e o modelo.
+        if (z.type === "dog") {
+          drawDog(z, renderU);
+        } else if (z.type === "alien") {
+          drawAlien(z, renderU);
+        } else {
+          drawHorrorHuman(z, renderU, renderBob, headCurve);
+        }
+        // mancha de sangue breve no corpo, onde o tiro pegou
+        // (só no caminho sem cache: sangue não entra no sprite)
+        if (z.bloodT > 0.02) {
+          var bc = bloodColorFor(z)[0];
+          ctx.globalAlpha = Math.min(0.75, z.bloodT);
+          for (var bi = 0; bi < 4; bi++) {
+            var bx2 = (hash(z.woundSeed + bi * 3) - 0.5) * 30 * u * wm;
+            var by2 = -(34 + hash(z.woundSeed + bi * 7) * 42) * u;
+            ellipse(bx2, by2, (4 + hash(z.woundSeed + bi) * 6) * u,
+              (5 + hash(z.woundSeed + bi * 5) * 8) * u, 0.3, bc);
+          }
+          ctx.strokeStyle = bc;
+          ctx.lineWidth = Math.max(1.2, 2.4 * u); ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo((hash(z.woundSeed) - 0.5) * 18 * u, -62 * u);
+          ctx.lineTo((hash(z.woundSeed) - 0.5) * 18 * u,
+            -62 * u + 16 * u * z.bloodT);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        if (graphicsQuality !== "baixo") {
+          gradeZombieLayer(amb, halfW, topY, lw, lh);
+        }
+      } finally {
+        ctx = mainCtx;
+        z.phase = savedPhase;
+      }
+      if (cacheable && spriteEntry && spriteEntry.fresh) {
+        spriteEntry.fresh = false;
+        zombieSpritePut(spriteKey, spriteEntry);
+        // volta à geometria da tela para colar no tamanho certo
+        var invK = u / renderU;
+        halfW = spriteEntry.halfW * invK;
+        topY = spriteEntry.topY * invK;
+        lw = spriteEntry.lw * invK;
+        lh = spriteEntry.lh * invK;
+      }
     }
 
     ctx.save();
@@ -18120,7 +18651,12 @@ white-space: nowrap;
     ctx.scale(attackScale * teleScaleX * windowSqueeze *
         (1 - hitCurve * 0.025),
       attackScale * teleScaleY * windowSquash * (1 + hitCurve * 0.018));
-    ctx.drawImage(zombieLayer, 0, 0, lw * rs, lh * rs, -halfW, topY, lw, lh);
+    if (spriteEntry) {
+      ctx.drawImage(spriteEntry.canvas, 0, 0, spriteEntry.w, spriteEntry.h,
+        -halfW, topY, lw, lh);
+    } else {
+      ctx.drawImage(zombieLayer, 0, 0, lw * rs, lh * rs, -halfW, topY, lw, lh);
+    }
     ctx.restore();
 
     // barra de vida
@@ -18197,27 +18733,57 @@ white-space: nowrap;
   /* Faixa de perigo enrolada no cilindro: as listras andam pela
      superfície conforme o jogador gira ao redor (phase sai do
      azimute da câmera), em vez de ficarem grudadas na tela. */
-  function hazardBandCylinder(fr, g, h0, h1) {
-    // grade de retalhos na superfície: listra diagonal por
-    // azimute e altura, presa ao barril de qualquer ângulo
-    var azSteps = graphicsQuality === "baixo" ? 20 : 36, hSteps = 4;
-    var az0 = fr.angCam - Math.PI / 2;
-    for (var i = 0; i < azSteps; i++) {
-      var a0 = az0 + i / azSteps * Math.PI;
-      var a1 = az0 + (i + 1) / azSteps * Math.PI;
-      for (var j = 0; j < hSteps; j++) {
-        var hh0 = h0 + j / hSteps * (h1 - h0);
-        var hh1 = h0 + (j + 1) / hSteps * (h1 - h0);
-        var s = ((a0 + a1) / 2) * g.r + ((hh0 + hh1) / 2 - h0);
-        var dark = ((s / 0.26) % 1 + 1) % 1 < 0.5;
-        drawWorldPolygon([
-          cylPt(fr, g.r, a0, hh0, 0.006),
-          cylPt(fr, g.r, a1, hh0, 0.006),
-          cylPt(fr, g.r, a1, hh1, 0.006),
-          cylPt(fr, g.r, a0, hh1, 0.006)
-        ], dark ? "#2a2416" : cylShade(fr, "#a87e28", (a0 + a1) / 2));
+  // Recorta um polígono 2D por um semiplano diagonal s + h <= limite
+  // (ou >=, com sinal -1): base das listras de perigo sem grade.
+  function clipDiagBand(pts, limit, sign) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length];
+      var da = sign * (a[0] + a[1] - limit);
+      var db = sign * (b[0] + b[1] - limit);
+      if (da <= 0) out.push(a);
+      if ((da <= 0) !== (db <= 0)) {
+        var t = da / (da - db);
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
       }
     }
+    return out;
+  }
+  function hazardBandCylinder(fr, g, h0, h1) {
+    // fundo ocre sombreado pela lua, como as células claras de antes
+    drawCylinderSide(fr, g.r, h0, h1, "#a87e28", undefined, 0.006);
+    // listras escuras diagonais presas à superfície: cada listra é
+    // um polígono no plano desenrolado (arco x altura), subdividido
+    // só o bastante para acompanhar a curva do cilindro. Antes era
+    // uma grade de 36x4 células por barril, por quadro.
+    var az0 = fr.angCam - Math.PI / 2, az1 = az0 + Math.PI;
+    var s0 = az0 * g.r, s1 = az1 * g.r;
+    var period = 0.26, darkW = period / 2;
+    var kMin = Math.floor((s0 + 0 - darkW) / period) - 1;
+    var kMax = Math.ceil((s1 + (h1 - h0)) / period) + 1;
+    beginWorldBatch();
+    for (var k = kMin; k <= kMax; k++) {
+      var rect = [[s0, 0], [s1, 0], [s1, h1 - h0], [s0, h1 - h0]];
+      var stripe = clipDiagBand(
+        clipDiagBand(rect, k * period + darkW, 1), k * period, -1);
+      if (stripe.length < 3) continue;
+      // subdivide arestas longas em azimute para a listra abraçar
+      // a curva sem virar corda reta atravessando o barril
+      var pts = [];
+      for (var i = 0; i < stripe.length; i++) {
+        var a = stripe[i], b = stripe[(i + 1) % stripe.length];
+        pts.push(a);
+        var seg = Math.ceil(Math.abs(b[0] - a[0]) / g.r / 0.3);
+        for (var j = 1; j < seg; j++) {
+          pts.push([a[0] + (b[0] - a[0]) * j / seg,
+                    a[1] + (b[1] - a[1]) * j / seg]);
+        }
+      }
+      drawWorldPolygon(pts.map(function (pt) {
+        return cylPt(fr, g.r, pt[0] / g.r, h0 + pt[1], 0.008);
+      }), "#2a2416");
+    }
+    endWorldBatch();
     cylinderBand(fr, g, h0, "rgba(5,8,10,0.55)", 0.02);
     cylinderBand(fr, g, h1, "rgba(5,8,10,0.55)", 0.02);
   }
@@ -18266,7 +18832,9 @@ white-space: nowrap;
       }
     } else {
       // boca rasgada do destroço: faixa dentada ao redor da borda
-      var azSteps = 20, az0 = fr.angCam - Math.PI / 2;
+      var azSteps = clamp(cylSteps(fr, g.r), 8, 20);
+      var az0 = fr.angCam - Math.PI / 2;
+      beginWorldBatch();
       for (var ti = 0; ti < azSteps; ti++) {
         var ta0 = az0 + ti / azSteps * Math.PI;
         var ta1 = az0 + (ti + 1) / azSteps * Math.PI;
@@ -18279,6 +18847,7 @@ white-space: nowrap;
           cylPt(fr, g.r, ta0, h - 0.2, 0.008)
         ], "#0a0806");
       }
+      endWorldBatch();
       var holeAz = Math.PI + (hash(seed + 4) - 0.5);
       var hole = azimuthDetail(fr, g, holeAz, 0.28);
       if (hole.cos > 0.05) {
@@ -18311,25 +18880,47 @@ white-space: nowrap;
     drawTubeX(fr, L, r, cH, wrecked ? "#241c15" : "#4a4c42");
     var phiC = cosR >= 0 ? 0 : Math.PI; // metade virada para a câmera
     if (!wrecked) {
-      // faixa de perigo numa posição fixa do eixo, grade na
-      // superfície do tubo
-      var aSteps = graphicsQuality === "baixo" ? 6 : 10, phiSteps = 12;
-      for (var i = 0; i < aSteps; i++) {
-        var ba0 = 0.08 + i / aSteps * 0.4;
-        var ba1 = 0.08 + (i + 1) / aSteps * 0.4;
-        for (var j = 0; j < phiSteps; j++) {
-          var bp0 = phiC - Math.PI / 2 + j / phiSteps * Math.PI;
-          var bp1 = phiC - Math.PI / 2 + (j + 1) / phiSteps * Math.PI;
-          var bs = (ba0 + ba1) / 2 + ((bp0 + bp1) / 2) * r;
-          var bdark = ((bs / 0.22) % 1 + 1) % 1 < 0.5;
-          drawWorldPolygon([
-            tubePt(fr, ba0, r + 0.008, cH, bp0),
-            tubePt(fr, ba1, r + 0.008, cH, bp0),
-            tubePt(fr, ba1, r + 0.008, cH, bp1),
-            tubePt(fr, ba0, r + 0.008, cH, bp1)
-          ], bdark ? "#2a2416" : "#a87e28");
-        }
+      // faixa de perigo numa posição fixa do eixo: fundo ocre e
+      // listras diagonais no plano desenrolado (eixo x arco), sem a
+      // grade de células de antes
+      var phi0 = phiC - Math.PI / 2, phi1 = phiC + Math.PI / 2;
+      var bandSteps = clamp(Math.ceil(r * (fr.proj ? fr.proj.scale : 120) / 3),
+        8, 16);
+      beginWorldBatch();
+      for (var bi = 0; bi < bandSteps; bi++) {
+        var bp0 = phi0 + bi / bandSteps * Math.PI;
+        var bp1 = phi0 + (bi + 1) / bandSteps * Math.PI;
+        drawWorldPolygon([
+          tubePt(fr, 0.08, r + 0.008, cH, bp0),
+          tubePt(fr, 0.48, r + 0.008, cH, bp0),
+          tubePt(fr, 0.48, r + 0.008, cH, bp1),
+          tubePt(fr, 0.08, r + 0.008, cH, bp1)
+        ], "#a87e28");
       }
+      var tPeriod = 0.22, tDark = tPeriod / 2;
+      var tkMin = Math.floor((0.08 + phi0 * r - tDark) / tPeriod) - 1;
+      var tkMax = Math.ceil((0.48 + phi1 * r) / tPeriod) + 1;
+      for (var tk = tkMin; tk <= tkMax; tk++) {
+        var trect = [[0.08, phi0 * r], [0.48, phi0 * r],
+                     [0.48, phi1 * r], [0.08, phi1 * r]];
+        var tstripe = clipDiagBand(
+          clipDiagBand(trect, tk * tPeriod + tDark, 1), tk * tPeriod, -1);
+        if (tstripe.length < 3) continue;
+        var tpts = [];
+        for (var ti2 = 0; ti2 < tstripe.length; ti2++) {
+          var ta = tstripe[ti2], tb = tstripe[(ti2 + 1) % tstripe.length];
+          tpts.push(ta);
+          var tseg = Math.ceil(Math.abs(tb[1] - ta[1]) / r / 0.3);
+          for (var tj = 1; tj < tseg; tj++) {
+            tpts.push([ta[0] + (tb[0] - ta[0]) * tj / tseg,
+                       ta[1] + (tb[1] - ta[1]) * tj / tseg]);
+          }
+        }
+        drawWorldPolygon(tpts.map(function (pt) {
+          return tubePt(fr, pt[0], r + 0.01, cH, pt[1] / r);
+        }), "#2a2416");
+      }
+      endWorldBatch();
       // aros ao redor do tubo em posições fixas do eixo
       [-0.45, 0.68].forEach(function (off) {
         for (var k = 0; k < 14; k++) {
@@ -18351,6 +18942,7 @@ white-space: nowrap;
       // válvula com volante no topo, roda encarando o sul
       objLine(fr, -0.12, 0, cH + r * 0.92, -0.12, 0, cH + r + 0.16,
         0.08, "#33373d");
+      beginWorldBatch();
       for (var wk = 0; wk < 16; wk++) {
         var wa0 = wk / 16 * Math.PI * 2, wa1 = (wk + 1) / 16 * Math.PI * 2;
         drawWorldLine(
@@ -18360,6 +18952,7 @@ white-space: nowrap;
             cH + r + 0.11 + Math.sin(wa1) * 0.2),
           "#7a3626", 0.055);
       }
+      endWorldBatch();
       objLine(fr, -0.32, 0, cH + r + 0.11, 0.08, 0, cH + r + 0.11,
         0.04, "#7a3626");
       objLine(fr, -0.12, 0, cH + r - 0.09, -0.12, 0, cH + r + 0.31,
@@ -21930,7 +22523,7 @@ white-space: nowrap;
         return zombies.filter(function (z) { return !z.decorative; })
           .map(function (z) {
             return { type: z.type, state: z.state, hp: z.hp, wx: z.wx,
-              wz: z.wz, boss: !!z.boss };
+              wz: z.wz, boss: !!z.boss, seedKey: z.seedKey };
           });
       },
       get merchantOffer() { return merchantOffer ? JSON.parse(JSON.stringify(merchantOffer)) : null; },
@@ -21943,26 +22536,48 @@ white-space: nowrap;
       get devUnlocked() { return devUnlocked; },
       get merchantQuota() { return merchantQuota.slice(); },
       get checkpointWave() { return checkpoint ? checkpoint.wave : null; },
-      // sequência de sorteios reais da run a partir de uma seed,
-      // sem perturbar o gerador da partida atual
+      // retrato fixo da seed: cota, evento e estoque do mercador
+      // por onda, tipos/direções/drops dos slots de ondas de
+      // exemplo. Chamar duas vezes, com qualquer ação no meio,
+      // devolve exatamente o mesmo retrato.
       seedRolls: function (seed) {
-        var savedSeed = runSeed, savedState = runRngState;
-        var savedEvent = currentEvent, savedDog = lastDogWave;
-        var savedQuota = merchantQuota, savedBlock = merchantQuotaBlock;
+        var saved = { seed: runSeed, hash: runSeedHash, state: runRngState,
+          event: currentEvent, dog: lastDogWave, quota: merchantQuota,
+          block: merchantQuotaBlock, clover: hasGoldenClover,
+          mode: mode, wave: wave, scenario: scenarioIdx };
         seedRunRng(normalizeSeed(seed));
-        var out = [];
+        mode = "campaign"; hasGoldenClover = false; lastDogWave = 0;
+        var out = [], events = {};
         rollMerchantQuota(1);
         out.push("quota:" + merchantQuota.join(","));
-        currentEvent = null;
-        for (var w = 2; w <= 8; w++) {
-          var ev = rollNextEvent(w, false);
-          out.push("ev" + w + ":" + (ev ? ev.kind + (ev.type ? "/" + ev.type : "") : "-"));
+        for (var w = 2; w <= 20; w++) {
+          var ev = merchantQuota.indexOf(w) >= 0
+            ? { kind: "merchant" } : rollNextEvent(w, false);
+          events[w] = ev;
+          out.push("ev" + w + ":" +
+            (ev ? ev.kind + (ev.type ? "/" + ev.type : "") : "-"));
+          var offer = makeStatusOffer(true, "w" + w + ":merchant");
+          out.push("merc" + w + ":" + offer.kind + "/" + offer.id + "/" +
+            offer.rarity + "/" + (offer.target || "-"));
         }
-        for (var i = 0; i < 12; i++) out.push("tipo:" + pickType());
-        for (var j = 0; j < 8; j++) out.push("drop:" + runRand().toFixed(6));
-        runSeed = savedSeed; runRngState = savedState;
-        currentEvent = savedEvent; lastDogWave = savedDog;
-        merchantQuota = savedQuota; merchantQuotaBlock = savedBlock;
+        [2, 7, 15].forEach(function (wv) {
+          wave = wv; scenarioIdx = scenarioForWave(wv);
+          currentEvent = events[wv] && events[wv].kind !== "merchant"
+            ? events[wv] : null;
+          for (var i = 0; i < 12; i++) {
+            var key = "w" + wv + ":z" + i;
+            out.push(key + ":" + pickType(key) + "/" +
+              spawnAngleOffset(seedStream(key + ":spawnAngle")).toFixed(4) +
+              "/mun" + ctxRand(key + ":drop:ammo").toFixed(4) +
+              "/munArma" + ctxRand(key + ":drop:ammoItem").toFixed(4) +
+              "/raro" + ctxRand(key + ":drop:status").toFixed(4));
+          }
+        });
+        runSeed = saved.seed; runSeedHash = saved.hash;
+        runRngState = saved.state; currentEvent = saved.event;
+        lastDogWave = saved.dog; merchantQuota = saved.quota;
+        merchantQuotaBlock = saved.block; hasGoldenClover = saved.clover;
+        mode = saved.mode; wave = saved.wave; scenarioIdx = saved.scenario;
         return out;
       },
       get currentEvent() { return currentEvent ? JSON.parse(JSON.stringify(currentEvent)) : null; },
@@ -22174,7 +22789,8 @@ white-space: nowrap;
         var out = 0;
         for (var i = 0; i < n; i++) {
           spawnZombie(type || "classic", false, 0,
-            { wx: px + (i % 5 - 2) * 1.6, wz: pz - 9 - Math.floor(i / 5) * 2 });
+            { wx: px + (i % 5 - 2) * 1.6, wz: pz - 9 - Math.floor(i / 5) * 2,
+              seedKey: "dev:z" + (devSpawnSeq++) });
           out++;
         }
         return out;
