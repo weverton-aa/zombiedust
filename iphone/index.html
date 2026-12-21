@@ -9319,8 +9319,8 @@ white-space: nowrap;
        derrubava o Safari para 30 FPS cravados (perde um vsync);
        1.5 mantem nitidez e devolve os 60. FPS estavel vale mais
        que nitidez maxima. */
-    var dprCap = graphicsQuality === "alto" ? (IS_IOS ? 1.5 : 1.85)
-      : graphicsQuality === "medio" ? (IS_IOS ? 1.25 : 1.4) : 1;
+    var dprCap = graphicsQuality === "alto" ? (IS_IOS ? 1.5 : 1.65)
+      : graphicsQuality === "medio" ? (IS_IOS ? 1.25 : 1.35) : 1;
     var dpr = Math.min(window.devicePixelRatio || 1, dprCap) * renderScale;
     /* Teto de pixels do canvas: DPI altíssimo ou monitor enorme
        não viram zoom nem derrubam o ritmo; a nitidez acompanha a
@@ -9383,19 +9383,28 @@ white-space: nowrap;
     }
     scaleCooldownT -= dt;
     if (frameSamples < 24 || scaleCooldownT > 0) return;
-    var rsMin = SOFTWARE_GPU ? 0.3 : 0.45;
+    var rsMin = SOFTWARE_GPU ? 0.3 : 0.6;
     // Desce se o quadro estoura o ritmo da tela ou o trabalho de
     // atualizar+desenhar passa do orçamento; sobe pelo trabalho
     // (numa tela de 60 Hz o intervalo entre quadros é sempre
     // ~16,7 ms, então ele sozinho nunca autorizaria subir de volta).
-    if ((frameMsAvg > 18.5 || workMsAvg > 11.5) && renderScale > rsMin) {
-      renderScale = Math.max(rsMin, renderScale - 0.2);
-      scaleCooldownT = 0.45;
+    /* : escala dinamica e ultimo recurso, nao o padrao.
+       A rodada merch descia com frame>18,5 ou trabalho>11,5 e so
+       subia com trabalho<6,5: em celular real ela descia rapido,
+       ficava presa embaixo e cada resize custava um quadro, com
+       FPS cravado em 30 nos dois aparelhos. Agora so desce com
+       sofrimento sustentado (frame>26ms ou trabalho>15,5ms), em
+       degrau pequeno e com pausa longa; sobe facil pelo trabalho
+       (<9,5ms), sem exigir frame curto, para nunca ficar presa. */
+    if ((frameMsAvg > 26 || workMsAvg > 15.5) && renderScale > rsMin) {
+      renderScale = Math.max(rsMin, renderScale - 0.12);
+      scaleCooldownT = 1.5;
       frameSamples = 0;
+      frameMsAvg = 16.7;
       resize();
-    } else if (workMsAvg < 6.5 && frameMsAvg < 17.5 && renderScale < 1) {
-      renderScale = Math.min(1, renderScale + 0.08);
-      scaleCooldownT = 2.5;
+    } else if (workMsAvg < 9.5 && renderScale < 1) {
+      renderScale = Math.min(1, renderScale + 0.1);
+      scaleCooldownT = 0.8;
       frameSamples = 0;
       resize();
     }
@@ -12738,6 +12747,11 @@ white-space: nowrap;
     returnJoystickBase();
   }
   function beginRun(startWaveNum) {
+    /* Toda partida comeca em escala cheia (60 como padrao); a
+       escala dinamica so entra se o aparelho sofrer de verdade. */
+    if (renderScale !== 1) { renderScale = 1; resize(); }
+    frameMsAvg = 16.7; workMsAvg = 8; frameSamples = 0;
+    scaleCooldownT = 2;
     resetAimAssist();
     ensureAudio();
     state = "playing";
