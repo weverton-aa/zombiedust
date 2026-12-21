@@ -2858,6 +2858,119 @@ white-space: nowrap;
   #ammoPips.stamina-full { opacity: 0; visibility: hidden; }
   .merchant-dialogue { flex:0 0 auto; margin:3px 0 4px; padding:5px 8px; border:1px solid rgba(227,168,43,.55); border-radius:12px 5px 13px 6px; background:rgba(20,16,8,.72); color:var(--bone); font-family:"Barlow",sans-serif; font-size:11.5px; line-height:1.28; text-align:left; }
   .merchant-dialogue b { display:none; font-family:"Cinzel",serif; color:var(--amber-hi); letter-spacing:.05em; text-transform:uppercase; font-size:10.5px; margin-right:7px; }
+
+  /* Merch 21/12: horizontal curta de navegador (iPhone/Android com
+     barra, 320 a 390px uteis). Mercador e inventario aproveitam a
+     largura, fala inteira, cartoes inteiros na grade rolavel,
+     detalhe compacto e Seguir/Voltar fixos sem cobrir conteudo. */
+  .inv-scroll { min-height: 0; }
+  @media (orientation: landscape) and (max-height: 560px) {
+    #merchantOverlay, #invOverlay {
+      padding: calc(6px + var(--safe-t, 0px)) calc(8px + var(--safe-r, 0px))
+        calc(6px + var(--safe-b, 0px)) calc(8px + var(--safe-l, 0px));
+    }
+    #merchantOverlay .panel.merchant-panel {
+      width: min(940px, 100%); padding: 5px 10px 6px;
+    }
+    #merchantOverlay .merchant-head h1 { font-size: 17px; }
+    .merchant-coins { font-size: 17px; }
+    #merchantOverlay #merchantLimits { display: none !important; }
+    .merchant-dialogue {
+      margin: 2px 0 3px; padding: 3px 8px; font-size: 10px;
+      line-height: 1.18; max-height: none; overflow: visible;
+    }
+    .merchant-tabs { margin: 2px 0 4px; gap: 5px; }
+    .merchant-tab { min-height: 27px; font-size: 12.5px; padding: 2px; }
+    #merchantList { min-height: 0; padding: 1px 1px 3px; }
+    .merchant-grid {
+      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 5px;
+    }
+    .merchant-tile { min-height: 92px; padding: 3px 3px 4px; gap: 0; }
+    .tile-badge { min-height: 10px; font-size: 8.5px; line-height: 1.05; }
+    .tile-ico { width: 20px; height: 20px; margin-top: 0; }
+    .tile-ico svg { width: 15px; height: 15px; }
+    .tile-name {
+      font-size: 11.5px; line-height: 1.08; white-space: nowrap;
+      overflow-wrap: normal; letter-spacing: -.02em;
+    }
+    .tile-desc { font-size: 9px; line-height: 1.1; }
+    .tile-state { font-size: 9px; line-height: 1.1; }
+    .tile-price { min-height: 18px; font-size: 14px; padding: 1px 7px; }
+    .tile-price.done, .tile-price.off { font-size: 11px; }
+    .upgrade-row { padding: 1px 0 4px; }
+    .upgrade-row + .upgrade-row { padding-top: 4px; }
+    .upgrade-row-head { font-size: 12px; }
+    .upgrade-row .merchant-tile { min-height: 84px; padding: 3px 3px 4px; }
+    .upgrade-row .tile-ico { width: 18px; height: 18px; }
+    .upgrade-row .tile-name { min-height: 13px; font-size: 12px; }
+    .upgrade-row .tile-price { min-height: 17px; font-size: 13.5px; }
+    #merchantDetail {
+      min-height: 42px; margin-top: 4px; padding: 4px 8px; gap: 7px;
+    }
+    #merchantDetail .detail-ico { flex-basis: 30px; width: 30px; height: 30px; }
+    #merchantDetail .detail-name { font-size: 13px; line-height: 1.05; }
+    #merchantDetail .detail-desc { font-size: 10.5px; line-height: 1.15; margin-top: 1px; }
+    #merchantDetail .detail-tag { font-size: 10px; line-height: 1.15; margin-top: 1px; }
+    #merchantBuyBtn { min-height: 34px; min-width: 82px; font-size: 13.5px; padding: 3px 8px; }
+    #merchantOverlay .panel-actions { margin-top: 4px; }
+    #merchantCloseBtn { min-height: 31px; font-size: 14px; }
+
+    #invOverlay .panel.wide {
+      width: min(940px, 100%); height: 100%; max-height: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      column-gap: 12px; padding: 6px 12px 7px; overflow: hidden;
+      text-align: left;
+    }
+    #invOverlay .panel.wide h1 {
+      grid-column: 1; grid-row: 1; font-size: 21px; line-height: 1.05;
+      text-align: left; padding-bottom: 2px; margin: 0;
+    }
+    #invOverlay .balance-line {
+      grid-column: 2; grid-row: 1; margin: 0; font-size: 21px;
+      align-self: center;
+    }
+    #invOverlay .balance-line .coin-dot {
+      width: 17px; height: 17px; flex-basis: 17px; font-size: 10px;
+    }
+    #invOverlay .paused-note { display: none; }
+    #invOverlay #invSlotNote {
+      grid-column: 1 / -1; grid-row: 2; margin: 1px 0 4px !important;
+      font-size: 11px; line-height: 1.2; text-align: left;
+    }
+    #invOverlay .inv-scroll {
+      grid-column: 1 / -1; grid-row: 3; overflow-y: auto;
+      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 1px 2px 3px; scrollbar-width: thin;
+      scrollbar-color: #4a3a26 transparent;
+    }
+    #invOverlay .item-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px; margin-bottom: 6px;
+    }
+    #invOverlay .inv-extra {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px; margin: 0;
+    }
+    #invOverlay .item-grid .item-card:only-child { grid-column: 1 / -1; }
+    #invOverlay .item-card { padding: 5px 9px; gap: 8px; }
+    #invOverlay .item-ico { flex-basis: 34px; width: 34px; height: 34px; }
+    #invOverlay .item-ico svg { width: 22px; height: 22px; }
+    #invOverlay .item-name { font-size: 14.5px; line-height: 1.1; }
+    #invOverlay .item-desc { font-size: 11.5px; line-height: 1.2; margin-top: 1px; }
+    #invOverlay .item-tag { font-size: 11px; }
+    #invOverlay .buy-btn {
+      min-height: 30px; min-width: 72px; font-size: 13.5px; padding: 2px 9px;
+    }
+    #invOverlay .panel-actions {
+      grid-column: 1 / -1; grid-row: 4; position: static;
+      margin: 5px 0 0; padding: 0; background: none;
+    }
+    #invCloseBtn {
+      width: min(440px, 100%); min-height: 36px; font-size: 16px;
+      padding: 2px 18px;
+    }
+  }
 </style>
 </head>
 <body data-state="menu" data-lowhp="0">
@@ -2999,7 +3112,7 @@ white-space: nowrap;
         </div>
         <button class="nav-btn dev-entry" id="devMenuBtn" type="button" style="display:none">Menu de desenvolvedor</button>
         <div class="menu-foot">
-          <span class="test-badge"></span>
+          
         </div>
         <p class="pc-start-hint" data-i18n="1">No PC: ao jogar, o mouse fica capturado para mirar. <b>WASD</b> anda, <b>clique</b> atira, <b>E</b> ou <b>I</b> inventário, <b>F</b> tela cheia, <b>Esc</b> pausa e solta o mouse.</p>
       </div>
@@ -3256,8 +3369,8 @@ white-space: nowrap;
       <p class="paused-note">Jogo pausado. Toque em Equipar para trocar de arma e voltar à luta.</p>
       <div class="balance-line"><span class="coin-dot">$</span><span id="invCoins">0</span></div>
       <p class="inv-note" id="invSlotNote" style="margin:0 0 12px"></p>
-      <div class="item-grid" id="invList"></div>
-      <div class="inv-extra" id="invExtra"></div>
+      <div class="inv-scroll"><div class="item-grid" id="invList"></div>
+      <div class="inv-extra" id="invExtra"></div></div>
       <div class="panel-actions">
         <button class="big-btn" id="invCloseBtn" type="button">Voltar ao jogo</button>
       </div>
@@ -3572,6 +3685,8 @@ white-space: nowrap;
       return /swiftshader|llvmpipe|software|basic render/i.test(rn);
     } catch (e) { return false; }
   })();
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var ctx = canvas.getContext("2d", { alpha: false });
   /* Contexto da cena guardado à parte: desenhar zumbi troca ctx pela
      camada fora da tela e devolve no fim. Se algo falhar no meio dessa
@@ -9200,8 +9315,12 @@ white-space: nowrap;
     if (document.body.getAttribute("data-orient") !== orientValue) {
       document.body.setAttribute("data-orient", orientValue);
     }
-    var dprCap = graphicsQuality === "alto" ? 1.85
-      : graphicsQuality === "medio" ? 1.4 : 1;
+    /* iPhone/iPad: teto menor no alto. A tela retina em 1.85
+       derrubava o Safari para 30 FPS cravados (perde um vsync);
+       1.5 mantem nitidez e devolve os 60. FPS estavel vale mais
+       que nitidez maxima. */
+    var dprCap = graphicsQuality === "alto" ? (IS_IOS ? 1.5 : 1.85)
+      : graphicsQuality === "medio" ? (IS_IOS ? 1.25 : 1.4) : 1;
     var dpr = Math.min(window.devicePixelRatio || 1, dprCap) * renderScale;
     /* Teto de pixels do canvas: DPI altíssimo ou monitor enorme
        não viram zoom nem derrubam o ritmo; a nitidez acompanha a
@@ -9264,17 +9383,17 @@ white-space: nowrap;
     }
     scaleCooldownT -= dt;
     if (frameSamples < 24 || scaleCooldownT > 0) return;
-    var rsMin = SOFTWARE_GPU ? 0.3 : 0.6;
+    var rsMin = SOFTWARE_GPU ? 0.3 : 0.45;
     // Desce se o quadro estoura o ritmo da tela ou o trabalho de
     // atualizar+desenhar passa do orçamento; sobe pelo trabalho
     // (numa tela de 60 Hz o intervalo entre quadros é sempre
     // ~16,7 ms, então ele sozinho nunca autorizaria subir de volta).
-    if ((frameMsAvg > 19.5 || workMsAvg > 13) && renderScale > rsMin) {
-      renderScale = Math.max(rsMin, renderScale - 0.16);
-      scaleCooldownT = 0.8;
+    if ((frameMsAvg > 18.5 || workMsAvg > 11.5) && renderScale > rsMin) {
+      renderScale = Math.max(rsMin, renderScale - 0.2);
+      scaleCooldownT = 0.45;
       frameSamples = 0;
       resize();
-    } else if (workMsAvg < 7.5 && frameMsAvg < 18.5 && renderScale < 1) {
+    } else if (workMsAvg < 6.5 && frameMsAvg < 17.5 && renderScale < 1) {
       renderScale = Math.min(1, renderScale + 0.08);
       scaleCooldownT = 2.5;
       frameSamples = 0;
