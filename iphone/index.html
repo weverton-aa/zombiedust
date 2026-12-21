@@ -2971,6 +2971,140 @@ white-space: nowrap;
       padding: 2px 18px;
     }
   }
+
+  /* Horizontal 21/12: revisao completa deitado. Todas as telas
+     usam a largura como mercador e inventario ja usavam: painel
+     largo e baixo, titulo compacto, grades em mais colunas,
+     topicos lado a lado e Voltar fixo no pe sem cobrir conteudo.
+     Vertical nao muda. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    body.landscape-compact .overlay {
+      padding: calc(6px + var(--safe-t, 0px)) calc(8px + var(--safe-r, 0px))
+        calc(6px + var(--safe-b, 0px)) calc(8px + var(--safe-l, 0px));
+    }
+    body.landscape-compact .panel, body.landscape-compact .panel.wide {
+      width: min(940px, 100%); height: 100%; max-height: 100%;
+      padding: 8px 14px 10px; overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: #4a3a26 transparent;
+    }
+    .panel h1, .panel.wide h1 {
+      font-size: 25px; line-height: 1.05; margin: 0; padding-bottom: 2px;
+    }
+    .panel .tagline, .panel .paused-note {
+      margin: 0 0 7px; font-size: 12px; line-height: 1.3;
+    }
+    .moon-divider { margin: 0 auto 4px; }
+    .moon-divider .moon { width: 14px; height: 14px; flex-basis: 14px; }
+    .big-btn { min-height: 42px; font-size: 20px; padding: 4px 26px; }
+    .ghost-btn { min-height: 40px; font-size: 17px; padding: 4px 20px; }
+    .nav-btn { width: 100%; min-height: 40px; font-size: 15.5px; padding: 3px 6px; }
+    .panel-actions {
+      position: sticky; bottom: -10px; z-index: 2;
+      margin: 8px -14px -10px; padding: 8px 14px 10px;
+      background: linear-gradient(180deg, rgba(8,13,19,0), rgba(8,13,19,.97) 36%);
+    }
+    /* menu e Mais: painel na proporcao da tela, botoes iguais */
+    body.landscape-compact #startOverlay .panel, body.landscape-compact #moreOverlay .panel {
+      width: min(860px, 100%); height: 100%; display: flex; flex-direction: column;
+      justify-content: center; padding: 6px 18px 8px;
+    }
+    #startOverlay .panel h1 { font-size: 27px; }
+    #startOverlay .tagline { margin: 1px 0 6px; font-size: 12.5px; }
+    #startOverlay .menu-actions { gap: 5px; }
+    #startOverlay .big-btn { min-height: 40px; font-size: 19px; }
+    #startOverlay .ghost-btn { min-height: 36px; font-size: 16px; }
+    #startOverlay .seed-toggle { min-height: 28px; font-size: 13.5px; }
+    #startOverlay .home-nav .nav-btn { min-height: 36px; }
+    #startOverlay .test-badge { min-height: 20px; font-size: 11px; margin-top: 5px; }
+    #startOverlay .daily-info { margin: 0 auto; font-size: 12.5px; line-height: 1.3; }
+    #startOverlay .home-nav { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 7px; margin-top: 2px; }
+    #moreOverlay .home-nav {
+      grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; margin-top: 4px;
+    }
+    #moreOverlay .more-wide { grid-column: auto; }
+    #moreOverlay .panel-actions {
+      position: static; margin: 10px 0 0; padding: 0; background: none;
+    }
+    /* configuracoes e pausa: topicos em duas colunas */
+    body.landscape-compact #settingsOverlay .panel, body.landscape-compact #pauseOverlay .panel {
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      column-gap: 10px; align-content: start;
+    }
+    #settingsOverlay .panel > h1, #settingsOverlay .panel > .tagline,
+    #settingsOverlay .panel > .panel-actions,
+    #pauseOverlay .panel > h1, #pauseOverlay .panel > .tagline,
+    #pauseOverlay .panel > .pause-continue, #pauseOverlay .panel > .seed-line,
+    #pauseOverlay .panel > .pause-lives, #pauseOverlay .panel > .daily-note,
+    #pauseOverlay .panel > .nav-grid, #pauseOverlay .panel > .pause-exit {
+      grid-column: 1 / -1;
+    }
+    .topic-box { max-width: none; margin: 5px 0; }
+    .topic-head { min-height: 40px; padding: 7px 13px; font-size: 16px; }
+    .topic-body { padding: 2px 13px 10px; }
+    .volume-row, .settings-block { max-width: none; margin: 0 0 10px; }
+    .volume-row label { font-size: 14px; margin-bottom: 3px; }
+    .volume-row input[type="range"] { height: 28px; }
+    .settings-block > .block-label { font-size: 14.5px; margin-bottom: 4px; }
+    .settings-block .block-hint { font-size: 11.5px; line-height: 1.3; margin-top: 4px; }
+    .quality-btn { min-height: 38px; font-size: 16px; }
+    #pauseOverlay .pause-continue { position: static; margin: 2px 0 0; padding: 0; background: none; }
+    #pauseOverlay .seed-line { margin-top: 5px; font-size: 13px; }
+    #pauseOverlay .pause-lives { margin-top: 3px; font-size: 13px; }
+    #pauseOverlay .nav-grid {
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      max-width: none; gap: 7px; margin: 7px 0 4px;
+    }
+    #pauseOverlay .pause-exit {
+      margin-top: 8px; padding-top: 8px; text-align: center;
+    }
+    /* grades de conteudo: mais colunas, cartoes baixos */
+    .item-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-bottom: 8px; }
+    .item-card { padding: 7px 9px; gap: 8px; }
+    .item-ico { flex-basis: 36px; width: 36px; height: 36px; }
+    .item-name { font-size: 15px; }
+    .item-desc { font-size: 11.5px; line-height: 1.25; }
+    .item-tag { font-size: 11px; }
+    .buy-btn { min-height: 34px; min-width: 72px; font-size: 14px; padding: 3px 9px; }
+    .mission-reward { font-size: 16px; }
+    .best-grid { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 7px; margin-bottom: 8px; }
+    .best-card { padding: 7px 6px; }
+    .best-fig { height: 46px; }
+    .best-fig svg { height: 46px; }
+    .best-name { font-size: 16px; }
+    .best-where { font-size: 10px; }
+    .best-desc { font-size: 11px; line-height: 1.25; }
+    .stats { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; margin: 4px 0 8px; }
+    .stat { padding: 6px; }
+    .stat .v { font-size: 23px; }
+    .stat.wide { grid-column: span 2; }
+    .stat.wide .v { font-size: 20px; }
+    .story-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; margin-bottom: 8px; }
+    .story-card { padding: 8px 10px; gap: 9px; }
+    .story-num { flex-basis: 28px; width: 28px; height: 28px; font-size: 16px; }
+    .story-title { font-size: 17px; }
+    .story-text { font-size: 12.5px; line-height: 1.35; }
+    .balance-line { margin: 2px 0 7px; font-size: 23px; }
+    .records-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; margin-bottom: 8px; }
+    .record-row { min-height: 46px; padding: 7px 11px; }
+    .guide { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px 18px; margin: 2px 0 8px; }
+    .guide h2 { font-size: 17px; }
+    .guide p { font-size: 12.5px; line-height: 1.35; }
+    .howto { max-width: none; gap: 7px; font-size: 13.5px; margin-bottom: 10px; }
+    .pad-map-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .dev-grid { grid-template-columns: repeat(3, minmax(0,1fr)); max-width: none; gap: 7px; }
+    .dev-grid .nav-btn { min-height: 40px; }
+    .dev-row { max-width: none; margin: 5px auto; }
+    /* inventario: grade em tres colunas como as outras telas */
+    #invOverlay .item-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    #invOverlay .inv-extra { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    #invOverlay .item-grid .item-card:only-child { grid-column: auto; }
+    #invOverlay .panel-actions {
+      position: static; margin: 5px 0 0; padding: 0; background: none;
+    }
+    #merchantOverlay .panel-actions {
+      position: static; margin-top: 4px; padding: 0; background: none;
+    }
+  }
 </style>
 </head>
 <body data-state="menu" data-lowhp="0">
@@ -3685,8 +3819,6 @@ white-space: nowrap;
       return /swiftshader|llvmpipe|software|basic render/i.test(rn);
     } catch (e) { return false; }
   })();
-  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent || "") ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var ctx = canvas.getContext("2d", { alpha: false });
   /* Contexto da cena guardado à parte: desenhar zumbi troca ctx pela
      camada fora da tela e devolve no fim. Se algo falhar no meio dessa
@@ -9315,12 +9447,8 @@ white-space: nowrap;
     if (document.body.getAttribute("data-orient") !== orientValue) {
       document.body.setAttribute("data-orient", orientValue);
     }
-    /* iPhone/iPad: teto menor no alto. A tela retina em 1.85
-       derrubava o Safari para 30 FPS cravados (perde um vsync);
-       1.5 mantem nitidez e devolve os 60. FPS estavel vale mais
-       que nitidez maxima. */
-    var dprCap = graphicsQuality === "alto" ? (IS_IOS ? 1.5 : 1.65)
-      : graphicsQuality === "medio" ? (IS_IOS ? 1.25 : 1.35) : 1;
+    var dprCap = graphicsQuality === "alto" ? 1.85
+      : graphicsQuality === "medio" ? 1.4 : 1;
     var dpr = Math.min(window.devicePixelRatio || 1, dprCap) * renderScale;
     /* Teto de pixels do canvas: DPI altíssimo ou monitor enorme
        não viram zoom nem derrubam o ritmo; a nitidez acompanha a
@@ -9388,7 +9516,7 @@ white-space: nowrap;
     // atualizar+desenhar passa do orçamento; sobe pelo trabalho
     // (numa tela de 60 Hz o intervalo entre quadros é sempre
     // ~16,7 ms, então ele sozinho nunca autorizaria subir de volta).
-    /* : escala dinamica e ultimo recurso, nao o padrao.
+    /* fps60 21/12: escala dinamica e ultimo recurso, nao o padrao.
        A rodada merch descia com frame>18,5 ou trabalho>11,5 e so
        subia com trabalho<6,5: em celular real ela descia rapido,
        ficava presa embaixo e cada resize custava um quadro, com
@@ -20519,6 +20647,22 @@ white-space: nowrap;
     // sair pela porta girando: a parede lateral, projetada enorme no
     // limiar, desenhava por cima e o cenario sumia atras dela.
     if (segmentCrossesBuilding(x, z, pl)) return "far";
+    /* Item alem da construcao cuja linha de visao raspa a quina:
+       o centro nao cruza a caixa encolhida, mas o cartaz (cerca,
+       lapide, barril, zumbi) se espalha sobre a parede na tela.
+       Classificado "near", ele desenhava depois da BSP, por cima
+       da parede e de quem estava atras dele. Se a linha cruza a
+       caixa expandida pela largura do cartaz e o item ja passou
+       da construcao, desenha antes da BSP: a parede cobre o que
+       esta atras dela e o resto continua visivel ao lado. */
+    var ex1 = pl.x - BUILDING_W / 2 - 1.0, ex2 = pl.x + BUILDING_W / 2 + 1.0;
+    var ez1 = pl.z - BUILDING_D / 2 - 1.0, ez2 = pl.z + BUILDING_D / 2 + 1.0;
+    var itemPast = x < ex1 || x > ex2 || z < ez1 || z > ez2;
+    var playerPast = px < ex1 || px > ex2 || pz < ez1 || pz > ez2;
+    if (itemPast && playerPast && segmentBoxEntry(px, pz, x, z,
+          { x1: ex1, x2: ex2, z1: ez1, z2: ez2 })) {
+      return "farCorner";
+    }
     // Quina: a linha ate o centro nao cruza a casa, mas o cartaz do
     // corpo e mais largo que o centro e a lateral dele se espalha
     // sobre a parede da frente na tela. Desenhado depois da BSP
