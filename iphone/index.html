@@ -1243,6 +1243,26 @@ white-space: nowrap;
     flex: 0 0 auto; min-width: 92px; max-width: 128px; min-height: 44px;
     font-size: 16px; white-space: normal; line-height: 1.08; padding: 5px 10px;
   }
+  .detail-actions { flex: 0 0 auto; display: flex; gap: 5px; align-items: stretch; }
+  #merchantSellBtn, #merchantSellConfirmBtn, #merchantSellCancelBtn {
+    flex: 0 0 auto; min-width: 84px; max-width: 128px; min-height: 44px;
+    font-size: 15px; white-space: normal; line-height: 1.08; padding: 5px 8px;
+  }
+  #merchantSellBtn {
+    background: linear-gradient(180deg, var(--moss-hi), var(--moss) 58%, #6e8a48);
+    color: #1e2c10;
+  }
+  #merchantSellConfirmBtn {
+    background: linear-gradient(180deg, #e08a5c, #b5502e); color: #2c1206;
+  }
+  #merchantSellCancelBtn {
+    background: rgba(236,226,200,.14); color: var(--bone);
+    border: 1px solid rgba(236,226,200,.35);
+  }
+  .tile-price.sell {
+    background: linear-gradient(180deg, var(--moss-hi), var(--moss) 58%, #6e8a48);
+    color: #1e2c10; font-size: 13.5px;
+  }
   #merchantOverlay .panel-actions {
     position: static; margin: 6px 0 0; padding: 0; background: none;
     flex: 0 0 auto;
@@ -1254,7 +1274,9 @@ white-space: nowrap;
     .tile-badge { font-size: 9px; letter-spacing: 0; }
     .tile-state { font-size: 9.5px; }
     .tile-name { font-size: 12.5px; }
-    .tile-price.done, .tile-price.off { font-size: 12px; padding: 2px 6px; white-space: normal; text-align: center; line-height: 1.05; overflow-wrap: anywhere; }
+    .tile-price.done, .tile-price.off { font-size: 11px; padding: 2px 5px; white-space: nowrap; text-align: center; line-height: 1.05; }
+    .detail-actions { flex-direction: column; }
+    #merchantSellBtn, #merchantSellConfirmBtn, #merchantSellCancelBtn { min-height: 38px; min-width: 92px; }
     #merchantDetail .detail-name { font-size: 14.5px; }
     #merchantBuyBtn { min-width: 84px; font-size: 15px; padding: 5px 8px; }
   }
@@ -1276,6 +1298,7 @@ white-space: nowrap;
     #merchantDetail .detail-ico { flex-basis: 36px; width: 36px; height: 36px; }
     #merchantDetail .detail-desc { font-size: 12px; }
     #merchantBuyBtn { min-height: 40px; min-width: 92px; }
+    #merchantSellBtn, #merchantSellConfirmBtn, #merchantSellCancelBtn { min-height: 40px; min-width: 84px; }
     #merchantOverlay .panel-actions { margin-top: 5px; }
     #merchantCloseBtn { min-height: 38px; }
   }
@@ -1302,6 +1325,7 @@ white-space: nowrap;
     #merchantDetail .detail-desc { font-size: 11px; line-height: 1.2; }
     #merchantDetail .detail-tag { font-size: 10.5px; }
     #merchantBuyBtn { min-height: 36px; min-width: 84px; font-size: 14px; }
+    #merchantSellBtn, #merchantSellConfirmBtn, #merchantSellCancelBtn { min-height: 36px; min-width: 78px; font-size: 13.5px; }
     #merchantOverlay .panel-actions { margin-top: 4px; }
     #merchantCloseBtn { min-height: 32px; font-size: 14px; }
   }
@@ -3941,9 +3965,38 @@ white-space: nowrap;
       return nav.indexOf("en") === 0 ? "en" : "pt";
     } catch (e) { return "pt"; }
   })();
-  var ZN_EN = {"Você é o coveiro do cemitério. Na noite em que uma luz caiu do céu e a lua ficou vermelha, os mortos levantaram das covas. Você pegou a faca do trabalho e enfrentou a noite.":"You are the cemetery gravedigger. On the night a light fell from the sky and the moon turned red, the dead rose from their graves. You took your work knife and faced the night.","O Patriarca cuidava deste cemitério há décadas e continua mandando depois de morto: os outros obedecem a ele. Cada lugar tem um morto assim, guardando a passagem. Derrubar ele liberta a alma dele, e alma liberta te deixa mais forte.":"The Patriarch tended this cemetery for decades and still gives orders in death: the others obey him. Every place has a dead one like him, guarding the way. Bringing him down frees his soul, and a freed soul makes you stronger.","Ao amanhecer, o sinal tinha parado e a lua estava normal. O cemitério ficou em silêncio, como se nada tivesse acontecido.":"At dawn, the signal had stopped and the moon was normal. The cemetery fell silent, as if nothing had happened.","Amuleto lendário de sorte.":"Legendary luck charm.","O velho Patriarca caiu. Isso merece desconto, mas não hoje.":"The old Patriarch fell. That deserves a discount, but not today.","loja 21/12":"shop 12/21","patriarca 21/12":"patriarch 12/21","Fazenda próxima":"Nearby Farm","O Patriarca":"The Patriarch","A Besta do Celeiro":"The Barn Beast","O Caminhoneiro Blindado":"The Armored Trucker","O Espreitador das Raízes":"The Root Stalker","O Capataz Químico":"The Chemical Foreman","O Sargento da Quarentena":"The Quarantine Sergeant","A Colmeia":"The Hive","O Sentinela Cibernético":"The Cybernetic Sentinel","Cobaia Zero (Diretor)":"Subject Zero (Director)","O Arauto Lunar":"The Lunar Herald","Ele cuidava deste cemitério. Agora, ele cobra a visita.":"He tended this cemetery. Now he collects the visit.","O celeiro abriu. Ela não veio para conversar.":"The barn opened. It did not come to talk.","A blindagem segura o corpo. A cabeça, nem tanto.":"Armor holds the body. The head, not so much.","Você só vai ver ele quando já for tarde.":"You will only see him when it is already too late.","O chão também trabalha para ele agora.":"The ground works for him now, too.","Ele ainda cumpre ordens. Você é a ordem.":"He still follows orders. You are the order.","Não é um corpo só. Nunca foi.":"It is not a single body. It never was.","O escudo cai. A paciência dele, não.":"The shield drops. His patience does not.","Ele assinou o próprio experimento.":"He signed his own experiment.","O sinal chama. Ele atende.":"The signal calls. He answers.","Blindagem frontal! Mire na cabeça!":"Frontal armor! Aim for the head!","Escudo frontal! Espere cair!":"Frontal shield! Wait for it to drop!","Ele vai atirar! Saia do lugar ou headshot!":"He is about to shoot! Move or land a headshot!","Ele sumiu! Olhe ao redor!":"He vanished! Look around!","Você desviou dos tiros!":"You dodged the shots!","Os tiros te acertaram!":"The shots hit you!","A energia te acertou!":"The energy hit you!","O projétil lunar te acertou!":"The lunar projectile hit you!","A poça tóxica te queimou!":"The toxic pool burned you!","As correntes te puxaram!":"The chains pulled you!","Você derrubou o velho Patriarca... Ele cuidava desse cemitério há décadas antes daquela luz cair do céu. O impacto foi lá pros lados da fazenda — se quer respostas, atravessa o milharal.":"You brought down the old Patriarch... He tended this cemetery for decades before that light fell from the sky. The impact was out toward the farm. If you want answers, cross the cornfield.","Essa aberração do celeiro estava guardando estilhaços brilhantes... Os fazendeiros tentaram fugir pela rodovia, mas o caos tomou o asfalto. Pega o que precisar, a estrada está bloqueada.":"That barn aberration was guarding shining shards... The farmers tried to flee down the highway, but chaos took the asphalt. Take what you need, the road is blocked.","Belo trabalho furando aquela blindagem. O rádio da cabine ainda chiava coordenadas dentro da mata fechada — estavam transportando carga pesada por lá.":"Fine work piercing that armor. The cab radio was still crackling coordinates inside the dense woods. They were hauling heavy cargo through there.","Aquela coisa se camuflava nos esporos da floresta. O rastro químico leva direto para um galpão sem identificação logo adiante.":"That thing camouflaged itself in the forest spores. The chemical trail leads straight to an unmarked warehouse just ahead.","O capataz tentou selar os caixotes orbitais, mas o gás vazou. A infecção já atingiu o centro da cidade e os militares perderam o controle.":"The foreman tried to seal the orbital crates, but the gas leaked. The infection has already reached downtown and the military lost control.","Nem a armadura tática salvou o sargento... E o pior: as ordens dele mandavam isolar a zona velha da cidade, evacuada há meses. Eles já sabiam desse vírus antes da queda.":"Not even tactical armor saved the sergeant... And worse: his orders were to isolate the old city zone, evacuated months ago. They knew about this virus before the fall.","Que alívio acabar com aquela massa de corpos. Atrás dela estava o elevador de carga pro bunker subterrâneo onde esconderam o protocolo de evacuação orbital.":"What a relief to finish that mass of bodies. Behind it was the cargo elevator to the underground bunker where they hid the orbital evacuation protocol.","Você desmontou a segurança pesada do bunker. A porta blindada à frente dá direto no laboratório principal — é onde estudavam o solo lunar.":"You dismantled the bunker's heavy security. The armored door ahead leads straight into the main laboratory, where they studied lunar soil.","O próprio diretor injetou a amostra pura... Pelo menos agora sabemos: uma antena na Lua mantém os mortos de pé. A cápsula de lançamento está pronta — e não me pergunte como eu também vou estar lá em cima.":"The director himself injected the pure sample... At least now we know: an antenna on the Moon keeps the dead standing. The launch capsule is ready, and do not ask me how I will be up there too.","O sinal da antena parou e o Arauto virou poeira. Você foi do fundo de uma cova até a superfície da Lua, coveiro... Acho que hoje a noite finalmente vai ser silenciosa.":"The antenna signal stopped and the Herald turned to dust. You went from the bottom of a grave to the surface of the Moon, gravedigger... I think tonight will finally be silent.","PV":"HP","Colete 0":"Vest 0","pts · recorde":"pts · best","Onda":"Wave","Cemitério":"Cemetery","restam 6 zumbis":"6 zombies left","Combo":"Combo","pontos x1":"points x1","Personalizar HUD":"Customize HUD","Arraste cada botão para onde preferir.":"Drag each button wherever you like.","Salvar":"Save","Restaurar padrão":"Restore default","Cancelar":"Cancel","Girando a tela · jogo pausado":"Rotating screen · game paused","Boss":"Boss","Eles estão vindo...":"They are coming...","Cemitério · Capítulo 1":"Cemetery · Chapter 1","A noite da lua vermelha":"The Night of the Red Moon","Pular":"Skip","Pistola":"Pistol","MOVER":"MOVE","Recarregar":"Reload","Inventário":"Inventory","Kit":"Kit","Bomba":"Bomb","ATIRAR":"FIRE","GOLPEAR":"SWING","Golpear":"Swing","Atirar":"Fire","Clique na tela":"Click the screen","para capturar o mouse e mirar ·":"to capture the mouse and aim ·","anda ·":"move ·","clique":"click","atira ou golpeia ·":"shoot or swing ·","inventário ·":"inventory ·","pausa ·":"pause ·","tela cheia":"fullscreen","Arraste com o mouse":"Drag with the mouse","para mirar ·":"to aim ·","segure o clique":"hold the click","para atirar ·":"to shoot ·","Você é o coveiro. Do cemitério até a Lua, sobreviva.":"You are the gravedigger. From the cemetery to the Moon, survive.","Continuar do checkpoint":"Continue from checkpoint","Jogar":"Play","Modo infinito":"Endless mode","História":"Story","Missões":"Missions","Bestiário":"Bestiary","Estatísticas":"Statistics","Almas · 0":"Souls · 0","Configurações":"Settings","Como jogar":"How to play","Zombie Nightmare: tudo que você precisa saber antes da primeira onda.":"Zombie Nightmare: everything you need to know before the first wave.","A campanha":"The campaign","Mirar e atirar":"Aim and shoot","Mover pelo cenário":"Moving around","Ouça a horda":"Listen to the horde","Boss preparando ataque":"Boss winding up an attack","Sobreviver":"Surviving","Combo, moedas e munição":"Combo, coins and ammo","Faca e fôlego":"Knife and stamina","Troca rápida de arma":"Quick weapon swap","Eventos e mercador":"Events and the merchant","Almas e melhorias permanentes":"Souls and permanent upgrades","Barris e tanques explosivos":"Explosive barrels and tanks","Pausa":"Pausing","Controle Bluetooth ou USB":"Bluetooth or USB controller","Qualidade e progresso":"Quality and progress","No computador":"On the computer","Voltar":"Back","Organizado por tópicos. Vale também no menu de pausa, e dá para navegar por toque, mouse e gamepad.":"Organized by topic. It also applies in the pause menu, and you can navigate by touch, mouse and gamepad.","Som":"Sound","Som dos efeitos":"Sound effects","Música e ambiente":"Music and ambience","Jogabilidade":"Gameplay","Sensibilidade da mira (toque e mouse)":"Aim sensitivity (touch and mouse)","50% é lento e preciso; 180% vira rápido. Não mexe no gamepad, que tem a sensibilidade dele no tópico Gamepad. Fica salvo neste aparelho.":"50% is slow and precise; 180% turns fast. It does not affect the gamepad, which has its own sensitivity in the Gamepad topic. Saved on this device.","Gráficos":"Graphics","Qualidade gráfica":"Graphics quality","Baixo":"Low","Médio":"Medium","Alto":"High","Alto é o visual completo. Médio reduz névoa e véus de luz. Baixo desliga os efeitos pesados para o celular fraco respirar, sem esconder zumbi nenhum. Fica salvo neste aparelho.":"High is the full look. Medium reduces fog and light veils. Low turns off the heavy effects so a weak phone can breathe, without hiding a single zombie. Saved on this device.","Tela":"Display","Orientação":"Orientation","Horizontal":"Landscape","Vertical":"Portrait","Híbrido":"Hybrid","Vertical é o padrão. Horizontal e Vertical travam a tela nessa posição onde o aparelho permite, em tela cheia ou no aplicativo. Híbrido gira livre com o celular, como sempre foi. Fica salvo neste aparelho e vale ao abrir o jogo.":"Portrait is the default. Landscape and Portrait lock the screen in that position where the device allows it, in fullscreen or in the app. Hybrid rotates freely with the phone, as it always has. Saved on this device and applied when the game opens.","Editar posição dos botões":"Edit button positions","Gamepad":"Gamepad","Sensibilidade do gamepad":"Gamepad sensitivity","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque. 50% é lento e preciso; 180% responde forte. Fica salvo neste aparelho.":"Applies to aiming and movement on both sticks, separate from touch sensitivity. 50% is slow and precise; 180% responds strongly. Saved on this device.","Mapa de botões do gamepad":"Gamepad button map","Ao conectar um gamepad, o mapa aparece uma vez e os botões de toque saem da tela, ficando só PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora.":"When you connect a gamepad, the map appears once and the touch buttons leave the screen, leaving only HP, wave, coins, combo, ammo and stamina. Disconnecting brings the touch HUD back right away.","Progresso":"Progress","Exportar progresso":"Export progress","Importar progresso":"Import progress","Exportar baixa um arquivo com checkpoint, missões, bestiário, estatísticas, título, capítulos da história, almas, melhorias permanentes e configurações. Importar lê esse arquivo neste aparelho ou em outro. Importar substitui o progresso atual, e o jogo pede confirmação antes.":"Export downloads a file with your checkpoint, missions, bestiary, statistics, title, story chapters, souls, permanent upgrades and settings. Import reads that file on this device or another. Importing replaces your current progress, and the game asks for confirmation first.","Importar por cima":"Import over it","Idioma":"Language","Idioma do jogo":"Game language","Vale na hora, sem reiniciar a partida. Fica salvo neste aparelho e entra no arquivo de exportar progresso.":"Applies right away, without restarting the run. Saved on this device and included in the export progress file.","Você":"You","caiu":"fell","A horda venceu desta vez.":"The horde won this time.","Novo recorde!":"New record!","Zumbis abatidos":"Zombies killed","Headshots":"Headshots","Precisão":"Accuracy","Onda alcançada":"Wave reached","Moedas coletadas":"Coins collected","Maior combo":"Best combo","Cenário alcançado":"Area reached","Jogar de novo":"Play again","Menu principal":"Main menu","Itens":"Items","Armas":"Weapons","Voltar ao jogo":"Back to the game","Jogo pausado. Toque em Equipar para trocar de arma e voltar à luta.":"Game paused. Tap Equip to switch weapons and get back to the fight.","Menu":"Menu","Zumbis e combo congelados enquanto o menu estiver aberto.":"Zombies and combo stay frozen while the menu is open.","Horizontal e Vertical travam a tela onde o aparelho permite. Híbrido gira livre. Trocar não reinicia a partida.":"Landscape and Portrait lock the screen where the device allows it. Hybrid rotates freely. Switching does not restart the run.","Arraste os botões para onde preferir. O padrão continua sendo o arranjo atual e dá para restaurar quando quiser.":"Drag the buttons wherever you like. The current layout remains the default and you can restore it whenever you want.","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque.":"Applies to aiming and movement on both sticks, separate from touch sensitivity.","Continuar":"Continue","Recomeçar do zero":"Restart from scratch","Derrote um monstro para revelar a ficha dele.":"Defeat a monster to reveal its entry.","Complete missões para ganhar moedas e títulos.":"Complete missions to earn coins and titles.","Sua campanha até aqui.":"Your campaign so far.","Almas":"Souls","Cada boss guarda a alma de quem ele foi. Derrotar ele liberta essa alma, e ela fica com você para sempre, mesmo morrendo. Gaste em melhorias permanentes: elas valem em toda partida, do zero até a Lua.":"Every boss carries the soul of who they used to be. Defeating it frees that soul, and it stays with you forever, even when you die. Spend souls on permanent upgrades: they apply to every run, from scratch to the Moon.","Capítulos desbloqueados conforme você avança na campanha.":"Chapters unlock as you advance through the campaign.","Controle":"Controller","conectado":"connected","Os botões de toque saem da tela enquanto o gamepad estiver conectado. Ficam PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora, sem perder nada.":"Touch buttons leave the screen while the gamepad is connected. HP, wave, coins, combo, ammo and stamina stay. Disconnecting brings the touch HUD back right away, without losing anything.","Analógico esq.":"Left stick","Andar no jogo · mover a seleção nos painéis":"Move in game · move selection in panels","Analógico dir.":"Right stick","Mirar, proporcional à inclinação":"Aim, proportional to tilt","RT ou RB":"RT or RB","Atirar ou golpear, segurando":"Shoot or swing, hold to keep going","Confirmar: comprar, equipar, abrir":"Confirm: buy, equip, open","Voltar nos painéis · bomba no jogo":"Back in panels · bomb in game","Abrir o inventário · navegar nos painéis":"Open the inventory · navigate panels","Slot de arma 1 e 2 · navegar e ajustar controles":"Weapon slot 1 and 2 · navigate and adjust controls","Pausar e continuar":"Pause and resume","Entendi":"Got it","Mercador":"Mysterious","misterioso":"Merchant","Um encapuzado surge da neblina entre as ondas. Ele também coleta almas. A diferença é que ele vende. Um item raro, só nesta visita.":"A hooded figure rises from the fog between waves. He collects souls too. The difference is he sells. One rare item, this visit only.","Comprar":"Buy","Recusar e seguir":"Decline and move on","Abrir o menu do jogo":"Open the game menu","Jogo de tiro em primeira pessoa contra zumbis":"First-person zombie shooter game","Joystick: arraste para mover o personagem na direção do olhar":"Joystick: drag to move your character in the direction you are looking","Menu (P)":"Menu (P)","Orientação da tela":"Screen orientation","Pontos de vida":"Health points","Slots de troca rápida de arma":"Quick weapon swap slots","Usar bomba (tecla G)":"Use bomb (G key)","Usar kit médico (tecla Q)":"Use medkit (Q key)","Escopeta":"Shotgun","Metralhadora":"SMG","Metralh.":"SMG","Rifle de precisão":"Sniper Rifle","Rifle":"Rifle","Faca":"Knife","Bazuca":"Bazooka","Equilibrada e confiável. Cartucho de 20 balas.":"Balanced and reliable. 20-round magazine.","Espalhamento que acerta vários zumbis de uma vez.":"Spread that hits several zombies at once.","Cadência altíssima para segurar a horda.":"Blistering fire rate to hold back the horde.","Dano brutal. Headshot derruba até o grandão.":"Brutal damage. A headshot drops even the brute.","A faca do trabalho. Rápida, silenciosa, gasta pouco fôlego. Dano 5,1 · alcance 2,45 m · fôlego 15 por golpe.":"The work knife. Fast, quiet, light on stamina. Damage 5.1 · reach 2.45 m · stamina 15 per swing.","Pesado e lento, mas abre caminho na horda. Dano 9 · alcance 2,45 m · fôlego 26 por golpe · acerta até 2 zumbis.":"Heavy and slow, but it opens a path through the horde. Damage 9 · reach 2.45 m · stamina 26 per swing · hits up to 2 zombies.","Recompensa de quem terminou a campanha: explosão que derruba zumbi comum num tiro só e munição infinita.":"Reward for finishing the campaign: a blast that drops common zombies in one shot, with infinite ammo.","balas":"rounds","cartuchos":"shells","Rara":"Rare","Épica":"Epic","Lendária":"Legendary","rara":"rare","épica":"epic","lendária":"legendary","Óculos de precisão":"Precision Glasses","Luvas táticas":"Tactical Gloves","Botas leves":"Light Boots","Amuleto da sorte":"Lucky Amulet","Adrenalina":"Adrenaline","Cano pesado":"Heavy Barrel","Gatilho leve":"Light Trigger","Mira holográfica":"Holographic Sight","Carregador estendido":"Extended Magazine","Trevo Dourado":"Golden Clover","Amuleto lendário de sorte. Sorte maior: drops e eventos ficam um pouco mais prováveis. A cada 5 ondas completadas com ele, garante um evento aleatório ou um drop aleatório.":"Legendary luck charm. Greater luck: drops and events become a little more likely. Every 5 waves completed with it guarantees a random event or a random drop.","Fazenda":"Farm","Estrada vazia":"Empty Road","Floresta":"Forest","Galpão":"Warehouse","Cidade":"City","Cidade abandonada":"Abandoned City","Instalação subterrânea":"Underground Facility","Laboratório":"Laboratory","Lua":"Moon","Guardião das Covas":"Grave Guardian","Fazendeiro Morto":"Dead Farmer","Caminhoneiro Blindado":"Alpha Dog","Fera da Floresta":"Forest Beast","Capataz do Galpão":"Warehouse Foreman","Corredor Zero":"Runner Zero","Mãe do Ácido":"Acid Mother","Blindado Subterrâneo":"Armored Warden","Mutante Alfa":"Alpha Mutant","Arauto Lunar":"Lunar Entity","Na noite da lua vermelha, os mortos do cemitério levantaram.":"On the night of the red moon, the cemetery dead rose.","A fazenda próxima foi um dos primeiros lugares a cair.":"The nearby farm was one of the first places to fall.","Você fugiu pela estrada. No posto, os cães já não eram mais cães.":"You fled down the road. At the gas station, the dogs were no longer dogs.","Na floresta, eles aprendem a esperar. Você só vê quando já é tarde.":"In the forest, they learn to wait. You only see them when it is too late.","No galpão você entendeu: cada lugar tem um morto que manda nos outros.":"In the warehouse you understood: every place has one dead who commands the rest.","A cidade inteira caiu. Os mortos correm atrás de você.":"The whole city fell. The dead are running after you.","Nas ruínas, só restou o cheiro de ácido e os mortos que cospem de longe.":"In the ruins, all that remains is the smell of acid and the dead who spit from afar.","As pistas levavam para baixo. Não era maldição: era um experimento.":"The clues led underground. It was no curse: it was an experiment.","Um fungo lunar escapou daqui. Os cientistas fugiram para a Lua e levaram a infecção.":"A lunar fungus escaped from here. The scientists fled to the Moon and took the infection with them.","Você subiu no último foguete. Mate quem chama os mortos e a lua volta ao normal.":"You rode the last rocket up. Kill whoever calls the dead and the moon returns to normal.","O Patriarca. Foi o primeiro a sair da terra na noite da lua vermelha.":"The Patriarch. He was the first to rise from the earth on the night of the red moon.","A fera morta que guardava o celeiro da fazenda próxima.":"The dead beast that guarded the barn on the nearby farm.","O cão que guardava o posto da estrada. Ainda guarda.":"The dog that guarded the roadside gas station. It still guards it.","O caçador que sumiu na mata anos atrás. A mata devolveu ele assim.":"The hunter who vanished into the woods years ago. The woods gave him back like this.","Mandava nos operários do galpão. Continua mandando.":"He bossed the warehouse workers around. He still does.","O primeiro caso da cidade. Depois dele, ninguém mais alcançou ninguém.":"The city's first case. After him, nobody ever caught up with anybody again.","Cuidava dos tanques químicos da cidade abandonada.":"She tended the chemical tanks of the abandoned city.","Chefe da segurança da instalação. Trancou todo mundo lá dentro.":"Head of security at the facility. He locked everyone inside.","O cientista que testou o fungo lunar em si mesmo.":"The scientist who tested the lunar fungus on himself.","A primeira cobaia do experimento. É ela quem chama os mortos.":"The experiment's first test subject. She is the one who calls the dead.","Abertura":"Opening","Final":"Ending","O Guardião das Covas":"The Grave Guardian","A fazenda próxima":"The nearby farm","A estrada e o posto":"The road and the gas station","Esconder não adianta":"Hiding does not help","Um morto manda em cada lugar":"One dead commands each place","A cidade caiu":"The city fell","Ruínas e ácido":"Ruins and acid","Não era maldição":"It was no curse","O plano de emergência":"The emergency plan","Quem chama os mortos":"Who calls the dead","O amanhecer":"The dawn","O pesadelo":"The nightmare","Você é o coveiro do cemitério. Na noite em que uma luz caiu do céu e a lua ficou vermelha, os mortos levantaram das covas. Você pegou a faca do trabalho e enfrentou a noite.":"You are the cemetery gravedigger. On the night a light fell from the sky and the moon turned red, the dead rose from their graves. You took your work knife and faced the night.","O Patriarca cuidava deste cemitério há décadas e continua mandando depois de morto: os outros obedecem a ele. Cada lugar tem um morto assim, guardando a passagem. Derrubar ele liberta a alma dele, e alma liberta te deixa mais forte.":"The Patriarch guarded the graves in life and keeps guarding them in death: the others obey him. Every place has a dead one like that, commanding the rest. Bringing him down frees his soul, and a freed soul makes you stronger.","O rastro da luz levava para a fazenda próxima, ao lado do cemitério, e ela já tinha caído. No celeiro, uma fera morta guardava estilhaços brilhantes e mandava nos mortos da plantação.":"The trail of light led to the nearby farm, beside the cemetery, and it had already fallen. In the barn, a dead beast guarded shining shards and commanded the dead in the fields.","Sem para onde voltar, você pegou a estrada vazia até o posto. Os cães da região já não eram mais cães, e o maior deles, o que guardava o posto, ainda guarda. Fugir andando funciona com os comuns. Com ele, não.":"With nowhere to go back to, you took the empty road to the gas station. The local dogs were no longer dogs, and the biggest of them, the one that guarded the station, still guards it. Running away works on the common ones. Not on him.","Você se escondeu na floresta achando que a mata te protegia. Ela protege eles: camuflados esperam parados e você só vê quando já é tarde. A fera que manda neles era um caçador que sumiu na mata anos atrás.":"You hid in the forest thinking the woods would protect you. They protect them: the camouflaged ones wait motionless and you only see them when it is too late. The beast that commands them was a hunter who vanished into the woods years ago.","No galpão, entre operários ainda de capacete, o padrão ficou claro: cada lugar tem um morto que manda nos outros, É por isso que o mercador misterioso surge da neblina depois de cada boss: ele também coleta almas. A diferença é que ele vende.":"In the warehouse, among workers still wearing their helmets, the pattern became clear: every place has one dead who commands the others, That is why the mysterious merchant appears in the fog: he collects souls too. The difference is he sells.","Não era só o cemitério. A cidade inteira caiu, e os mortos correm atrás de você sem cansar. O primeiro caso foi um corredor que ninguém alcançou para ajudar. Depois dele, ninguém mais alcançou ninguém.":"It was not just the cemetery. The whole city fell, and the dead run after you without tiring. The first case was a runner nobody could catch up with to help. After him, nobody ever caught up with anybody again.","Nos bairros abandonados só restaram ruínas, tanques químicos e mortos que cospem ácido de longe. Quem cuidava dos tanques ainda cuida deles. Mas as pistas apontavam para outro lugar: para baixo da cidade.":"In the abandoned districts, only ruins, chemical tanks and dead who spit acid from afar remained. Whoever tended the tanks still tends them. But the clues pointed somewhere else: beneath the city.","Debaixo da cidade havia uma instalação escondida, e o chefe da segurança tinha trancado todo mundo lá dentro. Não foi maldição nenhuma: foi um experimento com um fungo trazido da Lua, e o fungo escapou.":"Beneath the city there was a hidden facility, and the head of security had locked everyone inside. It was no curse at all: it was an experiment with a fungus brought from the Moon, and the fungus escaped.","No laboratório, o cientista que testou o fungo em si mesmo ainda se divide em dois quando cai. O plano de emergência era evacuar os cientistas para a base da Lua. Eles levaram a infecção junto. Só restou um foguete, e você subiu nele.":"In the laboratory, the scientist who tested the fungus on himself still splits in two when he falls. The emergency plan was to evacuate the scientists to the Moon base. They took the infection with them. Only one rocket remained, and you rode it up.","Na Lua, todos os tipos de morto te esperavam, porque é daqui que vem o chamado. O Arauto Lunar mantém o sinal da antena que chama os mortos toda noite. Derrubando ele, a lua volta ao normal e os mortos descansam.":"On the Moon, every kind of dead was waiting for you, because this is where the call comes from. The Lunar Entity was the experiment's first test subject, and she is the one who calls the dead every night. Kill her, and the moon returns to normal and the dead rest.","Ao amanhecer, o sinal tinha parado e a lua estava normal. O cemitério ficou em silêncio, como se nada tivesse acontecido.":"At dawn, the signal had stopped and the moon was normal. The cemetery fell silent, as if nothing had happened.","A campanha foi a noite de verdade. O modo infinito é o pesadelo que volta toda noite depois dela: os mesmos lugares, os mesmos mortos, cada vez mais duros. Você acorda quando cai. E dorme de novo quando aperta jogar.":"The campaign was the real night. Endless mode is the nightmare that returns every night after it: the same places, the same dead, tougher every time. You wake up when you fall. And you fall asleep again when you press play.","Capítulo bloqueado":"Locked chapter","Ainda não alcançado":"Not reached yet","Avance na campanha para desbloquear este capítulo.":"Advance through the campaign to unlock this chapter.","Casinha do cemitério":"Cemetery Cottage","Celeiro":"Barn","Silo":"Silo","Carro quebrado":"Broken Car","Posto abandonado":"Abandoned Gas Station","Cabana do lenhador":"Woodcutter's Cabin","Pedra grande":"Big Rock","Sala do estoque":"Stockroom","Portão de enrolar":"Roller Shutter","Padaria da esquina":"Corner Bakery","Ponto de ônibus":"Bus Stop","Prédio caído":"Collapsed Building","Boca do túnel":"Tunnel Mouth","Válvulas":"Valves","Tanques de vidro":"Glass Tanks","Módulo de pouso":"Landing Module","Bandeira fincada":"Planted Flag","POSTO":"GAS","PADARIA":"BAKERY","ESTOQUE":"STORAGE","LABORATÓRIO":"LAB","MÓDULO":"MODULE","CELEIRO":"BARN","CABANA":"CABIN","TÚNEL":"TUNNEL","RUÍNA":"RUIN","MUNIÇÃO":"AMMO","ÔNIBUS":"BUS","CHUVA FORTE · mira escorregadia":"HEAVY RAIN · slippery aim","Zumbi Clássico":"Classic Zombie","Fazendeiro":"Farmer","Cão Zumbi":"Zombie Dog","Camuflado":"Camouflaged","Operário":"Worker","Corredor":"Runner","Cuspidor de Ácido":"Acid Spitter","Blindado":"Armored","Mutante":"Mutant","Mini Mutante":"Mini Mutant","Alienígena":"Alien","Grandão":"Brute","Vários cenários":"Various areas","Saiu da cova e vem direto para você. Headshot derruba rápido.":"Came out of the grave and heads straight for you. A headshot drops it fast.","Resistente e largo. Aguenta bem mais tiros que o clássico.":"Tough and wide. Takes far more shots than the classic.","Baixo e muito rápido. Mire para baixo antes que ele chegue.":"Low and very fast. Aim down before it reaches you.","Quase invisível de longe e surge perto. Fique de olho nas folhas.":"Nearly invisible from afar and appears up close. Watch the leaves.","Capacete e colete seguram tiro no corpo. Mire na cabeça.":"Helmet and vest soak up body shots. Aim for the head.","Corre em zigue-zague sem cansar. Antecipe o movimento.":"Runs in zigzags without tiring. Lead your shots.","Para longe e cospe ácido. Mova a mira para desviar ou derrube ele antes.":"Stops far away and spits acid. Move aside to dodge or drop it first.","Lento, mas a blindagem reduz todo o dano. Armas pesadas ajudam.":"Slow, but its armor reduces all damage. Heavy weapons help.","Ao morrer, se divide em dois mini mutantes.":"When it dies, it splits into two mini mutants.","Pequeno e rápido, nasce da divisão do mutante.":"Small and fast, born from the mutant's split.","Flutua e teleporta para o lado. Não deixe ele sumir da mira.":"Floats and teleports sideways. Do not let it slip out of your aim.","Muita vida e vale muitos pontos. Aparece de vez em quando.":"Tons of health and worth lots of points. Shows up now and then.","Não descoberto":"Undiscovered","Derrote este monstro para desbloquear.":"Defeat this monster to unlock it.","Primeira centena":"First Hundred","Abata 100 zumbis no total.":"Kill 100 zombies in total.","Caçador":"Hunter","Mira firme":"Steady Aim","Acerte 50 headshots no total.":"Land 50 headshots in total.","Franco-atirador":"Sharpshooter","Combo perfeito":"Perfect Combo","Alcance um combo de x15 em uma partida.":"Reach a x15 combo in one run.","Imparável":"Unstoppable","Quebra-boss":"Boss Breaker","Derrote 5 bosses no total.":"Defeat 5 bosses in total.","Intocável":"Untouchable","Vença um boss sem perder PV na onda dele.":"Beat a boss without losing HP during its wave.","Meio caminho":"Halfway There","Alcance a onda 25 da campanha.":"Reach wave 25 of the campaign.","Sobrevivente":"Survivor","Magnata da horda":"Horde Tycoon","Colete 1.500 moedas no total.":"Collect 1,500 coins in total.","Magnata":"Tycoon","Extermínio":"Extermination","Abata 500 zumbis no total.":"Kill 500 zombies in total.","Exterminador":"Exterminator","Olho de águia":"Eagle Eye","Acerte 200 headshots no total.":"Land 200 headshots in total.","Pés na Lua":"Feet on the Moon","Chegue ao cenário da Lua.":"Reach the Moon area.","Astronauta":"Astronaut","Naturalista do apocalipse":"Apocalypse Naturalist","Complete o bestiário (22 monstros).":"Complete the bestiary (22 monsters).","Eterno":"Eternal","Alcance a onda 10 do modo infinito.":"Reach wave 10 of endless mode.","Fim da noite":"End of the Night","Termine a campanha derrotando o Arauto Lunar.":"Finish the campaign by defeating the Lunar Entity.","Lenda da noite":"Legend of the Night","Vida máxima":"Max Health","Dano":"Damage","Sorte de drops":"Drop Luck","Moedas":"Coins","Fôlego":"Stamina","Máx.":"Max","Onda bônus · pontos e moedas em dobro":"Bonus wave · double points and coins","Onda bônus x2":"Bonus wave x2","Chuva forte":"Heavy rain","Neblina densa":"Dense fog","Onda de cachorros":"Dog wave","Chuva forte: a mira desliza, passa do ponto e balança. Arraste devagar e segure firme!":"Heavy rain: your aim slides, overshoots and sways. Drag slowly and hold steady!","Quase não dá para ver longe. Eles surgem da neblina!":"You can barely see far. They emerge from the fog!","Só cães zumbis, rápidos e em matilha. Não deixe cercarem você!":"Only zombie dogs, fast and in a pack. Do not let them surround you!","zumbis clássicos":"classic zombies","fazendeiros":"farmers","cães zumbis":"zombie dogs","camuflados":"camouflaged ones","operários":"workers","corredores":"runners","cuspidores":"spitters","blindados":"armored ones","mutantes":"mutants","alienígenas":"aliens","zumbis":"zombies","Munição infinita":"Infinite ammo","Sem fôlego!":"No stamina!","Cansado · fôlego baixo":"Tired · low stamina","Sem munição!":"No ammo!","golpes":"swings","munição":"ammo","resta 1 zumbi":"1 zombie left","Kit médico":"Medkit","Colete":"Vest","Colete novo (trocar)":"New vest (replace)","Limpa a tela: derruba todos os zumbis vivos. Fica no inventário até usar.":"Clears the screen: drops every living zombie. Stays in your inventory until used.","Moedas insuficientes":"Not enough coins","Não possui a arma":"You do not own this weapon","Limite da onda":"Wave limit reached","Colete inteiro":"Vest is full","Equipada":"Equipped","Equipar":"Equip","Usar":"Use","nenhum":"none","Absorvendo dano antes do PV. Quebra quando a durabilidade acaba.":"Absorbing damage before your HP. Breaks when its durability runs out.","Derruba todos os zumbis vivos na tela.":"Drops every living zombie on screen.","Trevo Dourado · Lendário":"Golden Clover · Legendary","Itens de status":"Status items","empurrão":"knockback","área":"blast","cartucho":"magazine","Cadência":"Fire rate","Empurrão":"Knockback","Área da explosão":"Blast radius","Cartucho":"Magazine","empurra o zumbi mais longe a cada nível":"pushes zombies farther with each level","explosão maior a cada nível":"bigger explosion with each level","Bosses vencidos":"Bosses defeated","Bosses sem perder PV":"Bosses beaten without losing HP","Mortes":"Deaths","Onda máxima atingida":"Highest wave reached","Melhor onda da campanha":"Best campaign wave","Melhor onda do infinito":"Best endless wave","Recorde de pontos do infinito":"Endless points record","Tempo jogado":"Time played","Almas coletadas":"Souls collected","Almas guardadas":"Souls saved","Números de todas as suas partidas, salvos neste aparelho.":"Numbers from all your runs, saved on this device.","Slot vazio":"Empty slot","vazio":"empty","sem gastar munição":"uses no ammo","Item raro!":"Rare item!","Item raro":"Rare item","Você já está no limite de itens: +60 moedas":"You are already at the item limit: +60 coins","Item lendário: Trevo Dourado!":"Legendary item: Golden Clover!","Máximo 1 por jogador.":"Max 1 per player.","Trevo Dourado repetido!":"Duplicate Golden Clover!","Drop raro!":"Rare drop!","Drop raro":"Rare drop","Drop do boss":"Boss drop","Drop lendário":"Legendary drop","Você já tem todas as armas: +20 moedas":"You already have every weapon: +20 coins","Entrou num slot de troca rápida: toque no slot para equipar.":"It went into a quick-swap slot: tap the slot to equip it.","Foi para o inventário, toque em Inventário para equipar.":"It went to your inventory, tap Inventory to equip it.","Vale para você até o fim da campanha.":"Applies to you until the end of the campaign.","O mercador some na neblina":"The merchant fades into the fog","Quem sabe na próxima visita.":"Maybe on the next visit.","Mercador misterioso":"Mysterious Merchant","PV cheio!":"Full HP!","Guarde o kit para quando precisar.":"Save the kit for when you need it.","Limite de kits nesta onda!":"Kit limit reached this wave!","Checkpoint salvo!":"Checkpoint saved!","Checkpoint restaurado":"Checkpoint restored","Controle desconectado":"Controller disconnected","HUD de toque de volta. Toque, mouse e teclado continuam valendo.":"Touch HUD is back. Touch, mouse and keyboard still work.","Progresso importado":"Progress imported","Seu checkpoint e suas conquistas vieram junto.":"Your checkpoint and achievements came with it.","Pare de golpear um pouco para recuperar.":"Stop swinging for a moment to recover.","Cansado!":"Tired!","Recupere o fôlego para golpear rápido.":"Recover your stamina to swing fast.","Mire no zumbi para golpear!":"Aim at the zombie to swing!","Longe demais!":"Too far!","O golpe só acerta zumbi perto, na sua frente.":"Swings only hit zombies up close, in front of you.","Sem munição na reserva":"No reserve ammo","Algo está subindo pela janela lateral!":"Something is climbing through the side window!","Ácido vindo!":"Acid incoming!","Saia do lugar com o joystick para desviar, ou derrube quem cospe.":"Move with the joystick to dodge, or drop the spitter.","TREVO DOURADO LENDÁRIO!":"LEGENDARY GOLDEN CLOVER!","TREVO DOURADO!":"GOLDEN CLOVER!","+6 moedas":"+6 coins","Blindado no corpo!":"Body armor!","Ataque interrompido!":"Attack interrupted!","BOSS DERRUBADO!":"BOSS DOWN!","GRANDÃO DERRUBADO!":"BRUTE DOWN!","Ele se dividiu!":"It split in two!","Combo quebrado":"Combo broken","BOMBA! Tela limpa":"BOMB! Screen cleared","BOMBA!":"BOMB!","O colete quebrou!":"Your vest broke!","Você desviou da investida!":"You dodged the charge!","INVESTIDA! Saia da frente!":"CHARGE! Get out of the way!","Você quebrou o chamado!":"You broke the call!","Ácido! Saia do lugar para desviar!":"Acid! Move to dodge!","Ele vai investir! Saia do lugar ou headshot!":"It is about to charge! Move or land a headshot!","Ele está preparando ácido! Saia do lugar ou headshot!":"It is preparing acid! Move or land a headshot!","Ele está chamando a horda! Saia do lugar ou headshot!":"It is calling the horde! Move or land a headshot!","Você desviou do ácido!":"You dodged the acid!","O cão te mordeu!":"The dog bit you!","Ele te pegou!":"It got you!","O rugido te atingiu!":"The roar hit you!","O ácido te acertou!":"The acid hit you!","O barril explodiu em você!":"The barrel exploded on you!","O tanque explodiu em você!":"The tank exploded on you!","Algo grande está vindo...":"Something big is coming...","O pesadelo volta toda noite. Até onde você aguenta?":"The nightmare returns every night. How long can you last?","CAMPANHA VENCIDA":"CAMPAIGN COMPLETE","Você voltou ao cemitério ao amanhecer. A alma do Patriarca está livre.":"You returned to the cemetery at dawn. The Patriarch's soul is free.","Caminho livre":"Path clear","limpa":"cleared","Infinito · Onda":"Endless · Wave","Mais deles saindo da neblina":"More of them coming out of the fog","Estão mais rápidos":"They are getting faster","O grandão vem aí":"The brute is coming","A horda está faminta":"The horde is hungry","Não deixe nenhum passar":"Do not let any through","Eles não param de vir":"They keep coming","Nova campanha":"New campaign","Tentar o infinito de novo":"Try endless again","Campanha":"Campaign","vencida!":"complete!","Fim do":"The end of the","infinito":"endless run","O Arauto Lunar caiu, os mortos descansam e o modo infinito foi liberado: o pesadelo que volta toda noite. Uma recompensa especial espera no mercador da próxima campanha.":"The Lunar Entity has fallen, the dead rest, and endless mode is unlocked: the nightmare that returns every night. A special reward awaits with the merchant of your next campaign.","Você chegou à Lua. Lenda da noite.":"You reached the Moon. Legend of the night.","Você atravessou a cidade morta. Sobrevivente nato.":"You crossed the dead city. A born survivor.","Você aguentou bem a pressão.":"You handled the pressure well.","Bom começo. Mire na cabeça para derrubar rápido.":"Good start. Aim for the head to drop them fast.","A horda venceu desta vez. Tente de novo.":"The horde won this time. Try again.","O resto está salvo.":"The rest is saved.","Giro livre: a tela acompanha o celular.":"Free rotation: the screen follows your phone.","Este ambiente não permitiu travar a tela agora. A escolha ficou salva e vale onde a trava é aceita, como em tela cheia ou no aplicativo. O jogo segue normal.":"This environment did not allow locking the screen right now. Your choice is saved and applies where locking is accepted, such as fullscreen or the app. The game continues as normal.","Aplicando a trava de tela...":"Applying screen lock...","A trava caiu ao sair da tela cheia. A escolha continua salva: toque nela de novo para travar.":"The lock dropped when you left fullscreen. Your choice is still saved: tap it again to lock.","Progresso exportado: zombie-nightmare-progresso.json. Guarde o arquivo ou leve para outro aparelho e importe por lá.":"Progress exported: zombie-nightmare-progresso.json. Keep the file or take it to another device and import it there.","Arquivo grande demais para ser um progresso do Zombie Nightmare.":"That file is too large to be Zombie Nightmare progress.","Não reconheci esse arquivo como progresso do Zombie Nightmare. Use o arquivo baixado em Exportar progresso.":"I did not recognize that file as Zombie Nightmare progress. Use the file downloaded from Export progress.","Arquivo lido. Confira o resumo e confirme para importar por cima.":"File read. Check the summary and confirm to import over your progress.","Não consegui ler esse arquivo. Tente de novo.":"I could not read that file. Try again.","Progresso importado. Checkpoint, missões, bestiário, estatísticas, história, almas, melhorias e configurações agora são os do arquivo.":"Progress imported. Checkpoint, missions, bestiary, statistics, story, souls, upgrades and settings now match the file.","Importação cancelada. Nada mudou.":"Import cancelled. Nothing changed.","sem checkpoint":"no checkpoint","campanha concluída":"campaign completed","Recarregue":"Reload","equipada":"equipped","no inventário":"in inventory","máximo":"max","limite atingido, reseta na próxima onda":"limit reached, resets next wave","instala na":"installs on","item lendário único (máx. 1)":"unique legendary item (max 1)","item do jogador":"player item","Comprar por":"Buy for","Guarda a passagem do cenário. Investe, chama reforços. Só sai de cena morto.":"Guards the way through the area. Charges and calls reinforcements. It only leaves when dead.","Guarda a passagem do cenário. Investe, chama reforços e cospe ácido. Só sai de cena morto.":"Guards the way through the area. Charges, calls reinforcements and spits acid. It only leaves when dead.","Absorve até 50 de dano antes do PV. Desgasta a cada golpe e quebra quando acaba.":"Absorbs up to 50 damage before your HP. Wears down with every hit and breaks when it runs out.","Trevo Dourado: drop garantido!":"Golden Clover: guaranteed drop!","Recompensas guardadas entraram na partida.":"Saved rewards have entered the run.","Veio com munição. Já está num slot de troca rápida: toque no slot para equipar. Upe aqui na aba Armas.":"It came with ammo. It is already in a quick-swap slot: tap the slot to equip it. Upgrade it here in the Weapons tab.","Veio com munição. Equipe pelo Inventário. Upe aqui na aba Armas.":"It came with ammo. Equip it from the Inventory. Upgrade it here in the Weapons tab.","Onda bônus":"Bonus wave","pontos e moedas em dobro":"double points and coins","alguém se aproxima da neblina...":"someone is approaching from the fog...","o Trevo Dourado brilha: alguém se aproxima da neblina...":"the Golden Clover glows: someone is approaching from the fog...","guarda a passagem":"guards the way through","dentro":"inside","PV intacto":"HP untouched","Arraste cada botão para onde preferir. Este arranjo vale para o celular deitado; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone sideways; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Arraste cada botão para onde preferir. Este arranjo vale para o celular em pé; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone upright; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Importar substitui o progresso atual deste aparelho, incluindo checkpoint, missões, bestiário, estatísticas, capítulos da história, almas, melhorias permanentes e configurações.":"Importing replaces this device's current progress, including checkpoint, missions, bestiary, statistics, story chapters, souls, permanent upgrades and settings.","Assistência de mira":"Aim assist","Suave":"Soft","Padrão":"Standard","Alta":"High","Desabilitado":"Disabled","Com a mira perto de qualquer parte de um zumbi, a câmera é puxada de leve para a parte mais próxima dela, sem travar a mira nele. Arrastar para o outro lado cancela na hora. Fica salvo neste aparelho.":"With your crosshair near any part of a zombie, the camera is gently pulled toward the part closest to it, without locking onto it. Dragging the other way cancels it at once. Saved on this device."};
+  var ZN_EN = {"Você é o coveiro do cemitério. Na noite em que uma luz caiu do céu e a lua ficou vermelha, os mortos levantaram das covas. Você pegou a faca do trabalho e enfrentou a noite.":"You are the cemetery gravedigger. On the night a light fell from the sky and the moon turned red, the dead rose from their graves. You took your work knife and faced the night.","O Patriarca cuidava deste cemitério há décadas e continua mandando depois de morto: os outros obedecem a ele. Cada lugar tem um morto assim, guardando a passagem. Derrubar ele liberta a alma dele, e alma liberta te deixa mais forte.":"The Patriarch guarded the graves in life and keeps guarding them in death: the others obey him. Every place has a dead one like that, commanding the rest. Bringing him down frees his soul, and a freed soul makes you stronger.","Ao amanhecer, o sinal tinha parado e a lua estava normal. O cemitério ficou em silêncio, como se nada tivesse acontecido.":"At dawn, the signal had stopped and the moon was normal. The cemetery fell silent, as if nothing had happened.","Amuleto lendário de sorte.":"Legendary luck charm.","O velho Patriarca caiu. Isso merece desconto, mas não hoje.":"The old Patriarch fell. That deserves a discount, but not today.","loja 21/12":"shop 12/21","patriarca 21/12":"patriarch 12/21","Fazenda próxima":"Nearby Farm","O Patriarca":"The Patriarch","O Cão do Posto":"The Armored Trucker","O Arauto Lunar":"The Lunar Herald","Ele cuidava deste cemitério. Agora, ele cobra a visita.":"He tended this cemetery. Now he collects the visit.","A blindagem segura o corpo. A cabeça, nem tanto.":"Armor holds the body. The head, not so much.","Você só vai ver ele quando já for tarde.":"You will only see him when it is already too late.","O sinal chama. Ele atende.":"The signal calls. He answers.","Você derrubou o velho Patriarca... Ele cuidava desse cemitério há décadas antes daquela luz cair do céu. O impacto foi lá pros lados da fazenda — se quer respostas, atravessa o milharal.":"You brought down the old Patriarch... He tended this cemetery for decades before that light fell from the sky. The impact was out toward the farm. If you want answers, cross the cornfield.","Esse fazendeiro do celeiro estava guardando estilhaços brilhantes... Os fazendeiros tentaram fugir pela rodovia, mas o caos tomou o asfalto. Pega o que precisar, a estrada está bloqueada.":"That barn aberration was guarding shining shards... The farmers tried to flee down the highway, but chaos took the asphalt. Take what you need, the road is blocked.","Belo trabalho com o cão do posto. O rádio da loja ainda chiava coordenadas dentro da mata fechada — estavam transportando carga por lá.":"Fine work piercing that armor. The cab radio was still crackling coordinates inside the dense woods. They were hauling heavy cargo through there.","Aquela coisa se camuflava na mata como caçador. A trilha de pegadas leva direto para um galpão sem identificação logo adiante.":"That thing camouflaged itself in the forest spores. The chemical trail leads straight to an unmarked warehouse just ahead.","O capataz tentou selar os caixotes do galpão, mas não adiantou. A infecção já atingiu o centro da cidade e os militares perderam o controle.":"The foreman tried to seal the orbital crates, but the gas leaked. The infection has already reached downtown and the military lost control.","Nem correr salvou o primeiro caso... E o pior: os papéis do posto de quarentena mandavam isolar a zona velha da cidade, evacuada há meses. Eles já sabiam desse vírus antes da queda.":"Not even tactical armor saved the sergeant... And worse: his orders were to isolate the old city zone, evacuated months ago. They knew about this virus before the fall.","Que alívio acabar com aquela mãe do ácido. Atrás dela estava o elevador de carga pro bunker subterrâneo onde esconderam o protocolo de evacuação orbital.":"What a relief to finish that mass of bodies. Behind it was the cargo elevator to the underground bunker where they hid the orbital evacuation protocol.","Você desmontou a segurança pesada do bunker. A porta blindada à frente dá direto no laboratório principal — é onde estudavam o solo lunar.":"You dismantled the bunker's heavy security. The armored door ahead leads straight into the main laboratory, where they studied lunar soil.","O próprio cientista testou o fungo nele mesmo... Pelo menos agora sabemos: uma antena na Lua mantém os mortos de pé. A cápsula de lançamento está pronta — e não me pergunte como eu também vou estar lá em cima.":"The director himself injected the pure sample... At least now we know: an antenna on the Moon keeps the dead standing. The launch capsule is ready, and do not ask me how I will be up there too.","O sinal da antena parou e o Arauto virou poeira. Você foi do fundo de uma cova até a superfície da Lua, coveiro... Acho que hoje a noite finalmente vai ser silenciosa.":"The antenna signal stopped and the Herald turned to dust. You went from the bottom of a grave to the surface of the Moon, gravedigger... I think tonight will finally be silent.","PV":"HP","Colete 0":"Vest 0","pts · recorde":"pts · best","Onda":"Wave","Cemitério":"Cemetery","restam 6 zumbis":"6 zombies left","Combo":"Combo","pontos x1":"points x1","Personalizar HUD":"Customize HUD","Arraste cada botão para onde preferir.":"Drag each button wherever you like.","Salvar":"Save","Restaurar padrão":"Restore default","Cancelar":"Cancel","Girando a tela · jogo pausado":"Rotating screen · game paused","Boss":"Boss","Eles estão vindo...":"They are coming...","Cemitério · Capítulo 1":"Cemetery · Chapter 1","A noite da lua vermelha":"The Night of the Red Moon","Pular":"Skip","Pistola":"Pistol","MOVER":"MOVE","Recarregar":"Reload","Inventário":"Inventory","Kit":"Kit","Bomba":"Bomb","ATIRAR":"FIRE","GOLPEAR":"SWING","Golpear":"Swing","Atirar":"Fire","Clique na tela":"Click the screen","para capturar o mouse e mirar ·":"to capture the mouse and aim ·","anda ·":"move ·","clique":"click","atira ou golpeia ·":"shoot or swing ·","inventário ·":"inventory ·","pausa ·":"pause ·","tela cheia":"fullscreen","Arraste com o mouse":"Drag with the mouse","para mirar ·":"to aim ·","segure o clique":"hold the click","para atirar ·":"to shoot ·","Você é o coveiro. Do cemitério até a Lua, sobreviva.":"You are the gravedigger. From the cemetery to the Moon, survive.","Continuar do checkpoint":"Continue from checkpoint","Jogar":"Play","Modo infinito":"Endless mode","História":"Story","Missões":"Missions","Bestiário":"Bestiary","Estatísticas":"Statistics","Almas · 0":"Souls · 0","Configurações":"Settings","Como jogar":"How to play","Zombie Nightmare: tudo que você precisa saber antes da primeira onda.":"Zombie Nightmare: everything you need to know before the first wave.","A campanha":"The campaign","Mirar e atirar":"Aim and shoot","Mover pelo cenário":"Moving around","Ouça a horda":"Listen to the horde","Boss preparando ataque":"Boss winding up an attack","Sobreviver":"Surviving","Combo, moedas e munição":"Combo, coins and ammo","Faca e fôlego":"Knife and stamina","Troca rápida de arma":"Quick weapon swap","Eventos e mercador":"Events and the merchant","Almas e melhorias permanentes":"Souls and permanent upgrades","Barris e tanques explosivos":"Explosive barrels and tanks","Pausa":"Pausing","Controle Bluetooth ou USB":"Bluetooth or USB controller","Qualidade e progresso":"Quality and progress","No computador":"On the computer","Voltar":"Back","Organizado por tópicos. Vale também no menu de pausa, e dá para navegar por toque, mouse e gamepad.":"Organized by topic. It also applies in the pause menu, and you can navigate by touch, mouse and gamepad.","Som":"Sound","Som dos efeitos":"Sound effects","Música e ambiente":"Music and ambience","Jogabilidade":"Gameplay","Sensibilidade da mira (toque e mouse)":"Aim sensitivity (touch and mouse)","50% é lento e preciso; 180% vira rápido. Não mexe no gamepad, que tem a sensibilidade dele no tópico Gamepad. Fica salvo neste aparelho.":"50% is slow and precise; 180% turns fast. It does not affect the gamepad, which has its own sensitivity in the Gamepad topic. Saved on this device.","Gráficos":"Graphics","Qualidade gráfica":"Graphics quality","Baixo":"Low","Médio":"Medium","Alto":"High","Alto é o visual completo. Médio reduz névoa e véus de luz. Baixo desliga os efeitos pesados para o celular fraco respirar, sem esconder zumbi nenhum. Fica salvo neste aparelho.":"High is the full look. Medium reduces fog and light veils. Low turns off the heavy effects so a weak phone can breathe, without hiding a single zombie. Saved on this device.","Tela":"Display","Orientação":"Orientation","Horizontal":"Landscape","Vertical":"Portrait","Híbrido":"Hybrid","Vertical é o padrão. Horizontal e Vertical travam a tela nessa posição onde o aparelho permite, em tela cheia ou no aplicativo. Híbrido gira livre com o celular, como sempre foi. Fica salvo neste aparelho e vale ao abrir o jogo.":"Portrait is the default. Landscape and Portrait lock the screen in that position where the device allows it, in fullscreen or in the app. Hybrid rotates freely with the phone, as it always has. Saved on this device and applied when the game opens.","Editar posição dos botões":"Edit button positions","Gamepad":"Gamepad","Sensibilidade do gamepad":"Gamepad sensitivity","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque. 50% é lento e preciso; 180% responde forte. Fica salvo neste aparelho.":"Applies to aiming and movement on both sticks, separate from touch sensitivity. 50% is slow and precise; 180% responds strongly. Saved on this device.","Mapa de botões do gamepad":"Gamepad button map","Ao conectar um gamepad, o mapa aparece uma vez e os botões de toque saem da tela, ficando só PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora.":"When you connect a gamepad, the map appears once and the touch buttons leave the screen, leaving only HP, wave, coins, combo, ammo and stamina. Disconnecting brings the touch HUD back right away.","Progresso":"Progress","Exportar progresso":"Export progress","Importar progresso":"Import progress","Exportar baixa um arquivo com checkpoint, missões, bestiário, estatísticas, título, capítulos da história, almas, melhorias permanentes e configurações. Importar lê esse arquivo neste aparelho ou em outro. Importar substitui o progresso atual, e o jogo pede confirmação antes.":"Export downloads a file with your checkpoint, missions, bestiary, statistics, title, story chapters, souls, permanent upgrades and settings. Import reads that file on this device or another. Importing replaces your current progress, and the game asks for confirmation first.","Importar por cima":"Import over it","Idioma":"Language","Idioma do jogo":"Game language","Vale na hora, sem reiniciar a partida. Fica salvo neste aparelho e entra no arquivo de exportar progresso.":"Applies right away, without restarting the run. Saved on this device and included in the export progress file.","Você":"You","caiu":"fell","A horda venceu desta vez.":"The horde won this time.","Novo recorde!":"New record!","Zumbis abatidos":"Zombies killed","Headshots":"Headshots","Precisão":"Accuracy","Onda alcançada":"Wave reached","Moedas coletadas":"Coins collected","Maior combo":"Best combo","Cenário alcançado":"Area reached","Jogar de novo":"Play again","Menu principal":"Main menu","Itens":"Items","Armas":"Weapons","Voltar ao jogo":"Back to the game","Jogo pausado. Toque em Equipar para trocar de arma e voltar à luta.":"Game paused. Tap Equip to switch weapons and get back to the fight.","Menu":"Menu","Zumbis e combo congelados enquanto o menu estiver aberto.":"Zombies and combo stay frozen while the menu is open.","Horizontal e Vertical travam a tela onde o aparelho permite. Híbrido gira livre. Trocar não reinicia a partida.":"Landscape and Portrait lock the screen where the device allows it. Hybrid rotates freely. Switching does not restart the run.","Arraste os botões para onde preferir. O padrão continua sendo o arranjo atual e dá para restaurar quando quiser.":"Drag the buttons wherever you like. The current layout remains the default and you can restore it whenever you want.","Vale para a mira e para o movimento nos dois analógicos, separada da sensibilidade de toque.":"Applies to aiming and movement on both sticks, separate from touch sensitivity.","Continuar":"Continue","Recomeçar do zero":"Restart from scratch","Derrote um monstro para revelar a ficha dele.":"Defeat a monster to reveal its entry.","Complete missões para ganhar moedas e títulos.":"Complete missions to earn coins and titles.","Sua campanha até aqui.":"Your campaign so far.","Almas":"Souls","Cada boss guarda a alma de quem ele foi. Derrotar ele liberta essa alma, e ela fica com você para sempre, mesmo morrendo. Gaste em melhorias permanentes: elas valem em toda partida, do zero até a Lua.":"Every boss carries the soul of who they used to be. Defeating it frees that soul, and it stays with you forever, even when you die. Spend souls on permanent upgrades: they apply to every run, from scratch to the Moon.","Capítulos desbloqueados conforme você avança na campanha.":"Chapters unlock as you advance through the campaign.","Controle":"Controller","conectado":"connected","Os botões de toque saem da tela enquanto o gamepad estiver conectado. Ficam PV, onda, moedas, combo, munição e fôlego. Desconectar devolve o HUD de toque na hora, sem perder nada.":"Touch buttons leave the screen while the gamepad is connected. HP, wave, coins, combo, ammo and stamina stay. Disconnecting brings the touch HUD back right away, without losing anything.","Analógico esq.":"Left stick","Andar no jogo · mover a seleção nos painéis":"Move in game · move selection in panels","Analógico dir.":"Right stick","Mirar, proporcional à inclinação":"Aim, proportional to tilt","RT ou RB":"RT or RB","Atirar ou golpear, segurando":"Shoot or swing, hold to keep going","Confirmar: comprar, equipar, abrir":"Confirm: buy, equip, open","Voltar nos painéis · bomba no jogo":"Back in panels · bomb in game","Abrir o inventário · navegar nos painéis":"Open the inventory · navigate panels","Slot de arma 1 e 2 · navegar e ajustar controles":"Weapon slot 1 and 2 · navigate and adjust controls","Pausar e continuar":"Pause and resume","Entendi":"Got it","Mercador":"Mysterious","misterioso":"Merchant","Um encapuzado surge da neblina entre as ondas. Ele também coleta almas. A diferença é que ele vende. Um item raro, só nesta visita.":"A hooded figure rises from the fog between waves. He collects souls too. The difference is he sells. One rare item, this visit only.","Comprar":"Buy","Recusar e seguir":"Decline and move on","Abrir o menu do jogo":"Open the game menu","Jogo de tiro em primeira pessoa contra zumbis":"First-person zombie shooter game","Joystick: arraste para mover o personagem na direção do olhar":"Joystick: drag to move your character in the direction you are looking","Menu (P)":"Menu (P)","Orientação da tela":"Screen orientation","Pontos de vida":"Health points","Slots de troca rápida de arma":"Quick weapon swap slots","Usar bomba (tecla G)":"Use bomb (G key)","Usar kit médico (tecla Q)":"Use medkit (Q key)","Escopeta":"Shotgun","Metralhadora":"SMG","Metralh.":"SMG","Rifle de precisão":"Sniper Rifle","Rifle":"Rifle","Faca":"Knife","Bazuca":"Bazooka","Equilibrada e confiável. Cartucho de 20 balas.":"Balanced and reliable. 20-round magazine.","Espalhamento que acerta vários zumbis de uma vez.":"Spread that hits several zombies at once.","Cadência altíssima para segurar a horda.":"Blistering fire rate to hold back the horde.","Dano brutal. Headshot derruba até o grandão.":"Brutal damage. A headshot drops even the brute.","A faca do trabalho. Rápida, silenciosa, gasta pouco fôlego. Dano 5,1 · alcance 2,45 m · fôlego 15 por golpe.":"The work knife. Fast, quiet, light on stamina. Damage 5.1 · reach 2.45 m · stamina 15 per swing.","Pesado e lento, mas abre caminho na horda. Dano 9 · alcance 2,45 m · fôlego 26 por golpe · acerta até 2 zumbis.":"Heavy and slow, but it opens a path through the horde. Damage 9 · reach 2.45 m · stamina 26 per swing · hits up to 2 zombies.","Recompensa de quem terminou a campanha: explosão que derruba zumbi comum num tiro só e munição infinita.":"Reward for finishing the campaign: a blast that drops common zombies in one shot, with infinite ammo.","balas":"rounds","cartuchos":"shells","Rara":"Rare","Épica":"Epic","Lendária":"Legendary","rara":"rare","épica":"epic","lendária":"legendary","Óculos de precisão":"Precision Glasses","Luvas táticas":"Tactical Gloves","Botas leves":"Light Boots","Amuleto da sorte":"Lucky Amulet","Adrenalina":"Adrenaline","Cano pesado":"Heavy Barrel","Gatilho leve":"Light Trigger","Mira holográfica":"Holographic Sight","Carregador estendido":"Extended Magazine","Trevo Dourado":"Golden Clover","Amuleto lendário de sorte. Sorte maior: drops e eventos ficam um pouco mais prováveis. A cada 5 ondas completadas com ele, garante um evento aleatório ou um drop aleatório.":"Legendary luck charm. Greater luck: drops and events become a little more likely. Every 5 waves completed with it guarantees a random event or a random drop.","Fazenda":"Farm","Estrada vazia":"Empty Road","Floresta":"Forest","Galpão":"Warehouse","Cidade":"City","Cidade abandonada":"Abandoned City","Instalação subterrânea":"Underground Facility","Laboratório":"Laboratory","Lua":"Moon","Guardião das Covas":"Grave Guardian","Fazendeiro Morto":"Dead Farmer","Fera da Floresta":"Forest Beast","Capataz do Galpão":"Warehouse Foreman","Corredor Zero":"Runner Zero","Mãe do Ácido":"Acid Mother","Blindado Subterrâneo":"Armored Warden","Mutante Alfa":"Alpha Mutant","Arauto Lunar":"Lunar Entity","Na noite da lua vermelha, os mortos do cemitério levantaram.":"On the night of the red moon, the cemetery dead rose.","A fazenda próxima foi um dos primeiros lugares a cair.":"The nearby farm was one of the first places to fall.","Você fugiu pela estrada. No posto, os cães já não eram mais cães.":"You fled down the road. At the gas station, the dogs were no longer dogs.","Na floresta, eles aprendem a esperar. Você só vê quando já é tarde.":"In the forest, they learn to wait. You only see them when it is too late.","No galpão você entendeu: cada lugar tem um morto que manda nos outros.":"In the warehouse you understood: every place has one dead who commands the rest.","A cidade inteira caiu. Os mortos correm atrás de você.":"The whole city fell. The dead are running after you.","Nas ruínas, só restou o cheiro de ácido e os mortos que cospem de longe.":"In the ruins, all that remains is the smell of acid and the dead who spit from afar.","As pistas levavam para baixo. Não era maldição: era um experimento.":"The clues led underground. It was no curse: it was an experiment.","Um fungo lunar escapou daqui. Os cientistas fugiram para a Lua e levaram a infecção.":"A lunar fungus escaped from here. The scientists fled to the Moon and took the infection with them.","Você subiu no último foguete. Mate quem chama os mortos e a lua volta ao normal.":"You rode the last rocket up. Kill whoever calls the dead and the moon returns to normal.","O Patriarca. Foi o primeiro a sair da terra na noite da lua vermelha.":"The Patriarch. He was the first to rise from the earth on the night of the red moon.","O cão que guardava o posto da estrada. Ainda guarda.":"The dog that guarded the roadside gas station. It still guards it.","O caçador que sumiu na mata anos atrás. A mata devolveu ele assim.":"The hunter who vanished into the woods years ago. The woods gave him back like this.","Mandava nos operários do galpão. Continua mandando.":"He bossed the warehouse workers around. He still does.","O primeiro caso da cidade. Depois dele, ninguém mais alcançou ninguém.":"The city's first case. After him, nobody ever caught up with anybody again.","Cuidava dos tanques químicos da cidade abandonada.":"She tended the chemical tanks of the abandoned city.","Chefe da segurança da instalação. Trancou todo mundo lá dentro.":"Head of security at the facility. He locked everyone inside.","O cientista que testou o fungo lunar em si mesmo.":"The scientist who tested the lunar fungus on himself.","A primeira cobaia do experimento. É ela quem chama os mortos.":"The experiment's first test subject. She is the one who calls the dead.","Abertura":"Opening","Final":"Ending","O Guardião das Covas":"The Grave Guardian","A fazenda próxima":"The nearby farm","A estrada e o posto":"The road and the gas station","Esconder não adianta":"Hiding does not help","Um morto manda em cada lugar":"One dead commands each place","A cidade caiu":"The city fell","Ruínas e ácido":"Ruins and acid","Não era maldição":"It was no curse","O plano de emergência":"The emergency plan","Quem chama os mortos":"Who calls the dead","O amanhecer":"The dawn","O pesadelo":"The nightmare","O rastro da luz levava para a fazenda próxima, ao lado do cemitério, e ela já tinha caído. No celeiro, o fazendeiro morto guardava estilhaços brilhantes e mandava nos mortos da plantação.":"The trail of light led to the nearby farm, beside the cemetery, and it had already fallen. In the barn, the dead farmer guarded shining shards and commanded the dead in the fields.","Sem para onde voltar, você pegou a estrada vazia até o posto. Os cães da região já não eram mais cães, e o maior deles, o que guardava o posto, ainda guarda. Fugir andando funciona com os comuns. Com ele, não.":"With nowhere to go back to, you took the empty road to the gas station. The local dogs were no longer dogs, and the biggest of them, the one that guarded the station, still guards it. Running away works on the common ones. Not on him.","Você se escondeu na floresta achando que a mata te protegia. Ela protege eles: camuflados esperam parados e você só vê quando já é tarde. Quem manda neles era um caçador que sumiu na mata anos atrás.":"You hid in the forest thinking the woods would protect you. They protect them: the camouflaged ones wait motionless and you only see them when it is too late. The one who commands them was a hunter who vanished into the woods years ago.","No galpão, entre operários ainda de capacete, o padrão ficou claro: cada lugar tem um morto que manda nos outros, É por isso que o mercador misterioso surge da neblina depois de cada boss: ele também coleta almas. A diferença é que ele vende.":"In the warehouse, among workers still wearing their helmets, the pattern became clear: every place has one dead who commands the others, That is why the mysterious merchant appears in the fog: he collects souls too. The difference is he sells.","Não era só o cemitério. A cidade inteira caiu, e os mortos correm atrás de você sem cansar. O primeiro caso foi um corredor que ninguém alcançou para ajudar. Depois dele, ninguém mais alcançou ninguém.":"It was not just the cemetery. The whole city fell, and the dead run after you without tiring. The first case was a runner nobody could catch up with to help. After him, nobody ever caught up with anybody again.","Nos bairros abandonados só restaram ruínas, tanques químicos e mortos que cospem ácido de longe. A mãe do ácido, que cuidava dos tanques, ainda cuida deles. Mas as pistas apontavam para outro lugar: para baixo da cidade.":"In the abandoned districts, only ruins, chemical tanks and dead who spit acid from afar remained. The acid mother, who tended the tanks, still tends them. But the clues pointed somewhere else: beneath the city.","Debaixo da cidade havia uma instalação escondida, e o chefe da segurança tinha trancado todo mundo lá dentro. Não foi maldição nenhuma: foi um experimento com um fungo trazido da Lua, e o fungo escapou.":"Beneath the city there was a hidden facility, and the head of security had locked everyone inside. It was no curse at all: it was an experiment with a fungus brought from the Moon, and the fungus escaped.","No laboratório, o cientista que testou o fungo em si mesmo ainda se divide em dois quando cai. O plano de emergência era evacuar os cientistas para a base da Lua. Eles levaram a infecção junto. Só restou um foguete, e você subiu nele.":"In the laboratory, the scientist who tested the fungus on himself still splits in two when he falls. The emergency plan was to evacuate the scientists to the Moon base. They took the infection with them. Only one rocket remained, and you rode it up.","Na Lua, todos os tipos de morto te esperavam, porque é daqui que vem o chamado. O Arauto Lunar mantém o sinal da antena que chama os mortos toda noite. Derrubando ele, a lua volta ao normal e os mortos descansam.":"On the Moon, every kind of dead was waiting for you, because this is where the call comes from. The Lunar Entity was the experiment's first test subject, and she is the one who calls the dead every night. Kill her, and the moon returns to normal and the dead rest.","A campanha foi a noite de verdade. O modo infinito é o pesadelo que volta toda noite depois dela: os mesmos lugares, os mesmos mortos, cada vez mais duros. Você acorda quando cai. E dorme de novo quando aperta jogar.":"The campaign was the real night. Endless mode is the nightmare that returns every night after it: the same places, the same dead, tougher every time. You wake up when you fall. And you fall asleep again when you press play.","Capítulo bloqueado":"Locked chapter","Ainda não alcançado":"Not reached yet","Avance na campanha para desbloquear este capítulo.":"Advance through the campaign to unlock this chapter.","Casinha do cemitério":"Cemetery Cottage","Celeiro":"Barn","Silo":"Silo","Carro quebrado":"Broken Car","Posto abandonado":"Abandoned Gas Station","Cabana do lenhador":"Woodcutter's Cabin","Pedra grande":"Big Rock","Sala do estoque":"Stockroom","Portão de enrolar":"Roller Shutter","Padaria da esquina":"Corner Bakery","Ponto de ônibus":"Bus Stop","Prédio caído":"Collapsed Building","Boca do túnel":"Tunnel Mouth","Válvulas":"Valves","Tanques de vidro":"Glass Tanks","Módulo de pouso":"Landing Module","Bandeira fincada":"Planted Flag","POSTO":"GAS","PADARIA":"BAKERY","ESTOQUE":"STORAGE","LABORATÓRIO":"LAB","MÓDULO":"MODULE","CELEIRO":"BARN","CABANA":"CABIN","TÚNEL":"TUNNEL","RUÍNA":"RUIN","MUNIÇÃO":"AMMO","ÔNIBUS":"BUS","CHUVA FORTE · mira escorregadia":"HEAVY RAIN · slippery aim","Zumbi Clássico":"Classic Zombie","Fazendeiro":"Farmer","Cão Zumbi":"Zombie Dog","Camuflado":"Camouflaged","Operário":"Worker","Corredor":"Runner","Cuspidor de Ácido":"Acid Spitter","Blindado":"Armored","Mutante":"Mutant","Mini Mutante":"Mini Mutant","Alienígena":"Alien","Grandão":"Brute","Vários cenários":"Various areas","Saiu da cova e vem direto para você. Headshot derruba rápido.":"Came out of the grave and heads straight for you. A headshot drops it fast.","Resistente e largo. Aguenta bem mais tiros que o clássico.":"Tough and wide. Takes far more shots than the classic.","Baixo e muito rápido. Mire para baixo antes que ele chegue.":"Low and very fast. Aim down before it reaches you.","Quase invisível de longe e surge perto. Fique de olho nas folhas.":"Nearly invisible from afar and appears up close. Watch the leaves.","Capacete e colete seguram tiro no corpo. Mire na cabeça.":"Helmet and vest soak up body shots. Aim for the head.","Corre em zigue-zague sem cansar. Antecipe o movimento.":"Runs in zigzags without tiring. Lead your shots.","Para longe e cospe ácido. Mova a mira para desviar ou derrube ele antes.":"Stops far away and spits acid. Move aside to dodge or drop it first.","Lento, mas a blindagem reduz todo o dano. Armas pesadas ajudam.":"Slow, but its armor reduces all damage. Heavy weapons help.","Ao morrer, se divide em dois mini mutantes.":"When it dies, it splits into two mini mutants.","Pequeno e rápido, nasce da divisão do mutante.":"Small and fast, born from the mutant's split.","Flutua e teleporta para o lado. Não deixe ele sumir da mira.":"Floats and teleports sideways. Do not let it slip out of your aim.","Muita vida e vale muitos pontos. Aparece de vez em quando.":"Tons of health and worth lots of points. Shows up now and then.","Não descoberto":"Undiscovered","Derrote este monstro para desbloquear.":"Defeat this monster to unlock it.","Primeira centena":"First Hundred","Abata 100 zumbis no total.":"Kill 100 zombies in total.","Caçador":"Hunter","Mira firme":"Steady Aim","Acerte 50 headshots no total.":"Land 50 headshots in total.","Franco-atirador":"Sharpshooter","Combo perfeito":"Perfect Combo","Alcance um combo de x15 em uma partida.":"Reach a x15 combo in one run.","Imparável":"Unstoppable","Quebra-boss":"Boss Breaker","Derrote 5 bosses no total.":"Defeat 5 bosses in total.","Intocável":"Untouchable","Vença um boss sem perder PV na onda dele.":"Beat a boss without losing HP during its wave.","Meio caminho":"Halfway There","Alcance a onda 25 da campanha.":"Reach wave 25 of the campaign.","Sobrevivente":"Survivor","Magnata da horda":"Horde Tycoon","Colete 1.500 moedas no total.":"Collect 1,500 coins in total.","Magnata":"Tycoon","Extermínio":"Extermination","Abata 500 zumbis no total.":"Kill 500 zombies in total.","Exterminador":"Exterminator","Olho de águia":"Eagle Eye","Acerte 200 headshots no total.":"Land 200 headshots in total.","Pés na Lua":"Feet on the Moon","Chegue ao cenário da Lua.":"Reach the Moon area.","Astronauta":"Astronaut","Naturalista do apocalipse":"Apocalypse Naturalist","Complete o bestiário (22 monstros).":"Complete the bestiary (22 monsters).","Eterno":"Eternal","Alcance a onda 10 do modo infinito.":"Reach wave 10 of endless mode.","Fim da noite":"End of the Night","Termine a campanha derrotando o Arauto Lunar.":"Finish the campaign by defeating the Lunar Entity.","Lenda da noite":"Legend of the Night","Vida máxima":"Max Health","Dano":"Damage","Sorte de drops":"Drop Luck","Moedas":"Coins","Fôlego":"Stamina","Máx.":"Max","Onda bônus · pontos e moedas em dobro":"Bonus wave · double points and coins","Onda bônus x2":"Bonus wave x2","Chuva forte":"Heavy rain","Neblina densa":"Dense fog","Onda de cachorros":"Dog wave","Chuva forte: a mira desliza, passa do ponto e balança. Arraste devagar e segure firme!":"Heavy rain: your aim slides, overshoots and sways. Drag slowly and hold steady!","Quase não dá para ver longe. Eles surgem da neblina!":"You can barely see far. They emerge from the fog!","Só cães zumbis, rápidos e em matilha. Não deixe cercarem você!":"Only zombie dogs, fast and in a pack. Do not let them surround you!","zumbis clássicos":"classic zombies","fazendeiros":"farmers","cães zumbis":"zombie dogs","camuflados":"camouflaged ones","operários":"workers","corredores":"runners","cuspidores":"spitters","blindados":"armored ones","mutantes":"mutants","alienígenas":"aliens","zumbis":"zombies","Munição infinita":"Infinite ammo","Sem fôlego!":"No stamina!","Cansado · fôlego baixo":"Tired · low stamina","Sem munição!":"No ammo!","golpes":"swings","munição":"ammo","resta 1 zumbi":"1 zombie left","Kit médico":"Medkit","Colete":"Vest","Colete novo (trocar)":"New vest (replace)","Limpa a tela: derruba todos os zumbis vivos. Fica no inventário até usar.":"Clears the screen: drops every living zombie. Stays in your inventory until used.","Moedas insuficientes":"Not enough coins","Não possui a arma":"You do not own this weapon","Limite da onda":"Wave limit reached","Colete inteiro":"Vest is full","Equipada":"Equipped","Equipar":"Equip","Usar":"Use","nenhum":"none","Absorvendo dano antes do PV. Quebra quando a durabilidade acaba.":"Absorbing damage before your HP. Breaks when its durability runs out.","Derruba todos os zumbis vivos na tela.":"Drops every living zombie on screen.","Trevo Dourado · Lendário":"Golden Clover · Legendary","Itens de status":"Status items","empurrão":"knockback","área":"blast","cartucho":"magazine","Cadência":"Fire rate","Empurrão":"Knockback","Área da explosão":"Blast radius","Cartucho":"Magazine","empurra o zumbi mais longe a cada nível":"pushes zombies farther with each level","explosão maior a cada nível":"bigger explosion with each level","Bosses vencidos":"Bosses defeated","Bosses sem perder PV":"Bosses beaten without losing HP","Mortes":"Deaths","Onda máxima atingida":"Highest wave reached","Melhor onda da campanha":"Best campaign wave","Melhor onda do infinito":"Best endless wave","Recorde de pontos do infinito":"Endless points record","Tempo jogado":"Time played","Almas coletadas":"Souls collected","Almas guardadas":"Souls saved","Números de todas as suas partidas, salvos neste aparelho.":"Numbers from all your runs, saved on this device.","Slot vazio":"Empty slot","vazio":"empty","sem gastar munição":"uses no ammo","Item raro!":"Rare item!","Item raro":"Rare item","Você já está no limite de itens: +60 moedas":"You are already at the item limit: +60 coins","Item lendário: Trevo Dourado!":"Legendary item: Golden Clover!","Máximo 1 por jogador.":"Max 1 per player.","Trevo Dourado repetido!":"Duplicate Golden Clover!","Drop raro!":"Rare drop!","Drop raro":"Rare drop","Drop do boss":"Boss drop","Drop lendário":"Legendary drop","Você já tem todas as armas: +20 moedas":"You already have every weapon: +20 coins","Entrou num slot de troca rápida: toque no slot para equipar.":"It went into a quick-swap slot: tap the slot to equip it.","Foi para o inventário, toque em Inventário para equipar.":"It went to your inventory, tap Inventory to equip it.","Vale para você até o fim da campanha.":"Applies to you until the end of the campaign.","O mercador some na neblina":"The merchant fades into the fog","Quem sabe na próxima visita.":"Maybe on the next visit.","Mercador misterioso":"Mysterious Merchant","PV cheio!":"Full HP!","Guarde o kit para quando precisar.":"Save the kit for when you need it.","Limite de kits nesta onda!":"Kit limit reached this wave!","Checkpoint salvo!":"Checkpoint saved!","Checkpoint restaurado":"Checkpoint restored","Controle desconectado":"Controller disconnected","HUD de toque de volta. Toque, mouse e teclado continuam valendo.":"Touch HUD is back. Touch, mouse and keyboard still work.","Progresso importado":"Progress imported","Seu checkpoint e suas conquistas vieram junto.":"Your checkpoint and achievements came with it.","Pare de golpear um pouco para recuperar.":"Stop swinging for a moment to recover.","Cansado!":"Tired!","Recupere o fôlego para golpear rápido.":"Recover your stamina to swing fast.","Mire no zumbi para golpear!":"Aim at the zombie to swing!","Longe demais!":"Too far!","O golpe só acerta zumbi perto, na sua frente.":"Swings only hit zombies up close, in front of you.","Sem munição na reserva":"No reserve ammo","Algo está subindo pela janela lateral!":"Something is climbing through the side window!","Ácido vindo!":"Acid incoming!","Saia do lugar com o joystick para desviar, ou derrube quem cospe.":"Move with the joystick to dodge, or drop the spitter.","TREVO DOURADO LENDÁRIO!":"LEGENDARY GOLDEN CLOVER!","TREVO DOURADO!":"GOLDEN CLOVER!","+6 moedas":"+6 coins","Blindado no corpo!":"Body armor!","Ataque interrompido!":"Attack interrupted!","BOSS DERRUBADO!":"BOSS DOWN!","GRANDÃO DERRUBADO!":"BRUTE DOWN!","Ele se dividiu!":"It split in two!","Combo quebrado":"Combo broken","BOMBA! Tela limpa":"BOMB! Screen cleared","BOMBA!":"BOMB!","O colete quebrou!":"Your vest broke!","Você desviou da investida!":"You dodged the charge!","INVESTIDA! Saia da frente!":"CHARGE! Get out of the way!","Você quebrou o chamado!":"You broke the call!","Ácido! Saia do lugar para desviar!":"Acid! Move to dodge!","Ele vai investir! Saia do lugar ou headshot!":"It is about to charge! Move or land a headshot!","Ele está preparando ácido! Saia do lugar ou headshot!":"It is preparing acid! Move or land a headshot!","Ele está chamando a horda! Saia do lugar ou headshot!":"It is calling the horde! Move or land a headshot!","Você desviou do ácido!":"You dodged the acid!","O cão te mordeu!":"The dog bit you!","Ele te pegou!":"It got you!","O rugido te atingiu!":"The roar hit you!","O ácido te acertou!":"The acid hit you!","O barril explodiu em você!":"The barrel exploded on you!","O tanque explodiu em você!":"The tank exploded on you!","Algo grande está vindo...":"Something big is coming...","O pesadelo volta toda noite. Até onde você aguenta?":"The nightmare returns every night. How long can you last?","CAMPANHA VENCIDA":"CAMPAIGN COMPLETE","Você voltou ao cemitério ao amanhecer. A alma do Patriarca está livre.":"You returned to the cemetery at dawn. The Patriarch's soul is free.","Caminho livre":"Path clear","limpa":"cleared","Infinito · Onda":"Endless · Wave","Mais deles saindo da neblina":"More of them coming out of the fog","Estão mais rápidos":"They are getting faster","O grandão vem aí":"The brute is coming","A horda está faminta":"The horde is hungry","Não deixe nenhum passar":"Do not let any through","Eles não param de vir":"They keep coming","Nova campanha":"New campaign","Tentar o infinito de novo":"Try endless again","Campanha":"Campaign","vencida!":"complete!","Fim do":"The end of the","infinito":"endless run","O Arauto Lunar caiu, os mortos descansam e o modo infinito foi liberado: o pesadelo que volta toda noite. Uma recompensa especial espera no mercador da próxima campanha.":"The Lunar Entity has fallen, the dead rest, and endless mode is unlocked: the nightmare that returns every night. A special reward awaits with the merchant of your next campaign.","Você chegou à Lua. Lenda da noite.":"You reached the Moon. Legend of the night.","Você atravessou a cidade morta. Sobrevivente nato.":"You crossed the dead city. A born survivor.","Você aguentou bem a pressão.":"You handled the pressure well.","Bom começo. Mire na cabeça para derrubar rápido.":"Good start. Aim for the head to drop them fast.","A horda venceu desta vez. Tente de novo.":"The horde won this time. Try again.","O resto está salvo.":"The rest is saved.","Giro livre: a tela acompanha o celular.":"Free rotation: the screen follows your phone.","Este ambiente não permitiu travar a tela agora. A escolha ficou salva e vale onde a trava é aceita, como em tela cheia ou no aplicativo. O jogo segue normal.":"This environment did not allow locking the screen right now. Your choice is saved and applies where locking is accepted, such as fullscreen or the app. The game continues as normal.","Aplicando a trava de tela...":"Applying screen lock...","A trava caiu ao sair da tela cheia. A escolha continua salva: toque nela de novo para travar.":"The lock dropped when you left fullscreen. Your choice is still saved: tap it again to lock.","Progresso exportado: zombie-nightmare-progresso.json. Guarde o arquivo ou leve para outro aparelho e importe por lá.":"Progress exported: zombie-nightmare-progresso.json. Keep the file or take it to another device and import it there.","Arquivo grande demais para ser um progresso do Zombie Nightmare.":"That file is too large to be Zombie Nightmare progress.","Não reconheci esse arquivo como progresso do Zombie Nightmare. Use o arquivo baixado em Exportar progresso.":"I did not recognize that file as Zombie Nightmare progress. Use the file downloaded from Export progress.","Arquivo lido. Confira o resumo e confirme para importar por cima.":"File read. Check the summary and confirm to import over your progress.","Não consegui ler esse arquivo. Tente de novo.":"I could not read that file. Try again.","Progresso importado. Checkpoint, missões, bestiário, estatísticas, história, almas, melhorias e configurações agora são os do arquivo.":"Progress imported. Checkpoint, missions, bestiary, statistics, story, souls, upgrades and settings now match the file.","Importação cancelada. Nada mudou.":"Import cancelled. Nothing changed.","sem checkpoint":"no checkpoint","campanha concluída":"campaign completed","Recarregue":"Reload","equipada":"equipped","no inventário":"in inventory","máximo":"max","limite atingido, reseta na próxima onda":"limit reached, resets next wave","instala na":"installs on","item lendário único (máx. 1)":"unique legendary item (max 1)","item do jogador":"player item","Comprar por":"Buy for","Guarda a passagem do cenário. Investe, chama reforços. Só sai de cena morto.":"Guards the way through the area. Charges and calls reinforcements. It only leaves when dead.","Guarda a passagem do cenário. Investe, chama reforços e cospe ácido. Só sai de cena morto.":"Guards the way through the area. Charges, calls reinforcements and spits acid. It only leaves when dead.","Absorve até 50 de dano antes do PV. Desgasta a cada golpe e quebra quando acaba.":"Absorbs up to 50 damage before your HP. Wears down with every hit and breaks when it runs out.","Trevo Dourado: drop garantido!":"Golden Clover: guaranteed drop!","Recompensas guardadas entraram na partida.":"Saved rewards have entered the run.","Veio com munição. Já está num slot de troca rápida: toque no slot para equipar. Upe aqui na aba Armas.":"It came with ammo. It is already in a quick-swap slot: tap the slot to equip it. Upgrade it here in the Weapons tab.","Veio com munição. Equipe pelo Inventário. Upe aqui na aba Armas.":"It came with ammo. Equip it from the Inventory. Upgrade it here in the Weapons tab.","Onda bônus":"Bonus wave","pontos e moedas em dobro":"double points and coins","alguém se aproxima da neblina...":"someone is approaching from the fog...","o Trevo Dourado brilha: alguém se aproxima da neblina...":"the Golden Clover glows: someone is approaching from the fog...","guarda a passagem":"guards the way through","dentro":"inside","PV intacto":"HP untouched","Arraste cada botão para onde preferir. Este arranjo vale para o celular deitado; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone sideways; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Arraste cada botão para onde preferir. Este arranjo vale para o celular em pé; gire o aparelho para editar o outro. Restaurar padrão volta ao arranjo atual nesta orientação.":"Drag each button wherever you like. This layout applies with the phone upright; rotate the device to edit the other one. Restore default returns to the current layout in this orientation.","Importar substitui o progresso atual deste aparelho, incluindo checkpoint, missões, bestiário, estatísticas, capítulos da história, almas, melhorias permanentes e configurações.":"Importing replaces this device's current progress, including checkpoint, missions, bestiary, statistics, story chapters, souls, permanent upgrades and settings.","Assistência de mira":"Aim assist","Suave":"Soft","Padrão":"Standard","Alta":"High","Desabilitado":"Disabled","Com a mira perto de qualquer parte de um zumbi, a câmera é puxada de leve para a parte mais próxima dela, sem travar a mira nele. Arrastar para o outro lado cancela na hora. Fica salvo neste aparelho.":"With your crosshair near any part of a zombie, the camera is gently pulled toward the part closest to it, without locking onto it. Dragging the other way cancels it at once. Saved on this device."};
   // textos da seed, do desafio diário, das vidas e do menu de desenvolvedor
   Object.assign(ZN_EN, {"Contador discreto no canto superior direito durante a partida. Fica salvo neste aparelho.": "A discreet counter in the top-right corner during the run. Saved on this device.", "Equipar bazuca (rocket)": "Equip bazooka (rocket)", "A explosão da bazuca pegou você!": "The bazooka blast caught you!", "O barril explodiu em você!": "The barrel exploded on you!", "O tanque explodiu em você!": "The tank exploded on you!", "Bazuca equipada (dev).": "Bazooka equipped (dev).", "Vidas": "Lives", "Desafio diário": "Daily challenge", "Digite a seed": "Type a seed", "Jogar seed": "Play seed", "Menu de desenvolvedor": "Developer menu", "Seed da run": "Run seed", "Copiar": "Copy", "Desenvolvedor": "Developer", "Ferramentas de teste local. Nada aqui é salvo como progresso, exceto o desbloqueio deste menu. Seed atual:": "Local testing tools. Nothing here is saved as progress, except unlocking this menu. Current seed:", "Ir para": "Go to", "Ir para a onda": "Go to wave", "Cenário": "Scenario", "Ir para o cenário": "Go to scenario", "Recursos": "Resources", "+1000 moedas": "+1000 coins", "Moedas infinitas": "Infinite coins", "PV cheio": "Full HP", "Invencível": "Invincible", "Munição infinita": "Infinite ammo", "Vidas infinitas": "Infinite lives", "Forçar": "Force", "Evento: chuva": "Event: rain", "Evento: neblina": "Event: fog", "Evento: bônus": "Event: bonus", "Evento: cachorros": "Event: dogs", "Mercador agora": "Merchant now", "Drop raro no próximo abate": "Rare drop on next kill", "Desbloquear para teste": "Unlock for testing", "Bestiário e história": "Bestiary and story", "Mostrar FPS": "Show FPS", "O desbloqueio de teste não entra no save: o jogo continua gravando o bestiário e a história verdadeiros. Desativar tudo restaura a tela.": "The test unlock does not enter the save: the game keeps recording the real bestiary and story. Disable all restores the screen.", "Velocidade do jogo": "Game speed", "Fechar": "Close", "Desativar tudo": "Disable all", "Esconder menu de novo": "Hide menu again", "Moedas dobradas": "Double coins", "Zumbis e bônus de onda pagam o dobro de moedas.": "Zombies and the wave bonus pay double coins.", "Zumbis mais rápidos": "Faster zombies", "Zumbis comuns 15% mais rápidos o dia inteiro.": "Common zombies are 15% faster all day.", "Menu de desenvolvedor liberado": "Developer menu unlocked", "Ele fica no menu principal e na pausa.": "It lives on the main menu and in pause.", "Não deu para copiar a seed.": "Could not copy the seed.", "Seed inválida": "Invalid seed", "Use pelo menos 3 letras ou números. Começando uma run normal.": "Use at least 3 letters or numbers. Starting a normal run.", "Sem recorde hoje ainda": "No record yet today", "Sem vidas restantes: fim da run (3 mortes).": "No lives left: run over (3 deaths).", "Resta 1 vida nesta run.": "1 life left in this run.", "Era a última vida: a run acabou.": "That was the last life: the run is over.", "Recomeçar a run (mesma seed)": "Restart the run (same seed)", "Tentar o desafio de novo": "Try the challenge again", "Vidas infinitas (desenvolvedor): a run não acaba por morte.": "Infinite lives (developer): the run does not end by death.", "Ferramentas de desenvolvedor desativadas.": "Developer tools disabled.", "Menu de desenvolvedor escondido. Toque 10 vezes no logo para liberar de novo.": "Developer menu hidden. Tap the logo 10 times to unlock it again.", "Bestiário e história liberados para teste.": "Bestiary and story unlocked for testing.", "O save continua com o progresso verdadeiro.": "The save keeps your real progress.", "Drop raro forçado para o próximo abate.": "Rare drop forced for the next kill.", "+1000 moedas (dev).": "+1000 coins (dev).", "PV cheio (dev).": "Full HP (dev).", "chuva": "rain", "neblina": "fog", "bônus": "bonus", "cachorros": "dogs", "Hoje o desafio diário não vende kit médico.": "Today the daily challenge sells no medkit.", "Fazenda": "Farm", "Estrada vazia": "Empty road", "Floresta": "Forest", "Galpão": "Warehouse", "Cidade": "City", "Cidade abandonada": "Abandoned city", "Instalação subterrânea": "Underground facility", "Laboratório": "Laboratory", "Lua": "Moon"});
+
+  // lore dos bosses alinhada ao design e comportamento originais
+  Object.assign(ZN_EN, {
+    "O Fazendeiro do Celeiro": "The Barn Farmer",
+    "Ele guardava o celeiro. Ainda guarda, com o forcado na mão.": "He guarded the barn. He still does, pitchfork in hand.",
+    "O Cão do Posto": "The Gas Station Dog",
+    "Ele guardava o posto. Ainda guarda.": "He guarded the gas station. He still does.",
+    "O Espreitador da Mata": "The Woods Stalker",
+    "O Capataz do Galpão": "The Warehouse Foreman",
+    "Ele mandava nos operários. Continua mandando.": "He bossed the workers around. He still does.",
+    "O Corredor Zero": "Runner Zero",
+    "Ele corre sem cansar. Você cansa.": "He runs without tiring. You tire.",
+    "A Mãe do Ácido": "The Acid Mother",
+    "Ela cospe ácido de longe. Não fique parado.": "She spits acid from afar. Do not stand still.",
+    "O Blindado da Instalação": "The Facility Armored One",
+    "A blindagem segura o corpo. A cabeça, nem tanto.": "Armor holds the body. The head, not so much.",
+    "O Mutante Alfa": "The Alpha Mutant",
+    "Ele testou o fungo nele mesmo. Olha o resultado.": "He tested the fungus on himself. Look at the result.",
+    "O coveiro caiu na plantação. O fazendeiro do celeiro continuou guardando os estilhaços.": "The gravedigger fell in the fields. The barn farmer kept guarding the shards.",
+    "O fazendeiro do celeiro caiu. Você, por outro lado, vai precisar de munição.": "The barn farmer fell. You, on the other hand, will need ammo.",
+    "Esse fazendeiro do celeiro estava guardando estilhaços brilhantes... Os fazendeiros tentaram fugir pela rodovia, mas o caos tomou o asfalto. Pega o que precisar, a estrada está bloqueada.": "That barn farmer was guarding shining shards... The farmers tried to flee down the highway, but chaos took the asphalt. Take what you need, the road is blocked.",
+    "Belo trabalho com o cão do posto. O rádio da loja ainda chiava coordenadas dentro da mata fechada — estavam transportando carga por lá.": "Nice work with the gas station dog. The shop radio still hissed coordinates inside the dense woods. They were hauling cargo through there.",
+    "Aquela coisa se camuflava na mata como caçador. A trilha de pegadas leva direto para um galpão sem identificação logo adiante.": "That thing camouflaged itself in the woods like a hunter. The trail of footprints leads straight to an unmarked warehouse just ahead.",
+    "O capataz tentou selar os caixotes do galpão, mas não adiantou. A infecção já atingiu o centro da cidade e os militares perderam o controle.": "The foreman tried to seal the warehouse crates, but it did no good. The infection already reached downtown and the military lost control.",
+    "Nem correr salvou o primeiro caso... E o pior: os papéis do posto de quarentena mandavam isolar a zona velha da cidade, evacuada há meses. Eles já sabiam desse vírus antes da queda.": "Not even running saved the first case... And worse: the quarantine post papers ordered the old city zone isolated, evacuated months ago. They already knew about this virus before the fall.",
+    "Que alívio acabar com aquela mãe do ácido. Atrás dela estava o elevador de carga pro bunker subterrâneo onde esconderam o protocolo de evacuação orbital.": "What a relief to finish that acid mother. Behind her was the cargo elevator to the underground bunker where they hid the orbital evacuation protocol.",
+    "O próprio cientista testou o fungo nele mesmo... Pelo menos agora sabemos: uma antena na Lua mantém os mortos de pé. A cápsula de lançamento está pronta — e não me pergunte como eu também vou estar lá em cima.": "The scientist himself tested the fungus on himself... At least now we know: an antenna on the Moon keeps the dead standing. The launch capsule is ready, and do not ask me how I will be up there too.",
+    "Guarda a passagem do cenário. Investe e cospe ácido. Só sai de cena morto.": "Guards the way through the scenario. Charges and spits acid. Only leaves dead."
+  });
   var ZN_PROSE_EN = {"1":"On PC: while playing, the mouse is captured for aiming. <b>WASD</b> moves, <b>click</b> shoots, <b>E</b> or <b>I</b> inventory, <b>F</b> fullscreen, <b>Esc</b> pauses and releases the mouse.","2":"From the cemetery to the Moon: every <b>5 waves</b> the area changes, a new zombie appears and a <b>boss</b> guards the way through. You start with just a <b>knife</b>, <b>1 medkit</b> in your inventory and <b>3 lives per run</b>. In the <b>cemetery cottage</b>, next to the ammo box, there is a <b>pistol to pick up</b> by walking close to it. After every <b>boss</b> the <b>merchant</b> appears with items, weapons and upgrades: buy for the whole area, because he only returns after the next boss. Die before the first checkpoint and you go back to <b>wave 1</b> with the state from the start of the run, on the same seed. Every <b>10 waves</b> a checkpoint saves your progress, and dying after it takes you back to that checkpoint. On the third death, the run ends. The story opens in <b>chapters</b> as you advance: reread them anytime under <b>Story</b> in the menu.","3":"<b>Drag your finger</b> to turn the camera <b>360 degrees</b>: look behind you, to the sides and back, with no limit. The crosshair stays at the center of the screen and the world turns around it. Dragging works starting anywhere on the screen, even over the buttons; only <b>FIRE</b> and the <b>medkit</b> have their own gesture. Tap <b>FIRE</b> to shoot; <b>hold FIRE (or SWING with the knife) and drag your finger from it</b> and the camera turns with you without stopping your fire, so you can switch targets mid-burst. Lift your finger and you stop shooting. Body shots wound; a head shot is a <b>headshot</b>, with triple damage and bonus points. Every shot or swing that lands has a <b>5% critical chance</b>, with double damage and a golden number. A critical headshot <b>explodes the head</b> of a common zombie and kills it instantly; on a boss it only deals the double damage with a strong effect. Drag down to lower your aim until you can see <b>the ground and a zombie right at your feet</b>. <b>Aim sensitivity</b> lives in Settings and also in the pause menu. Turning the phone sideways works on any device: the game adapts to <b>landscape mode</b> and to the size and density of the screen, with the joystick and FIRE in the corners and the <b>same field of view</b> upright or sideways, with no exaggerated zoom.","4":"The <b>joystick</b> in the bottom-left corner moves your character freely, <b>relative to where you are looking</b>: up is forward, down is backward and sideways is strafe, with one finger while another turns the camera and another shoots. Every area has a <b>place you can enter</b> through its door, like the cemetery cottage and the roadside gas station, with a furnished interior. <b>Fences, gas pumps, cars, trees, tombstones and walls are solid</b>: you bump into them and slide, and zombies also go around them and come through the door after you. Hiding inside is not safe forever: some zombies <b>climb through the side windows</b>, break the glass and drop inside, while the rest keep coming through the door. <b>Dogs and bosses do not use the window</b>, only the door. Listen to the glass and wood to tell which side they are coming from. You can <b>run away on foot</b> from one that is already on you, but <b>dogs and runners still catch up</b>. No zombie can corner you: you can <b>push through the horde</b> on foot, but anything close keeps biting, so pushing through is no shield. A nearby zombie outside your field of view shows as a <b>small red arrow at the edge of the screen</b>, pointing to where it is coming from.","5":"Each type makes its own sound: the <b>dog growls like a beast in the distance</b> before entering, the <b>camouflaged one gurgles</b> when it appears up close, the <b>runner</b> growls short and fast, the <b>mutant</b> growls deep with echo, the <b>armored one</b> and the <b>brute</b> have deep monster voices, the <b>alien</b> uses that shrill voice and each <b>boss</b> roars deeper than the last. The area's sound changes too, all the way to the silence of the Moon, where only your breathing can be heard.","6":"Before charging, summoning reinforcements or spitting acid, the boss <b>warns you for about 1 second</b>: it crouches, roars and its eyes glow. <b>Move away with the joystick</b> to dodge or land a <b>headshot</b> to interrupt it. If you stay where you were, the special attack hurts more than a regular bite.","7":"You have <b>100 HP</b>. A zombie that reaches you stays in front of you, biting and draining HP until you drop it. The <b>vest</b> absorbs <b>50 damage</b> and stacks with another vest up to <b>100</b>, and the <b>medkit</b> heals <b>50 HP</b>, at most 2 per wave. You start the run with <b>1 kit</b>. You can use the kit <b>with another finger, without letting go of anything</b>: while holding <b>FIRE</b>, while moving with the <b>joystick</b> or while dragging your <b>aim</b>. It applies the moment you tap, without pausing the game.","8":"Consecutive kills raise your <b>combo</b> and multiply your points. The combo <b>does not drop during the transition between waves</b> and comes back with breathing room in the new wave, giving you time to drop the first zombie without breaking the streak. Zombies drop <b>coins</b> and, sometimes, <b>ammo</b> collected instantly. Ammo is limited: the <b>merchant</b> sells at most <b>5 ammo packs per weapon on each visit</b>, up to <b>6 bombs</b> and up to <b>5 medkits</b> per visit. The <b>first waves pay far more coins</b> per zombie and clearing a wave earns a <b>coin bonus</b>, so reach the first merchant, after the wave 5 boss, with coins for your first big purchase. The <b>pistol</b> waits in the cemetery cottage to pick up for free; if you walk past it, it stays for sale at the merchant for <b>100</b>. Inside each area's enterable place there is an <b>ammo box</b>: walk up close to collect <b>a full magazine</b> for your equipped firearm, and it reappears every new wave.","9":"With the <b>knife</b>, repeated swings tire you out: no stamina, no swing. Stop for a moment to recover before swinging again. From <b>wave 4</b> on, the knife cannot drop a full-health zombie in a single swing. The knife hits zombies up to <b>2.45 m</b> away, right in front of you: just before they can bite. Take too long and they push in and bite. With the knife at <b>max level</b> (damage, rate and knockback 5/5), the merchant unlocks its <b>throw upgrade</b> for <b>450</b>: once bought, <b>holding SWING without dragging throws it</b> and drops a common zombie instantly; walk over it to pick it back up, because while it is out the weapon is unavailable.","10":"Above the ammo sits the box with <b>two slots</b>: tap a slot to swap weapons instantly, without opening the inventory. Choose your favorite slots in the <b>Inventory</b>.","11":"Between waves, <b>events</b> may appear and, rarely, a <b>wave of zombie dogs only</b>. The <b>mysterious merchant</b> appears <b>after every boss</b>, on waves 5, 10, 15 up to 45 and in endless mode too, selling <b>items, weapons and upgrades</b> for the run. Sometimes he also brings a rare <b>special item</b>. Buy for the whole area: the next visit is only after the next boss.","12":"Every <b>defeated boss</b> drops <b>souls</b>, and souls are never lost when you die: they stay saved between runs. In the menu, under <b>Souls</b>, you spend souls on upgrades that last forever: <b>max health, damage, rare drop luck, coins and stamina</b>, each with 5 levels and rising cost. Later bosses drop more souls. Replaying a wave from the checkpoint does not drop souls again, just like rare drops.","13":"Every area has <b>red fuel barrels</b> and, in some, <b>tanks</b> with a hazard stripe. <b>Shoot them</b> to make them explode: the fire hurts every zombie nearby, pushes the horde back and can set off another barrel beside it in a chain. Too close, and the explosion <b>hurts you too</b>, and knifing a barrel is suicide. Once one blows, it does not come back in later waves of the same area. A wall between you and the explosion protects you.","14":"Merchant, inventory and menu <b>pause the zombies and the combo</b>. At the merchant, buy at your own pace after the boss; in the inventory, swap weapons or catch your breath.","15":"Connect the controller to your phone or PC and press a button so the game recognizes it. <b>Left stick</b> moves, <b>right stick</b> aims, <b>right trigger (RT) or right shoulder button (RB)</b> shoots or swings, hold to keep going. <b>X</b> (or Square) reloads, <b>Y</b> (or Triangle) uses a medkit, <b>B</b> (or Circle) uses a bomb, <b>LB or LT</b> swaps weapon slots and the <b>left and right arrows</b> go straight to slot 1 or 2. <b>Up and down arrows or Select</b> open the inventory and <b>Start</b> pauses and resumes. In menus, <b>A</b> (or PlayStation X) confirms and <b>B</b> goes back.","16":"If your phone struggles, lower the <b>graphics quality</b> in Settings: Medium eases the fog and light veils, Low turns off the heavy effects while keeping the game readable. In Settings you can also choose the screen <b>orientation</b> (landscape, portrait or hybrid rotating freely), <b>customize the HUD</b> by dragging the buttons wherever you like (one layout upright and another sideways, with the current one as default), and <b>export your progress</b> to a file and <b>import</b> it on another device or browser, with checkpoint, missions, bestiary, statistics, title, story chapters, souls, permanent upgrades and settings.","17":"When you enter the game, <b>click the screen</b> to capture the mouse: it disappears and movement aims 360 degrees, like in an FPS. <b>Left button</b> shoots or swings, hold to keep going; <b>Space</b> also shoots. <b>WASD or arrow keys</b> move relative to where you look. <b>R</b> reloads, <b>1 and 2</b> swap to the matching weapon slot, <b>Q</b> uses a medkit, <b>G</b> uses a bomb, <b>E</b>, <b>I</b> or <b>Tab</b> opens the inventory, <b>M</b> opens missions, <b>P</b> pauses and <b>F</b> toggles fullscreen. <b>Esc</b> releases the mouse and pauses; in menus the mouse returns to normal for clicking, and back in game it is captured again. If the browser will not capture it, drag with the mouse to aim and hold the click to shoot."};
   Object.assign(ZN_EN, {"Compartilhar resultado": "Share result", "Recordes": "Records", "Recordes por seed": "Records by seed", "Suas melhores runs guardadas neste aparelho. Toque numa seed para preencher o campo e rejogar a mesma run.": "Your best runs saved on this device. Tap a seed to fill the field and replay the same run.", "Nenhuma run registrada ainda. Termine uma partida e ela aparece aqui com a seed.": "No runs recorded yet. Finish a run and it will show up here with its seed.", "Tutorial": "Tutorial", "Rever tutorial na próxima partida": "Replay the tutorial on the next run", "Três dicas curtas na tela: mover, mirar e atirar, e a pistola da casinha com o mercador depois do boss. Aparece uma vez e some sozinho.": "Three short on-screen tips: move, aim and shoot, and the cabin pistol with the merchant after the boss. It shows once and goes away on its own.", "Use o joystick para andar (no PC, WASD). Dá para atravessar os zumbis andando, mas de perto eles mordem.": "Use the joystick to move (on PC, WASD). You can walk through zombies, but up close they bite.", "Arraste a tela para mirar e toque em ATIRAR (no PC, mouse e clique). Tiro na cabeça derruba bem mais rápido.": "Drag the screen to aim and tap FIRE (on PC, mouse and click). Headshots bring them down much faster.", "Toque em Jogar seed para rejogar esta run.": "Tap Play seed to replay this run.", "Imagem do resultado baixada.": "Result image downloaded.", "Não deu para gerar a imagem do resultado.": "Could not generate the result image.", "Tutorial marcado: ele aparece na próxima partida.": "Tutorial set: it will show on the next run."});
   // Tela de fim: o texto é montado por concatenação de frases, e o
@@ -3965,7 +4018,7 @@ white-space: nowrap;
     "Vidas infinitas (desenvolvedor): a run não acaba por morte.":
       "Infinite lives (developer): the run does not end by dying.",
     "O coveiro caiu entre as lápides. A lua vermelha continuou chamando os mortos.": "The gravedigger fell among the gravestones. The red moon kept calling the dead.",
-    "O coveiro caiu na plantação. A fera do celeiro continuou guardando os estilhaços.": "The gravedigger fell in the fields. The barn beast kept guarding the shards.",
+    "O coveiro caiu na plantação. O fazendeiro do celeiro continuou guardando os estilhaços.": "The gravedigger fell in the fields. The barn beast kept guarding the shards.",
     "A estrada ficou vazia de novo. Nem todo caminho de fuga leva para fora da noite.": "The road went empty again. Not every escape route leads out of the night.",
     "Na floresta, ele só viu o fim quando já era tarde. A mata guarda quem entra e não sai.": "In the forest, he only saw the end when it was already too late. The woods keep those who enter and never leave.",
     "O galpão silenciou com ele no chão. Cada lugar tem um morto que manda, e ele manda ainda.": "The warehouse went quiet with him on the floor. Every place has a dead one in charge, and he is still in charge.",
@@ -4005,7 +4058,7 @@ white-space: nowrap;
     "Tentar o desafio de novo": "Try the daily challenge again",
     "Seed da run": "Run seed",
     "loja 21/12": "shop 12/21",
-    "Arraste os botões. Gire para editar o outro lado.":"Drag the buttons. Rotate to edit the other side.","Restaurar":"Restore","Cura 50 de PV":"Heals 50 HP","Absorve 50 de dano":"Absorbs 50 damage","Derruba todos os vivos":"Drops every living zombie","Sem a arma ainda":"No weapon yet","Nada nesta visita":"Nothing this visit","Já comprado":"Already bought","Rápida e silenciosa":"Fast and silent","Explosão em área":"Area explosion","Acerta vários de uma vez":"Hits several at once","Cadência altíssima":"Very high fire rate","Mais dano":"More damage","Mais rápido":"Faster","Cartucho maior":"Bigger magazine","Empurra mais longe":"Pushes farther","Explosão maior":"Bigger explosion","Arremessa a faca":"Throws the knife","WASD anda, mouse olha. Atravessa zumbis, mas de perto eles mordem.":"WASD moves, mouse looks. You can pass through zombies, but up close they bite.","Joystick para andar. Atravessa zumbis, mas de perto eles mordem.":"Joystick to move. You can pass through zombies, but up close they bite.","Mouse mira, clique golpeia de perto. Golpear cansa.":"Mouse aims, click swings up close. Swinging tires you.","Mouse mira, clique atira. Cabeça derruba mais rápido.":"Mouse aims, click shoots. Headshots drop them faster.","Arraste para mirar, GOLPEAR de perto. Golpear cansa.":"Drag to aim, STRIKE up close. Swinging tires you.","Arraste para mirar, ATIRAR para atirar. Cabeça derruba mais rápido.":"Drag to aim, FIRE to shoot. Headshots drop them faster.","Pistola na casinha do cemitério, perto da caixa de munição: passe perto para pegar. Mercador depois de cada boss.":"Pistol in the cemetery cabin, near the ammo crate: walk close to take it. Merchant after each boss.","Tutorial na próxima partida.":"Tutorial next run.","Menu dev escondido. Toque 10x no logo para liberar.":"Dev menu hidden. Tap the logo 10x to unlock.","Save verdadeiro intacto.":"Real save untouched.","No menu e na pausa.":"In the menu and pause.","Toque em Jogar seed.":"Tap Play seed.","Guardada. Gaste no menu, em Almas.":"Saved. Spend it in the menu, under Souls.","Sorte maior. A cada 5 ondas, evento ou drop garantido. Máx. 1.":"More luck. Every 5 waves, a guaranteed event or drop. Max 1.","Limite de itens: +60 moedas":"Item limit: +60 coins","Vale até o fim da campanha.":"Lasts to the end of the campaign.","Guarde para depois.":"Save it for later.","Só faca hoje: +20 moedas":"Knife only today: +20 coins","Já tem igual ou melhor: +20 moedas":"You already have equal or better: +20 coins","Raridade subiu.":"Rarity went up.","Toque no slot para equipar.":"Tap the slot to equip it.","Equipe no Inventário.":"Equip it in the Inventory.","No slot rápido: toque para equipar. Caixa ao lado tem a reserva.":"In a quick slot: tap to equip it. The crate beside it holds the reserve.","Saia do lugar ou derrube quem cospe.":"Move away or drop the spitter.","Checkpoint e conquistas junto.":"Checkpoint and achievements included.","Volta depois do próximo boss.":"Back after the next boss.","HUD de toque de volta.":"Touch HUD is back.","Pare para recuperar.":"Pause to recover.","Faca fora da mão: passe por cima para recolher.":"Knife out of hand: walk over it to pick it up.","Recupere para golpear rápido.":"Recover to swing fast.","Só acerta de perto, na frente.":"Only hits up close, in front of you.","Troque de arma, pegue a caixa ou compre no mercador.":"Swap weapons, grab the crate or buy from the merchant.","Caixa do edifício, drops ou troque de arma.":"Building crate, drops or swap weapons.","Algo subindo pela janela!":"Something climbing through the window!","Com munição. Toque no slot para equipar.":"With ammo. Tap the slot to equip it.","Com munição. Equipe no Inventário.":"With ammo. Equip it in the Inventory.",
+    "Vender":"Sell","Confirmar venda":"Confirm sale","Faca inicial: não pode ser vendida":"Starting knife: cannot be sold","Arraste os botões. Gire para editar o outro lado.":"Drag the buttons. Rotate to edit the other side.","Restaurar":"Restore","Cura 50 de PV":"Heals 50 HP","Absorve 50 de dano":"Absorbs 50 damage","Derruba todos os vivos":"Drops every living zombie","Sem a arma ainda":"No weapon yet","Nada nesta visita":"Nothing this visit","Já comprado":"Already bought","Rápida e silenciosa":"Fast and silent","Explosão em área":"Area explosion","Acerta vários de uma vez":"Hits several at once","Cadência altíssima":"Very high fire rate","Mais dano":"More damage","Mais rápido":"Faster","Cartucho maior":"Bigger magazine","Empurra mais longe":"Pushes farther","Explosão maior":"Bigger explosion","Arremessa a faca":"Throws the knife","WASD anda, mouse olha. Atravessa zumbis, mas de perto eles mordem.":"WASD moves, mouse looks. You can pass through zombies, but up close they bite.","Joystick para andar. Atravessa zumbis, mas de perto eles mordem.":"Joystick to move. You can pass through zombies, but up close they bite.","Mouse mira, clique golpeia de perto. Golpear cansa.":"Mouse aims, click swings up close. Swinging tires you.","Mouse mira, clique atira. Cabeça derruba mais rápido.":"Mouse aims, click shoots. Headshots drop them faster.","Arraste para mirar, GOLPEAR de perto. Golpear cansa.":"Drag to aim, STRIKE up close. Swinging tires you.","Arraste para mirar, ATIRAR para atirar. Cabeça derruba mais rápido.":"Drag to aim, FIRE to shoot. Headshots drop them faster.","Pistola na casinha do cemitério, perto da caixa de munição: passe perto para pegar. Mercador depois de cada boss.":"Pistol in the cemetery cabin, near the ammo crate: walk close to take it. Merchant after each boss.","Tutorial na próxima partida.":"Tutorial next run.","Menu dev escondido. Toque 10x no logo para liberar.":"Dev menu hidden. Tap the logo 10x to unlock.","Save verdadeiro intacto.":"Real save untouched.","No menu e na pausa.":"In the menu and pause.","Toque em Jogar seed.":"Tap Play seed.","Guardada. Gaste no menu, em Almas.":"Saved. Spend it in the menu, under Souls.","Sorte maior. A cada 5 ondas, evento ou drop garantido. Máx. 1.":"More luck. Every 5 waves, a guaranteed event or drop. Max 1.","Limite de itens: +60 moedas":"Item limit: +60 coins","Vale até o fim da campanha.":"Lasts to the end of the campaign.","Guarde para depois.":"Save it for later.","Só faca hoje: +20 moedas":"Knife only today: +20 coins","Já tem igual ou melhor: +20 moedas":"You already have equal or better: +20 coins","Raridade subiu.":"Rarity went up.","Toque no slot para equipar.":"Tap the slot to equip it.","Equipe no Inventário.":"Equip it in the Inventory.","No slot rápido: toque para equipar. Caixa ao lado tem a reserva.":"In a quick slot: tap to equip it. The crate beside it holds the reserve.","Saia do lugar ou derrube quem cospe.":"Move away or drop the spitter.","Checkpoint e conquistas junto.":"Checkpoint and achievements included.","Volta depois do próximo boss.":"Back after the next boss.","HUD de toque de volta.":"Touch HUD is back.","Pare para recuperar.":"Pause to recover.","Faca fora da mão: passe por cima para recolher.":"Knife out of hand: walk over it to pick it up.","Recupere para golpear rápido.":"Recover to swing fast.","Só acerta de perto, na frente.":"Only hits up close, in front of you.","Troque de arma, pegue a caixa ou compre no mercador.":"Swap weapons, grab the crate or buy from the merchant.","Caixa do edifício, drops ou troque de arma.":"Building crate, drops or swap weapons.","Algo subindo pela janela!":"Something climbing through the window!","Com munição. Toque no slot para equipar.":"With ammo. Tap the slot to equip it.","Com munição. Equipe no Inventário.":"With ammo. Equip it in the Inventory.",
     "Alma de chefão guardada. Gaste no menu, em Almas.": "Boss soul saved. Spend it in the menu, under Souls.",
     "Almas de chefão guardadas. Gaste no menu, em Almas.": "Boss souls saved. Spend them in the menu, under Souls.",
     "O caminho está livre.": "The path is clear.",
@@ -4068,7 +4121,7 @@ white-space: nowrap;
     "sem a arma": "no weapon",
     "Sua": "Yours",
     "Toque para ver o que ele trouxe": "Tap to see what he brought",
-    "A fera do celeiro caiu. Você, por outro lado, vai precisar de munição.":
+    "O fazendeiro do celeiro caiu. Você, por outro lado, vai precisar de munição.":
       "The barn beast fell. You, on the other hand, will need ammunition.",
     "A estrada está livre. O pedágio, infelizmente, sou eu.":
       "The road is clear. The toll, unfortunately, is me.",
@@ -4374,6 +4427,18 @@ white-space: nowrap;
     [/^história com (\d+) de (\d+) capítulos\.(.*)$/, function (m) {
       var rest = m[3] ? translateString(m[3].trim()) : "";
       return "story with " + m[1] + " of " + m[2] + " chapters." + (rest ? " " + rest : ""); }],
+    // venda no mercador
+    [/^Venda: recebe \$(\d+) \(70% do valor; perde 30%\)$/, function (m) {
+      return "Sale: you get $" + m[1] + " (70% of the value; you lose 30%)"; }],
+    [/^Venda completa: arma \$(\d+) \+ aprimoramentos \$(\d+)(?: \+ arremesso \$(\d+))?(?: \+ mods \$(\d+))? = \$(\d+) gasto; recebe \$(\d+) \(70%\)$/, function (m) {
+      return "Complete sale: weapon $" + m[1] + " + upgrades $" + m[2] +
+        (m[3] ? " + throw $" + m[3] : "") + (m[4] ? " + mods $" + m[4] : "") +
+        " = $" + m[5] + " spent; you get $" + m[6] + " (70%)"; }],
+    [/^Vendido: (.+)$/, function (m) {
+      return "Sold: " + translateString(m[1]); }],
+    [/^\+(\d+) moedas \(70% do valor\)$/, function (m) {
+      return "+" + m[1] + " coins (70% of the value)"; }],
+    [/^Você tem (\d+)$/, function (m) { return "You have " + m[1]; }],
     // slots: aria-label/title
     [/^Arma equipada: (.+), (\d+) no cartucho e (\d+) na reserva(, sem munição)?$/, function (m) {
       return "Equipped weapon: " + translateString(m[1]) + ", " + m[2] + " in the magazine and " +
@@ -4788,37 +4853,37 @@ white-space: nowrap;
       story: "Na noite da lua vermelha, os mortos do cemitério levantaram.",
       bossStory: "Ele cuidava deste cemitério. Agora, ele cobra a visita.",
       sky: ["#0d1526","#22314d","#5c4250","#a85f3d"], ground: ["#3d4438","#2e352c","#1b211c"], path: "#454036" },
-    { name: "Fazenda próxima", type: "farmer", bossName: "A Besta do Celeiro",
+    { name: "Fazenda próxima", type: "farmer", bossName: "O Fazendeiro do Celeiro",
       story: "A fazenda próxima foi um dos primeiros lugares a cair.",
-      bossStory: "O celeiro abriu. Ela não veio para conversar.",
+      bossStory: "Ele guardava o celeiro. Ainda guarda, com o forcado na mão.",
       sky: ["#1a1c33","#4a3350","#9a5638","#d98a4a"], ground: ["#4a4a2c","#3a3c24","#22241a"], path: "#5a4a30" },
-    { name: "Estrada vazia", type: "dog", bossName: "O Caminhoneiro Blindado",
+    { name: "Estrada vazia", type: "dog", bossName: "O Cão do Posto",
       story: "Você fugiu pela estrada. No posto, os cães já não eram mais cães.",
-      bossStory: "A blindagem segura o corpo. A cabeça, nem tanto.",
+      bossStory: "Ele guardava o posto. Ainda guarda.",
       sky: ["#0a1220","#1c2a42","#3d4258","#6e5a52"], ground: ["#33383a","#282c2e","#171a1c"], path: "#2c3034" },
-    { name: "Floresta", type: "camo", bossName: "O Espreitador das Raízes",
+    { name: "Floresta", type: "camo", bossName: "O Espreitador da Mata",
       story: "Na floresta, eles aprendem a esperar. Você só vê quando já é tarde.",
       bossStory: "Você só vai ver ele quando já for tarde.",
       sky: ["#081410","#12261c","#1e3a2a","#33503a"], ground: ["#24382a","#1a2c20","#0e1a12"], path: "#33402e" },
-    { name: "Galpão", type: "worker", bossName: "O Capataz Químico",
+    { name: "Galpão", type: "worker", bossName: "O Capataz do Galpão",
       story: "No galpão você entendeu: cada lugar tem um morto que manda nos outros.",
-      bossStory: "O chão também trabalha para ele agora.",
+      bossStory: "Ele mandava nos operários. Continua mandando.",
       sky: ["#14161c","#1e2129","#262a33","#2e333d"], ground: ["#3a3d42","#2e3136","#1d1f23"], path: "#34373d", interior: true },
-    { name: "Cidade", type: "runner", bossName: "O Sargento da Quarentena",
+    { name: "Cidade", type: "runner", bossName: "O Corredor Zero",
       story: "A cidade inteira caiu. Os mortos correm atrás de você.",
-      bossStory: "Ele ainda cumpre ordens. Você é a ordem.",
+      bossStory: "Ele corre sem cansar. Você cansa.",
       sky: ["#0c1424","#1e2c48","#423c58","#7a5a54"], ground: ["#363a40","#2a2e33","#191c20"], path: "#26292e" },
-    { name: "Cidade abandonada", type: "spitter", bossName: "A Colmeia",
+    { name: "Cidade abandonada", type: "spitter", bossName: "A Mãe do Ácido",
       story: "Nas ruínas, só restou o cheiro de ácido e os mortos que cospem de longe.",
-      bossStory: "Não é um corpo só. Nunca foi.",
+      bossStory: "Ela cospe ácido de longe. Não fique parado.",
       sky: ["#10161a","#243036","#3d4a44","#5f6a58"], ground: ["#3c423c","#2f352f","#1c201c"], path: "#33362f" },
-    { name: "Instalação subterrânea", type: "armored", bossName: "O Sentinela Cibernético",
+    { name: "Instalação subterrânea", type: "armored", bossName: "O Blindado da Instalação",
       story: "As pistas levavam para baixo. Não era maldição: era um experimento.",
-      bossStory: "O escudo cai. A paciência dele, não.",
+      bossStory: "A blindagem segura o corpo. A cabeça, nem tanto.",
       sky: ["#0d0f14","#161a20","#1f242c","#262c34"], ground: ["#33363c","#26292f","#15171b"], path: "#2b2e34", interior: true },
-    { name: "Laboratório", type: "mutant", bossName: "Cobaia Zero (Diretor)",
+    { name: "Laboratório", type: "mutant", bossName: "O Mutante Alfa",
       story: "Um fungo lunar escapou daqui. Os cientistas fugiram para a Lua e levaram a infecção.",
-      bossStory: "Ele assinou o próprio experimento.",
+      bossStory: "Ele testou o fungo nele mesmo. Olha o resultado.",
       sky: ["#0e1a1e","#16303a","#1d4250","#26525e"], ground: ["#2c3e42","#223236","#141e21"], path: "#2a3a3e", interior: true },
     { name: "Lua", type: "alien", bossName: "O Arauto Lunar",
       story: "Você subiu no último foguete. Mate quem chama os mortos e a lua volta ao normal.",
@@ -4832,7 +4897,7 @@ white-space: nowrap;
      checkpoint, onda 1) fica só na linha curta abaixo dela. */
   var DEATH_LORE = [
     "O coveiro caiu entre as lápides. A lua vermelha continuou chamando os mortos.",
-    "O coveiro caiu na plantação. A fera do celeiro continuou guardando os estilhaços.",
+    "O coveiro caiu na plantação. O fazendeiro do celeiro continuou guardando os estilhaços.",
     "A estrada ficou vazia de novo. Nem todo caminho de fuga leva para fora da noite.",
     "Na floresta, ele só viu o fim quando já era tarde. A mata guarda quem entra e não sai.",
     "O galpão silenciou com ele no chão. Cada lugar tem um morto que manda, e ele manda ainda.",
@@ -4860,7 +4925,7 @@ white-space: nowrap;
     { title: "O Patriarca", where: "Cemitério",
       text: "O Patriarca cuidava deste cemitério há décadas e continua mandando depois de morto: os outros obedecem a ele. Cada lugar tem um morto assim, guardando a passagem. Derrubar ele liberta a alma dele, e alma liberta te deixa mais forte." },
     { title: "A fazenda próxima", where: "Fazenda",
-      text: "O rastro da luz levava para a fazenda próxima, ao lado do cemitério, e ela já tinha caído. No celeiro, uma fera morta guardava estilhaços brilhantes e mandava nos mortos da plantação." },
+      text: "O rastro da luz levava para a fazenda próxima, ao lado do cemitério, e ela já tinha caído. No celeiro, o fazendeiro morto guardava estilhaços brilhantes e mandava nos mortos da plantação." },
     { title: "A estrada e o posto", where: "Estrada vazia",
       text: "Sem para onde voltar, você pegou a estrada vazia até o posto. Os cães da região já não eram mais cães, e o maior deles, o que guardava o posto, ainda guarda. Fugir andando funciona com os comuns. Com ele, não." },
     { title: "Esconder não adianta", where: "Floresta",
@@ -4932,7 +4997,7 @@ white-space: nowrap;
   /* Cachorro comum enfraquecido (jogador travado no posto, Estrada
      vazia, ondas 11 a 15): velocidade -10%, mordida -20% e intervalo
      entre mordidas maior. A vida do cachorro NÃO muda e a quantidade
-     por onda também não. O Caminhoneiro Blindado (boss) fica intacto: vida,
+     por onda também não. O Cão do Posto (boss) fica intacto: vida,
      velocidade e dano dele são definidos à parte em spawnBoss e o
      intervalo de mordida dele continua o de antes. */
   var DOG_COMMON_SPEED = 0.90;    // velocidade do cachorro comum: -10%
@@ -7161,10 +7226,10 @@ white-space: nowrap;
      continuam fora, como sempre. */
   /* Frase curta do mercador ao chegar, uma por cenário que acabou
      de ser limpo, no mesmo tom seco da lore da tela de morte. */
-  var MERCHANT_DIALOGUES = {"5": "Você derrubou o velho Patriarca... Ele cuidava desse cemitério há décadas antes daquela luz cair do céu. O impacto foi lá pros lados da fazenda — se quer respostas, atravessa o milharal.", "10": "Essa aberração do celeiro estava guardando estilhaços brilhantes... Os fazendeiros tentaram fugir pela rodovia, mas o caos tomou o asfalto. Pega o que precisar, a estrada está bloqueada.", "15": "Belo trabalho furando aquela blindagem. O rádio da cabine ainda chiava coordenadas dentro da mata fechada — estavam transportando carga pesada por lá.", "20": "Aquela coisa se camuflava nos esporos da floresta. O rastro químico leva direto para um galpão sem identificação logo adiante.", "25": "O capataz tentou selar os caixotes orbitais, mas o gás vazou. A infecção já atingiu o centro da cidade e os militares perderam o controle.", "30": "Nem a armadura tática salvou o sargento... E o pior: as ordens dele mandavam isolar a zona velha da cidade, evacuada há meses. Eles já sabiam desse vírus antes da queda.", "35": "Que alívio acabar com aquela massa de corpos. Atrás dela estava o elevador de carga pro bunker subterrâneo onde esconderam o protocolo de evacuação orbital.", "40": "Você desmontou a segurança pesada do bunker. A porta blindada à frente dá direto no laboratório principal — é onde estudavam o solo lunar.", "45": "O próprio diretor injetou a amostra pura... Pelo menos agora sabemos: uma antena na Lua mantém os mortos de pé. A cápsula de lançamento está pronta — e não me pergunte como eu também vou estar lá em cima.", "50": "O sinal da antena parou e o Arauto virou poeira. Você foi do fundo de uma cova até a superfície da Lua, coveiro... Acho que hoje a noite finalmente vai ser silenciosa."};
+  var MERCHANT_DIALOGUES = {"5": "Você derrubou o velho Patriarca... Ele cuidava desse cemitério há décadas antes daquela luz cair do céu. O impacto foi lá pros lados da fazenda — se quer respostas, atravessa o milharal.", "10": "Esse fazendeiro do celeiro estava guardando estilhaços brilhantes... Os fazendeiros tentaram fugir pela rodovia, mas o caos tomou o asfalto. Pega o que precisar, a estrada está bloqueada.", "15": "Belo trabalho com o cão do posto. O rádio da loja ainda chiava coordenadas dentro da mata fechada — estavam transportando carga por lá.", "20": "Aquela coisa se camuflava na mata como caçador. A trilha de pegadas leva direto para um galpão sem identificação logo adiante.", "25": "O capataz tentou selar os caixotes do galpão, mas não adiantou. A infecção já atingiu o centro da cidade e os militares perderam o controle.", "30": "Nem correr salvou o primeiro caso... E o pior: os papéis do posto de quarentena mandavam isolar a zona velha da cidade, evacuada há meses. Eles já sabiam desse vírus antes da queda.", "35": "Que alívio acabar com aquela mãe do ácido. Atrás dela estava o elevador de carga pro bunker subterrâneo onde esconderam o protocolo de evacuação orbital.", "40": "Você desmontou a segurança pesada do bunker. A porta blindada à frente dá direto no laboratório principal — é onde estudavam o solo lunar.", "45": "O próprio cientista testou o fungo nele mesmo... Pelo menos agora sabemos: uma antena na Lua mantém os mortos de pé. A cápsula de lançamento está pronta — e não me pergunte como eu também vou estar lá em cima.", "50": "O sinal da antena parou e o Arauto virou poeira. Você foi do fundo de uma cova até a superfície da Lua, coveiro... Acho que hoje a noite finalmente vai ser silenciosa."};
   var MERCHANT_LINES = [
     "O velho Patriarca caiu. Isso merece desconto, mas não hoje.",
-    "A fera do celeiro caiu. Você, por outro lado, vai precisar de munição.",
+    "O fazendeiro do celeiro caiu. Você, por outro lado, vai precisar de munição.",
     "A estrada está livre. O pedágio, infelizmente, sou eu.",
     "A mata devolveu o caçador. Eu devolvo só o troco, e olhe lá.",
     "O capataz não manda mais em ninguém. Aqui quem manda é a moeda.",
@@ -7271,7 +7336,8 @@ white-space: nowrap;
   }
 
   /* ---------------- Audio (vozes gravadas + efeitos) ---------------- */
-  var audioCtx = null, sfxGain = null, musicGain = null, ambienceGain = null;
+  var audioCtx = null, sfxGain = null, musicGain = null, ambienceGain = null, voiceBus = null;
+  var activeVoiceEnds = [], lastDeathVoiceAt = -10;
   var ambienceNodes = [], ambienceScenario = -1, ambienceTimer = null;
   var cachedNoise = null, lastZombieVoiceAt = -10, lastStepSoundAt = -10;
   /* Vozes gravadas escolhidas pelo jogador, embutidas em base64 para o
@@ -7848,6 +7914,60 @@ white-space: nowrap;
     if (z.type === "armored" || z.type === "big" || z.type === "alien") return "monster";
     return "base";
   }
+
+  /* Barramento só das vozes gravadas: compressor leve segura a soma
+     da horda sem tocar em música nem em efeito de arma. */
+  function ensureVoiceBus() {
+    if (!audioCtx || voiceBus) return voiceBus;
+    try {
+      var comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 18;
+      comp.ratio.value = 4; comp.attack.value = 0.004;
+      comp.release.value = 0.18;
+      var makeup = audioCtx.createGain();
+      makeup.gain.value = 1.12;
+      comp.connect(makeup); makeup.connect(sfxGain);
+      voiceBus = comp;
+    } catch (e) { voiceBus = sfxGain; }
+    return voiceBus;
+  }
+  /* Mix espacial de um zumbi: atenuação real pela distância em metros,
+     com teto de proximidade (colado não passa do ganho de 1 m), pan
+     pela direção da mira, passa-baixas fechando com a distância e
+     atrás do jogador mais baixo e mais abafado que na frente. */
+  function zombieAudioMix(z) {
+    var dist = z && typeof z.wx === "number"
+      ? Math.hypot(z.wx - px, z.wz - pz)
+      : (z && typeof z.dist === "number" ? z.dist : 6);
+    var diff = z && typeof z.wx === "number"
+      ? wrapAngle(angleToPoint(z.wx, z.wz) - effYaw) : 0;
+    var att = Math.min(0.88, 1 / (1 + Math.pow(dist / 4.5, 1.35)));
+    var behind = Math.cos(diff) < -0.25;
+    if (behind) att *= 0.78;
+    var lowpass = clamp(5600 / (1 + dist * 0.16), 950, 5600);
+    if (behind) lowpass *= 0.65;
+    return { dist: dist, att: att, behind: behind, lowpass: lowpass,
+             pan: clamp(Math.sin(diff) * 0.85, -0.85, 0.85) };
+  }
+  function pointAudioMix(x, z) {
+    return zombieAudioMix({ wx: x, wz: z });
+  }
+  /* Orçamento de vozes: no máximo 3 amostras de zumbi soando juntas
+     (4 para aviso urgente, 5 para o rugido do boss). Amostra com
+     atraso já reserva o lugar, então o eco não fura o teto. */
+  function reserveVoice(delay, dur, cap) {
+    var now = audioCtx.currentTime;
+    activeVoiceEnds = activeVoiceEnds.filter(function (end) { return end > now; });
+    if (activeVoiceEnds.length >= (cap || 3)) return false;
+    activeVoiceEnds.push(now + (delay || 0) + dur);
+    return true;
+  }
+  function activeVoiceCount() {
+    if (!audioCtx) return 0;
+    var now = audioCtx.currentTime;
+    activeVoiceEnds = activeVoiceEnds.filter(function (end) { return end > now; });
+    return activeVoiceEnds.length;
+  }
   function loadVoiceBuffers() {
     if (!audioCtx) return;
     Object.keys(VOICE_SAMPLE_B64).forEach(function (kind) {
@@ -7898,6 +8018,7 @@ white-space: nowrap;
       : (maxOffset > 0 ? rand(0, maxOffset) : 0);
     var avgRate = opts.rateEnd ? (rate + clamp(opts.rateEnd, 0.45, 2.1)) / 2 : rate;
     var dur = seg / avgRate;
+    if (!reserveVoice(opts.delay || 0, dur, opts.voiceCap)) return false;
     var t = audioCtx.currentTime + (opts.delay || 0);
     var srcNode = audioCtx.createBufferSource();
     srcNode.buffer = buf;
@@ -7905,49 +8026,60 @@ white-space: nowrap;
     if (opts.rateEnd) {
       srcNode.playbackRate.linearRampToValueAtTime(clamp(opts.rateEnd, 0.45, 2.1), t + dur);
     }
-    var peak = clamp((opts.vol || 0.6) * rand(0.86, 1.14), 0.0002, kind === "camo" ? 2.2 : 1.35);
+    // Normalização por gravação, medida no RMS de cada arquivo:
+    // monster e snarl nasceram altos, camo nasceu bem baixo e boss
+    // tem pico contido. Sem isso cada tipo tinha um volume próprio.
+    var kindGain = { base: 1, boss: 1.55, camo: 3.6, dog: 0.92,
+                     snarl: 0.72, monster: 0.68 }[kind] || 1;
+    var peak = clamp((opts.vol || 0.6) * kindGain * rand(0.94, 1.06),
+                     0.0002, 1.2);
     var g = audioCtx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(peak, t + Math.min(0.04, dur * 0.25));
+    g.gain.exponentialRampToValueAtTime(peak, t + Math.min(0.055, dur * 0.3));
     g.gain.setValueAtTime(peak, t + Math.max(0.05, dur - Math.min(0.2, dur * 0.35)));
     g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    var head = srcNode;
     if (opts.filterFreq) {
       var filter = audioCtx.createBiquadFilter();
       filter.type = opts.filterType || "lowpass";
       filter.frequency.value = opts.filterFreq;
-      srcNode.connect(filter); filter.connect(g);
-    } else srcNode.connect(g);
-    connectPanned(g, opts.pan, sfxGain);
+      head.connect(filter); head = filter;
+    }
+    if (opts.lowpassFreq) {
+      var distFilter = audioCtx.createBiquadFilter();
+      distFilter.type = "lowpass";
+      distFilter.frequency.value = opts.lowpassFreq;
+      distFilter.Q.value = 0.5;
+      head.connect(distFilter); head = distFilter;
+    }
+    head.connect(g);
+    connectPanned(g, opts.pan, ensureVoiceBus() || sfxGain);
     srcNode.start(t, offset, seg + 0.05);
     srcNode.stop(t + dur + 0.08);
     return true;
   }
   // Tom individual de cada zumbi, com um tremor pequeno a cada chamada.
-  function voiceRate(z, baseRate) {
+
+  function voiceRate(z, baseRate, minRate, maxRate) {
     var pitch = z && z.voicePitch ? z.voicePitch : 1;
-    return baseRate * pitch * rand(0.96, 1.045);
+    return clamp(baseRate * pitch * rand(0.985, 1.015),
+                 minRate || 0.5, maxRate || 1.6);
   }
+
   function bossVoiceRate(z) {
     var tier = z && typeof z.bossTier === "number" ? z.bossTier
       : Math.max(0, Math.floor((wave - 1) / 5));
-    // Ondas 5 e 10: a gravacao quase no tom original. Da onda 15 em
-    // diante, cada boss deriva dela mais grave e mais lento.
-    var rate = tier <= 1 ? rand(0.94, 1.0) : Math.max(0.6, 0.86 - (tier - 2) * 0.035);
-    if (z && z.type === "dog") rate += 0.06;
-    else if (z && z.type === "alien") rate += 0.2;
-    else if (z && z.type === "armored") rate -= 0.06;
-    return rate * (z && z.voicePitch ? z.voicePitch : 1) * rand(0.98, 1.02);
+    // Ondas 5 e 10 perto do tom original, um pouco abaixo para não
+    // afinar demais; depois cada boss deriva mais grave, com piso
+    // para não virar ronco arrastado.
+    var rate = tier <= 1 ? rand(0.92, 0.97)
+      : Math.max(0.64, 0.84 - (tier - 2) * 0.03);
+    if (z && z.type === "dog") rate += 0.04;
+    else if (z && z.type === "alien") rate += 0.16;
+    else if (z && z.type === "armored") rate -= 0.04;
+    return clamp(rate * (z && z.voicePitch ? z.voicePitch : 1) *
+                 rand(0.99, 1.01), 0.58, 1.08);
   }
-  /* Sair do jogo cala tudo na hora: minimizar, trocar de aba ou de
-     aplicativo, bloquear a tela ou perder o foco suspende o contexto
-     inteiro (música, ambiente, vozes e efeitos param juntos, porque
-     tudo passa pelo mesmo AudioContext) e pausa a partida. Ao voltar,
-     nada retoma sozinho: o som só religa no toque do jogador, pelo
-     ensureAudio do pointerdown, e a partida pausada volta nesse mesmo
-     toque (restoredAwaitingTap). Como o currentTime congela suspenso
-     e os agendadores checam audioBlocked, nenhum som se acumula para
-     estourar de uma vez na volta. No APK é o mesmo caminho: sair do
-     app dispara visibilitychange/pagehide na WebView. */
   var leaveSuspended = false, lastResumeRequestAt = 0;
   function audioBlocked() {
     return leaveSuspended || document.hidden ||
@@ -7964,6 +8096,7 @@ white-space: nowrap;
         sfxGain = audioCtx.createGain();
         sfxGain.gain.value = sfxVol;
         sfxGain.connect(audioCtx.destination);
+        ensureVoiceBus();
         musicGain = audioCtx.createGain();
         musicGain.gain.value = musicVol * 0.78;
         musicGain.connect(audioCtx.destination);
@@ -8184,126 +8317,191 @@ white-space: nowrap;
       osc.start(t); osc.stop(t + 0.2);
     }
   }
-  function playGroan(big, vol) {
+
+  function playGroan(big, vol, z) {
     if (!audioCtx || audioBlocked() || sfxVol <= 0) return;
+    var mix = z ? zombieAudioMix(z) : { att: 0.7, pan: 0, lowpass: 3200 };
     playVoiceSample("base", {
-      rate: (big ? 0.68 : 0.85) * rand(0.95, 1.05),
-      seg: 0.85, vol: clamp((vol || 0.1) * 2.6, 0.2, 0.85), pan: 0
+      rate: (big ? 0.64 : 0.82) * rand(0.98, 1.02),
+      seg: 0.7, vol: clamp((vol || 0.5) * mix.att, 0.02, 0.62),
+      pan: mix.pan, lowpassFreq: mix.lowpass, voiceCap: 4
     });
   }
-  /* Voz própria de cada tipo, derivada das três gravações: o volume
-     cresce com a proximidade (p), o som sai do lado em que o zumbi está
-     em relação à mira e um orçamento global evita que a horda inteira
-     fale ao mesmo tempo. Avisos de entrada (cão, camuflado, boss) furam
-     a fila porque são o alerta que o jogador precisa ouvir. */
+  /* Voz própria de cada tipo, derivada das gravações normalizadas.
+     Volume, pan e brilho vêm da posição real (zombieAudioMix): longe
+     é baixo e abafado, colado tem teto. Orçamento global, teto de
+     vozes simultâneas e espera por zumbi evitam a horda falando
+     junta e o mesmo bicho repetindo sem parar. Aviso de entrada de
+     cachorro e camuflado tem piso baixo e abafado, para ser ouvido
+     ao longe sem parecer colado. */
   function playZombieVoice(z, moment) {
     if (!audioCtx || audioBlocked() || sfxVol <= 0 || !z || z.decorative) return;
     var now = performance.now() / 1000;
-    var urgent = z.boss || moment === "spawn" && (z.type === "dog" || z.type === "camo");
-    if (!urgent && now - lastZombieVoiceAt < 0.55) return;
-    lastZombieVoiceAt = now;
+    var urgent = z.boss || moment === "spawn" &&
+      (z.type === "dog" || z.type === "camo");
+    if (now - lastZombieVoiceAt < (urgent ? 0.4 : 0.85)) return;
+    var perZombieWait = z.type === "dog" ? 2.2
+      : z.type === "runner" ? 1.8 : 2.4;
+    if (moment !== "spawn" && z.lastVoiceSfxAt &&
+        now - z.lastVoiceSfxAt < perZombieWait) return;
+    if (activeVoiceCount() >= (urgent ? 4 : 3)) return;
     var kind = voiceKindFor(z);
     if (!voiceBuffers[kind]) {
       if (urgent) pendingVoice = { z: z, moment: moment, roar: false, at: now };
       loadVoiceBuffers();
       return;
     }
-    var pan = panForZombie(z);
-    var near = clamp(0.25 + z.p * 0.95, 0.25, 1.15);
-    // No spawn o zumbi ainda está longe, mas o aviso precisa ser ouvido:
-    // piso de volume em vez de escalar só pela distância.
-    var vol = moment === "spawn" ? Math.max(0.42, 0.62 * near) : 0.82 * near;
+    var mix = zombieAudioMix(z);
+    if (!z.boss && moment !== "spawn" && mix.dist > 18) return;
+    lastZombieVoiceAt = now;
+    z.lastVoiceSfxAt = now;
+    var baseVol = { classic: 0.78, farmer: 0.82, dog: 0.74, camo: 0.78,
+      worker: 0.76, runner: 0.7, spitter: 0.76, armored: 0.88,
+      mutant: 0.84, mini: 0.58, alien: 0.62, big: 0.95 }[z.type] || 0.78;
+    var vol = baseVol * mix.att;
+    if (moment === "spawn" && (z.type === "dog" || z.type === "camo")) {
+      vol = Math.max(vol, 0.17);
+    }
+    var common = { pan: mix.pan, lowpassFreq: mix.lowpass,
+                   voiceCap: urgent ? 4 : 3 };
+    function sample(k, opts) {
+      for (var key in common) if (opts[key] === undefined) opts[key] = common[key];
+      playVoiceSample(k, opts);
+    }
     if (z.boss) {
-      playVoiceSample("boss", { rate: bossVoiceRate(z), vol: 1.3 * near, pan: pan });
+      sample("boss", { rate: bossVoiceRate(z), vol: 0.95 * mix.att });
       return;
     }
     switch (z.type) {
       case "dog":
-        // Fera rosnando, a gravação escolhida para o cachorro: trecho,
-        // tom e velocidade sorteados a cada chamada. No spawn são dois
-        // rosnados ao longe, o aviso de que a matilha vem aí.
-        playVoiceSample("dog", {
-          rate: voiceRate(z, rand(0.98, 1.14)), rateEnd: voiceRate(z, rand(0.9, 1.02)),
-          seg: moment === "spawn" ? 1.35 : 1.1, vol: vol * 1.15, pan: pan
+        // Mais agudo e curto que o zumbi, com teto de tom para não
+        // virar apito. No spawn, um segundo rosnado mais baixo e
+        // atrasado, como outro cão ao longe, não o mesmo colado.
+        sample("dog", {
+          rate: voiceRate(z, rand(1.08, 1.16), 0.98, 1.22),
+          rateEnd: voiceRate(z, 1.02, 0.94, 1.12),
+          seg: moment === "spawn" ? 0.85 : 0.72, vol: vol
         });
         if (moment === "spawn") {
-          playVoiceSample("dog", {
-            rate: voiceRate(z, rand(1.08, 1.24)), seg: 0.9,
-            vol: vol * 1.05, delay: 1.2, pan: pan
+          sample("dog", {
+            rate: voiceRate(z, 1.18, 1.02, 1.24), seg: 0.6,
+            vol: vol * 0.72, delay: 0.95
           });
         }
         break;
       case "camo":
-        // Som 3, o gargarejo escolhido para ele. A gravação é bem mais
-        // baixa que as outras, por isso o ganho alto aqui.
-        playVoiceSample("camo", { rate: voiceRate(z, 0.94), vol: vol * 3.4, pan: pan });
+        sample("camo", { rate: voiceRate(z, 0.92, 0.84, 1.0), vol: vol });
         if (moment === "spawn") {
-          playVoiceSample("camo", {
-            rate: voiceRate(z, 0.86), vol: vol * 2.6, delay: 0.55, pan: pan
+          sample("camo", {
+            rate: voiceRate(z, 0.85, 0.78, 0.94),
+            vol: vol * 0.7, delay: 0.5
           });
         }
         break;
       case "alien":
-        // Voz de monstro bem aguda e sem grave, repetida: não parece
-        // garganta humana.
-        playVoiceSample("monster", {
-          rate: voiceRate(z, 1.45), seg: 1.0, vol: vol * 0.95, pan: pan,
-          filterFreq: 450, filterType: "highpass"
+        sample("monster", {
+          rate: voiceRate(z, 1.32, 1.18, 1.46), seg: 0.75, vol: vol,
+          filterFreq: 500, filterType: "highpass"
         });
-        playVoiceSample("monster", {
-          rate: voiceRate(z, 1.62), seg: 0.8, vol: vol * 0.75, delay: 0.58, pan: pan,
-          filterFreq: 520, filterType: "highpass"
+        sample("monster", {
+          rate: voiceRate(z, 1.42, 1.26, 1.52), seg: 0.6,
+          vol: vol * 0.72, delay: 0.5,
+          filterFreq: 560, filterType: "highpass"
         });
         break;
       case "farmer":
-        playVoiceSample("base", { rate: voiceRate(z, 0.86), seg: 1.5, vol: vol * 1.05, pan: pan });
+        sample("base", { rate: voiceRate(z, 0.84, 0.76, 0.92), seg: 1.25, vol: vol });
         break;
       case "worker":
-        playVoiceSample("base", { rate: voiceRate(z, 0.92), seg: 1.15, vol: vol * 0.92, pan: pan });
+        sample("base", { rate: voiceRate(z, 0.9, 0.82, 0.98), seg: 1.0, vol: vol });
         break;
       case "runner":
-        // Rosnado curto e direto, rápido e repetido no ritmo da corrida.
-        playVoiceSample("snarl", { rate: voiceRate(z, 1.28), seg: 0.65, vol: vol * 0.9, pan: pan });
-        playVoiceSample("snarl", {
-          rate: voiceRate(z, 1.42), seg: 0.55, vol: vol * 0.8, delay: 0.44, pan: pan
+        sample("snarl", { rate: voiceRate(z, 1.16, 1.04, 1.28), seg: 0.5, vol: vol });
+        sample("snarl", {
+          rate: voiceRate(z, 1.24, 1.12, 1.34), seg: 0.42,
+          vol: vol * 0.78, delay: 0.38
         });
         break;
       case "spitter":
-        playVoiceSample("base", {
-          rate: voiceRate(z, 0.8), seg: 1.3, vol: vol, pan: pan, filterFreq: 1400
+        sample("base", {
+          rate: voiceRate(z, 0.78, 0.7, 0.86), seg: 1.1, vol: vol,
+          filterFreq: 1300
         });
         break;
       case "armored":
-        // Voz de monstro bem grave, lenta e abafada pela armadura.
-        playVoiceSample("monster", {
-          rate: voiceRate(z, 0.6), seg: 2.2, vol: vol * 1.1, pan: pan, filterFreq: 800
+        sample("monster", {
+          rate: voiceRate(z, 0.64, 0.58, 0.72), seg: 1.7, vol: vol,
+          filterFreq: 750
         });
         break;
       case "mutant":
-        // O rosnado curto do corredor, mas grave, longo e com eco
-        // atrás, como se fossem duas gargantas.
-        playVoiceSample("snarl", {
-          rate: voiceRate(z, 0.74), seg: 1.7, vol: vol, pan: pan, filterFreq: 1500
+        sample("snarl", {
+          rate: voiceRate(z, 0.76, 0.68, 0.84), seg: 1.35, vol: vol,
+          filterFreq: 1400
         });
-        playVoiceSample("snarl", {
-          rate: voiceRate(z, 0.66), seg: 1.1, vol: vol * 0.55, delay: 0.95, pan: pan,
-          filterFreq: 1100
+        sample("snarl", {
+          rate: voiceRate(z, 0.7, 0.63, 0.78), seg: 0.85,
+          vol: vol * 0.45, delay: 0.8, filterFreq: 1050
         });
         break;
       case "mini":
-        playVoiceSample("base", { rate: voiceRate(z, 1.42), seg: 0.7, vol: vol * 0.8, pan: pan });
+        sample("base", { rate: voiceRate(z, 1.28, 1.16, 1.4), seg: 0.55, vol: vol });
         break;
       case "big":
-        // Voz de monstro no tom mais grave de todos, trecho longo.
-        playVoiceSample("monster", { rate: voiceRate(z, 0.52), seg: 2.6, vol: vol * 1.25, pan: pan });
+        sample("monster", { rate: voiceRate(z, 0.58, 0.54, 0.66), seg: 2.0, vol: vol });
         break;
-      default: // classic: o som 1 no tom base
-        playVoiceSample("base", {
-          rate: voiceRate(z, 1), seg: moment === "spawn" ? 1.7 : 1.25, vol: vol, pan: pan
+      default:
+        sample("base", {
+          rate: voiceRate(z, 0.92, 0.84, 1.0),
+          seg: moment === "spawn" ? 1.25 : 1.05, vol: vol
         });
         break;
     }
   }
+  /* Morte: trecho curto caindo de tom, espacial e com espera global
+     para a rajada não virar coro. Cachorro cai de tom sem apitar. */
+  function playZombieDeath(z) {
+    if (!audioCtx || audioBlocked() || sfxVol <= 0 || !z || z.decorative) return;
+    var now = performance.now() / 1000;
+    if (!z.boss && now - lastDeathVoiceAt < 0.7) return;
+    var mix = zombieAudioMix(z);
+    if (mix.dist > 14 && !z.boss) return;
+    var kind = voiceKindFor(z);
+    if (!voiceBuffers[kind]) { loadVoiceBuffers(); return; }
+    lastDeathVoiceAt = now;
+    var rate = z.boss ? bossVoiceRate(z)
+      : z.type === "dog" ? voiceRate(z, 1.16, 1.02, 1.24)
+      : z.type === "big" || z.type === "armored" ? voiceRate(z, 0.6, 0.54, 0.68)
+      : z.type === "mini" || z.type === "alien" ? voiceRate(z, 1.24, 1.1, 1.38)
+      : voiceRate(z, 0.86, 0.76, 0.96);
+    playVoiceSample(kind, {
+      rate: rate, rateEnd: rate * 0.78,
+      seg: z.boss ? 1.1 : z.type === "dog" ? 0.42 : 0.6,
+      vol: (z.boss ? 0.9 : 0.46) * mix.att,
+      pan: mix.pan, lowpassFreq: mix.lowpass,
+      voiceCap: z.boss ? 5 : 3
+    });
+  }
+  /* Mordida: rosnado curto do tipo que mordeu, do lado dele e com
+     teto de proximidade, em vez do grunhido genérico no centro. */
+  function playZombieBite(z) {
+    if (!audioCtx || audioBlocked() || sfxVol <= 0 || !z) return;
+    var mix = zombieAudioMix(z);
+    var kind = voiceKindFor(z);
+    if (!voiceBuffers[kind]) { loadVoiceBuffers(); return; }
+    var rate = z.boss ? bossVoiceRate(z) * 1.04
+      : z.type === "dog" ? voiceRate(z, 1.18, 1.04, 1.26)
+      : z.type === "runner" ? voiceRate(z, 1.2, 1.08, 1.32)
+      : z.type === "big" || z.type === "armored" ? voiceRate(z, 0.62, 0.56, 0.7)
+      : voiceRate(z, 0.9, 0.8, 1.0);
+    playVoiceSample(kind, {
+      rate: rate, rateEnd: rate * 0.9,
+      seg: z.type === "dog" ? 0.4 : 0.5,
+      vol: 0.62 * mix.att, pan: mix.pan,
+      lowpassFreq: mix.lowpass, voiceCap: 4
+    });
+  }
+
   function playBossRoar(z) {
     if (!audioCtx || audioBlocked() || sfxVol <= 0) return;
     if (!voiceBuffers.boss) {
@@ -8311,29 +8509,42 @@ white-space: nowrap;
       loadVoiceBuffers();
       return;
     }
-    // Som 2 inteiro e alto: ondas 5 e 10 no tom original, os bosses
-    // seguintes derivados dele cada vez mais graves (bossVoiceRate).
-    playVoiceSample("boss", { rate: bossVoiceRate(z), vol: 1.45, pan: panForZombie(z) });
+    // Rugido de entrada: piso audível ao longe, mas abafado pela
+    // distância, e teto de proximidade quando ele já está perto.
+    var mix = z ? zombieAudioMix(z) : { att: 0.6, pan: 0, lowpass: 2200 };
+    playVoiceSample("boss", {
+      rate: bossVoiceRate(z), vol: Math.max(0.5, 1.05 * mix.att),
+      pan: mix.pan, lowpassFreq: mix.lowpass, voiceCap: 5
+    });
   }
+
   function playBossTelegraph(z, attack) {
     if (!audioCtx || audioBlocked() || sfxVol <= 0) return;
-    var pan = panForZombie(z);
-    var rate = bossVoiceRate(z);
+    var mix = zombieAudioMix(z);
+    var pan = mix.pan, rate = bossVoiceRate(z);
+    var vol = 0.95 * Math.max(mix.att, 0.42);
     if (attack === "charge") {
-      // O tom sobe durante a gravação: vai investir.
       playVoiceSample("boss", {
-        rate: rate * 0.82, rateEnd: rate * 1.18, vol: 1.3, pan: pan
+        rate: rate * 0.86, rateEnd: rate * 1.12, vol: vol, pan: pan,
+        lowpassFreq: mix.lowpass, voiceCap: 4
       });
     } else if (attack === "spit") {
       for (var i = 0; i < 3; i++) {
         playVoiceSample("boss", {
-          rate: rate * (1.05 + i * 0.07), seg: 0.42, vol: 1.15, delay: i * 0.34, pan: pan
+          rate: rate * (1.02 + i * 0.05), seg: 0.42,
+          vol: vol * 0.82, delay: i * 0.34, pan: pan,
+          lowpassFreq: mix.lowpass, voiceCap: 4
         });
       }
     } else {
-      // Chamado grave que invoca reforços, com eco mais baixo atrás.
-      playVoiceSample("boss", { rate: rate * 0.88, vol: 1.35, pan: pan });
-      playVoiceSample("boss", { rate: rate * 0.78, vol: 0.9, delay: 0.6, pan: pan });
+      playVoiceSample("boss", {
+        rate: rate * 0.9, vol: vol, pan: pan,
+        lowpassFreq: mix.lowpass, voiceCap: 4
+      });
+      playVoiceSample("boss", {
+        rate: rate * 0.82, vol: vol * 0.62, delay: 0.6, pan: pan,
+        lowpassFreq: mix.lowpass, voiceCap: 4
+      });
     }
   }
   function playCrit(headExploded) {
@@ -8344,24 +8555,23 @@ white-space: nowrap;
     voiceTone(headExploded ? 180 : 240, headExploded ? 0.5 : 0.28, "sine", 0.34, 52, 0, 0, 700);
     if (headExploded) voiceNoise(0.42, 0.24, "lowpass", 1500, 180, 0, 0, 1);
   }
+
   function playStepSound(z) {
-    if (!audioCtx || audioBlocked() || sfxVol <= 0 || !z || z.p < 0.18) return;
+    if (!audioCtx || audioBlocked() || sfxVol <= 0 || !z) return;
+    var mix = zombieAudioMix(z);
+    if (mix.dist > 9) return;
     var now = performance.now() / 1000;
     if (now - lastStepSoundAt < 0.16) return;
     lastStepSoundAt = now;
-    var pan = panForZombie(z);
-    var v = clamp(z.p, 0.18, 1);
+    var pan = mix.pan, v = mix.att;
     if (z.type === "armored" || z.boss) {
-      voiceTone(58, 0.2, "sine", 0.13 * v, 36, 0, pan, 220);
-      voiceTone(640, 0.1, "square", 0.045 * v, 390, 0.01, pan, 2000);
+      voiceTone(58, 0.2, "sine", 0.13 * v, 36, 0, pan, Math.min(220, mix.lowpass));
+      voiceTone(640, 0.1, "square", 0.045 * v, 390, 0.01, pan, Math.min(2000, mix.lowpass));
     } else if (z.type === "worker") {
-      voiceTone(1250, 0.07, "square", 0.05 * v, 840, 0, pan, 3000);
+      voiceTone(1250, 0.07, "square", 0.05 * v, 840, 0, pan, Math.min(3000, mix.lowpass));
       voiceNoise(0.06, 0.045 * v, "bandpass", 900, 520, 0, pan, 2);
     }
   }
-
-  /* Ambiente por cenário: base contínua discreta mais eventos espaçados
-     (coruja, goteira, respiração). Troca junto com o cenário e some no menu. */
   function stopAmbience() {
     ambienceNodes.forEach(function (n) {
       try {
@@ -8514,8 +8724,11 @@ white-space: nowrap;
       }, 3400);
     }
   }
-  function playAttack() {
-    playGroan(true, 0.3);
+
+  function playAttack(srcX, srcZ) {
+    var mix = typeof srcX === "number" ? pointAudioMix(srcX, srcZ)
+      : { dist: 1.5, att: 0.8, pan: 0, lowpass: 4200 };
+    if (mix.dist < 3.2) playGroan(true, 0.55, { wx: srcX, wz: srcZ });
     if (!audioCtx || audioBlocked() || sfxVol <= 0) return;
     var t = audioCtx.currentTime;
     var osc = audioCtx.createOscillator();
@@ -8523,9 +8736,12 @@ white-space: nowrap;
     osc.frequency.setValueAtTime(120, t);
     osc.frequency.exponentialRampToValueAtTime(38, t + 0.34);
     var g = audioCtx.createGain();
-    g.gain.setValueAtTime(0.8, t);
+    g.gain.setValueAtTime(0.28 + 0.42 * mix.att, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
-    osc.connect(g); g.connect(sfxGain);
+    var lp = audioCtx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = Math.min(900, mix.lowpass);
+    osc.connect(lp); lp.connect(g);
+    connectPanned(g, mix.pan, sfxGain);
     osc.start(t); osc.stop(t + 0.4);
   }
   function playWaveHorn() {
@@ -10167,26 +10383,26 @@ white-space: nowrap;
   }
   function playWindowSound(z, brokenGlass) {
     if (!audioCtx || audioBlocked() || sfxVol <= 0) return;
-    var pan = panForZombie(z);
+    var mix = zombieAudioMix(z), pan = mix.pan, av = 0.3 + 0.7 * mix.att;
     if (brokenGlass) {
       // vidro quebrando: ruído agudo curto + estilhaços caindo
-      voiceNoise(0.28, 0.16, "highpass", 3200, 5200, 0, pan, 0.8);
-      voiceNoise(0.16, 0.1, "bandpass", 4600, 2800, 0.05, pan, 3);
+      voiceNoise(0.28, 0.16 * av, "highpass", 3200, 5200, 0, pan, 0.8);
+      voiceNoise(0.16, 0.1 * av, "bandpass", 4600, 2800, 0.05, pan, 3);
       [5230, 3910, 6240].forEach(function (f, i) {
-        voiceTone(f, 0.14, "sine", 0.035, f * 0.82, 0.03 + i * 0.055, pan, 9000);
+        voiceTone(f, 0.14, "sine", 0.035 * av, f * 0.82, 0.03 + i * 0.055, pan, 9000);
       });
     }
     // madeira do batente rangendo e raspando enquanto ele sobe
-    voiceNoise(0.5, 0.09, "bandpass", 420, 190, brokenGlass ? 0.08 : 0, pan, 2.4);
-    voiceTone(96, 0.42, "sawtooth", 0.045, 64, brokenGlass ? 0.08 : 0, pan, 420);
-    voiceNoise(0.22, 0.06, "bandpass", 780, 430, 0.34, pan, 2);
+    voiceNoise(0.5, 0.09 * av, "bandpass", 420, 190, brokenGlass ? 0.08 : 0, pan, 2.4);
+    voiceTone(96, 0.42, "sawtooth", 0.045 * av, 64, brokenGlass ? 0.08 : 0, pan, 420);
+    voiceNoise(0.22, 0.06 * av, "bandpass", 780, 430, 0.34, pan, 2);
   }
   function playWindowLand(z) {
     if (!audioCtx || audioBlocked() || sfxVol <= 0) return;
-    var pan = panForZombie(z);
-    voiceNoise(0.24, 0.14, "lowpass", 520, 130, 0, pan, 0.9);
-    voiceTone(72, 0.3, "sine", 0.11, 44, 0, pan, 300);
-    voiceNoise(0.18, 0.05, "bandpass", 1500, 700, 0.04, pan, 1.6);
+    var mix = zombieAudioMix(z), pan = mix.pan, av = 0.3 + 0.7 * mix.att;
+    voiceNoise(0.24, 0.14 * av, "lowpass", 520, 130, 0, pan, 0.9);
+    voiceTone(72, 0.3, "sine", 0.11 * av, 44, 0, pan, 300);
+    voiceNoise(0.18, 0.05 * av, "bandpass", 1500, 700, 0.04, pan, 1.6);
   }
   var colliderCache = {};
   function collidersFor(idx) {
@@ -10806,7 +11022,7 @@ white-space: nowrap;
       * (dailyRule && dailyRule.id === "fast" && !opts.boss && !decorative ? 1.15 : 1);
     var hpMul = (1 + scenarioIdx * 0.16 + waveInScenario * 0.02) * (1 + tier * 0.18) * (opts.hpMul || 1);
     var hp = Math.max(1, def.hp * hpMul * (opts.boss ? 1 : DIFF_COMMON_HP));
-    // nerf só do cachorro comum: o Caminhoneiro Blindado (boss) e os decorativos
+    // nerf só do cachorro comum: o Cão do Posto (boss) e os decorativos
     // do menu não entram; a vida acima fica como estava
     var commonDog = type === "dog" && !opts.boss && !decorative;
     var seed = decorative ? Math.random() * 100
@@ -10913,9 +11129,13 @@ white-space: nowrap;
     // bosses, incluindo os do modo infinito, não mudam.
     var earlyBoss = mode === "campaign" && tier <= 2;
     // dificuldade mediana: boss com 15% menos vida; velocidade, dano
-    // e cooldown dos ataques especiais continuam como estavam
+    // e cooldown dos ataques especiais continuam como estavam.
+    // Pedido do jogador (bosses 21/12): vida de todo boss dobrada,
+    // campanha e infinito, mantendo tier, onda e dificuldade. O x2
+    // fica fora do arredondamento para a vida nova ser exatamente o
+    // dobro da antiga em cada boss.
     var hp = Math.round(36 * (1 + tier * 0.36) * (isFinal ? 1.3 : 1) * (earlyBoss ? 1.25 : 1)
-      * DIFF_BOSS_HP);
+      * DIFF_BOSS_HP) * 2;
     var bossAngle = effYaw + ctxRange("w" + wave + ":boss:angle", -0.1, 0.1);
     var bossF = forwardVec(bossAngle);
     var z = spawnZombie(sc.type, false, 0, {
@@ -11674,7 +11894,8 @@ white-space: nowrap;
         : { x: W / 2, headX: W / 2, headY: H * 0.4, bodyX: W / 2,
             bodyY: H * 0.5, headR: 20, hgt: 120 };
       damageZombie(z, zdmg, false, g, { noCrit: true, countHead: false,
-        rocket: !!(opts && opts.rocket) });
+        rocket: !!(opts && opts.rocket),
+        rocketDirect: !!(opts && opts.rocket) && dist <= 0.5 });
       hits++;
       if (z.state === "alive" && dist > 0.01) {
         var step = 0.35 + f * 0.95;
@@ -12154,9 +12375,16 @@ white-space: nowrap;
     // da campanha ou do modo infinito. Boss toma o dano alto da
     // explosão, mas um tiro só nunca derruba boss de vida cheia;
     // boss já ferido continua podendo cair para o foguete.
+    // Com a vida dos bosses dobrada, o impacto direto do foguete
+    // garante pelo menos 55% da vida máxima do boss, então dois
+    // tiros diretos derrubam qualquer boss e um só continua não
+    // derrubando (teto de 85%). Dano de borda da explosão não muda.
     if (opts.rocket) {
       if (!z.boss) dmg = Math.max(dmg, z.hp);
-      else dmg = Math.min(dmg, z.maxHp * 0.85);
+      else {
+        if (opts.rocketDirect) dmg = Math.max(dmg, z.maxHp * 0.55);
+        dmg = Math.min(dmg, z.maxHp * 0.85);
+      }
     }
     var headExploded = crit && head && !z.boss && !knifeNoOneHit;
     var shownDmg = dmg;
@@ -12212,6 +12440,7 @@ white-space: nowrap;
       playZombieVoice(z, "approach");
     }
     if (z.hp <= 0) {
+      playZombieDeath(z);
       z.state = "dying";
       z.dieT = 0;
       z.atPlayer = false; z.biting = false;
@@ -13275,7 +13504,7 @@ white-space: nowrap;
     amount = Math.max(1, Math.round(amount || 14));
     damageFlash = 1;
     shake = 1.4;
-    playAttack();
+    playAttack(srcX, srcZ);
     if (navigator.vibrate) navigator.vibrate([70, 40, 90]);
     if (wave % 5 === 0) bossWaveNoDamage = false;
     combo = 0;
@@ -13342,11 +13571,12 @@ white-space: nowrap;
     lastBiteT = timeNow;
     z.biting = true;
     z.attackT = 0;
-    // cachorro comum morde com intervalo maior; o Caminhoneiro Blindado mantém 1,35
+    // cachorro comum morde com intervalo maior; o Cão do Posto mantém 1,35
     var biteBase = z.type !== "dog" ? 1.65 : z.boss ? 1.35 : DOG_COMMON_BITE_CD;
     z.biteCd = biteBase +
       ctxRange(z.seedKey + ":biteCd:" + z.biteSeq, 0, 0.25);
     z.biteSeq++;
+    playZombieBite(z);
     damagePlayer(z.type === "dog" ? "O cão te mordeu!" : "Ele te pegou!", z.dmg, z.wx, z.wz, !!z.boss);
   }
 
@@ -15239,9 +15469,19 @@ white-space: nowrap;
     return out;
   }
   var externalItemPool = [];
+  // Largura real de cada prop (geometria e sombra), para ele
+  // entrar fatiado e ordenar pela profundidade de cada ponta:
+  // sem fatia, quem está na frente de uma ponta mas atrás do
+  // centro é pintado por baixo do objeto inteiro, e quem está
+  // atrás da outra ponta aparece por cima dela. Vale para
+  // todos os cenários: copa de pinheiro, pedra, tanque de
+  // vidro, antena, poste, caixa, bomba e lápide incluídos.
+  // Barril, hidrante e cone são estreitos e ficam por ponto.
   var PROP_SLICE_W = {
     car: 3.34, barrier: 2.0, bench: 1.8, sandbag: 1.6,
-    console: 1.3, pipe: 1.6, hay: 1.1
+    console: 1.3, pipe: 1.6, hay: 1.1,
+    pine: 2.2, rock: 1.7, tank: 1.25, antenna: 1.2,
+    lightpost: 1.5, crate: 1.05, pump: 1.0, tomb: 0.95
   };
   // A largura da fatia cobre a geometria inteira do local,
   // incluindo pano, capitel e copa: o que passa da borda
@@ -15249,7 +15489,7 @@ white-space: nowrap;
   var PLACE_SLICE = {
     silo: [0, 2.02], carwreck: [0, 3.34],
     boulder: [0.38, 4.36], shutter: [0, 3.31], busstop: [0.34, 4.08],
-    pipes: [0.3, 3.3], tanks: [0, 3.08],
+    pipes: [0.3, 3.3], tanks: [0, 3.3],
     flag: [0.56, 2.24]
   };
   function drawScene() {
@@ -15554,13 +15794,24 @@ white-space: nowrap;
       // inteiro atrás da câmera além do alcance que as funções de
       // desenho já descartam (centro em camZ < -2,6/-2,8): nem entra
       if (camZOf(cx, cz) + Math.max(width, 0) / 2 < -2.8) return;
-      if (bspPlace && bspPlayerInside && !pointInBuilding(cx, cz, 0) &&
-          openingForSegment(bspPlace, cx, cz) === "none") return;
-      if (!(width > 1.25)) {
+      /* Dentro, fatia cujo centro nao ve vao nenhum ainda pode
+         aparecer pela borda do vao: amostra o centro e as pontas
+         da largura antes de descartar, senao a bomba some num
+         angulo especifico perto da construcao mesmo com parte
+         dela visivel pela porta ou janela. O recorte pelos vaos
+         na camada farClip continua cuidando do excesso. */
+      if (bspPlace && bspPlayerInside && !pointInBuilding(cx, cz, 0)) {
+        var hw = Math.max(width, 0) / 2;
+        if (openingForSegment(bspPlace, cx, cz) === "none" &&
+            openingForSegment(bspPlace, cx - hw, cz) === "none" &&
+            openingForSegment(bspPlace, cx + hw, cz) === "none") return;
+      }
+      if (!(width > 0.85)) {
         pushExternal(cx, cz, 0.3, -1, drawFn);
         return;
       }
-      var slices = Math.ceil(width / 0.55);
+      // teto de fatias: copa gigante não redesenha dez vezes
+      var slices = Math.min(6, Math.ceil(width / 0.55));
       for (var si = 0; si < slices; si++) {
         (function (si2) {
           var x0 = cx - width / 2 + width * si2 / slices;
@@ -15610,7 +15861,12 @@ white-space: nowrap;
         return;
       }
       var sliceW = (PROP_SLICE_W[pr[0]] || 0) * (pr[3] || 1);
-      var sliceCx = pr[1] + (pr[0] === "pipe" ? 0.18 * (pr[3] || 1) : 0);
+      // centro da fatia no centro real da geometria: prato da
+      // antena e braço do poste moram deslocados do tronco
+      var sliceOff = pr[0] === "pipe" ? 0.18 :
+        pr[0] === "antenna" ? 0.07 :
+        pr[0] === "lightpost" ? (pr[1] < 0 ? 0.31 : -0.31) : 0;
+      var sliceCx = pr[1] + sliceOff * (pr[3] || 1);
       pushSliced(sliceCx, pr[2], sliceW, function () { drawGroundProp(pr); });
     });
     (PLACES[idx] || []).forEach(function (pl) {
@@ -17650,7 +17906,10 @@ white-space: nowrap;
         objLine(fr, 0, 0, 1.7 * sc, 0.22 * sc, 0, 1.85 * sc,
           0.045 * sc, "#8a9099");
         var tip = objPt(fr, 0, 0, 2.3 * sc);
-        if (tip.camZ > 0.15) {
+        // desenho em tela: só na fatia que contém a ponta,
+        // senão cada fatia repinta a luz por cima do zumbi
+        if (tip.camZ > 0.15 && (!sliceClipX ||
+            (pr[1] >= sliceClipX[0] && pr[1] <= sliceClipX[1]))) {
           ctx.beginPath();
           ctx.arc(tip.x, tip.y, clamp(0.07 * sc * tip.scale, 1.5, 26),
             0, Math.PI * 2);
@@ -17666,7 +17925,11 @@ white-space: nowrap;
         objLine(fr, 0, 0, 0, 0, 0, 3.6 * sc, 0.11 * sc, "#10161f");
         objLine(fr, 0, 0, 3.6 * sc, armA, 0, 3.6 * sc, 0.09 * sc, "#10161f");
         var lamp = objPt(fr, armA, 0, 3.48 * sc);
-        if (lamp.camZ > 0.2) {
+        // brilho em tela: só na fatia da lâmpada, senão o
+        // alfa do brilho multiplica a cada fatia do poste
+        if (lamp.camZ > 0.2 && (!sliceClipX ||
+            (pr[1] + armA >= sliceClipX[0] &&
+             pr[1] + armA <= sliceClipX[1]))) {
           var glowR = Math.min(1.1 * sc * lamp.scale, H * 0.42);
           var glow = ctx.createRadialGradient(lamp.x, lamp.y, 2,
             lamp.x, lamp.y, glowR);
@@ -20009,7 +20272,7 @@ white-space: nowrap;
   }
   /* Cão de terror: uma orelha caída e outra em pé rasgada, focinho
      torto com a mandíbula deslocada, coleira arrebentada pendurada,
-     costelas expostas de um lado e sarna no outro. O Caminhoneiro Blindado ganha
+     costelas expostas de um lado e sarna no outro. O Cão do Posto ganha
      ombro deformado, cicatriz no focinho e um chifre quebrado. */
   function drawDog(z, u) {
     var boss = !!z.boss;
@@ -20081,7 +20344,7 @@ white-space: nowrap;
         Math.max(1, 2.2 * u), furDark);
     }
     if (boss) {
-      // ombro esquerdo deformado do Caminhoneiro Blindado
+      // ombro esquerdo deformado do Cão do Posto
       blob(-25 * u, bodyY - 10 * u, 15.5 * u, 13.5 * u, z.seed + 165, fur, 0.22, -0.4,
         Math.max(1.2, 1.8 * u));
       blob(-29 * u, bodyY - 15 * u, 8 * u, 6 * u, z.seed + 167, "rgba(172,158,134,0.15)", 0.35, -0.4, 0);
@@ -20164,7 +20427,7 @@ white-space: nowrap;
     jagPoly([[15.5 * u, -15 * u], [18.4 * u, -27 * u + swing2 * 2.2 * u], [22 * u, -13.5 * u]],
       z.seed + 187, "rgba(120,96,80,0.62)", 0.7 * u, 0);
     if (boss) {
-      // chifres do Caminhoneiro Blindado, o direito quebrado
+      // chifres do Cão do Posto, o direito quebrado
       jagPoly([[-15 * u, -18 * u], [-31 * u, -42 * u], [-6 * u, -24 * u]],
         z.seed + 189, "#a99c7c", 0.7 * u, Math.max(1, 1.5 * u));
       jagPoly([[13 * u, -20 * u], [24 * u, -33 * u], [27 * u, -27 * u], [20 * u, -18 * u]],
@@ -20206,7 +20469,7 @@ white-space: nowrap;
       if (!e[2]) ellipse(e[0] * u, e[1] * u, 0.85 * u, 1.5 * u, 0, "#160e04");
     });
     if (boss) {
-      // cicatriz atravessando o focinho do Caminhoneiro Blindado
+      // cicatriz atravessando o focinho do Cão do Posto
       inkLine([[-14 * u, -13 * u], [-4 * u, -4 * u], [5 * u, 5 * u], [13 * u, 12.5 * u]],
         Math.max(1.4, 2.8 * u), "rgba(52,30,26,0.9)");
       inkLine([[-14 * u, -13 * u], [-4 * u, -4 * u], [5 * u, 5 * u], [13 * u, 12.5 * u]],
@@ -20322,7 +20585,7 @@ white-space: nowrap;
     inkLine([[sway - 2 * u, -47.5 * u + bob], [sway - 3 * u, -39 * u + bob]],
       Math.max(0.9, 1.6 * u), "rgba(70,130,105,0.75)");
     if (boss) {
-      // ombro esquerdo deformado da Arauto Lunar, espinhos de cristal
+      // ombro esquerdo deformado do Arauto Lunar, espinhos de cristal
       var msx = -19 * u + sway, msy = -63 * u + bob;
       blob(msx, msy, 14.5 * u, 12.5 * u, z.seed + 417, skin, 0.24, -0.35, Math.max(1.2, 1.9 * u));
       blob(msx + 5 * u, msy + 4.5 * u, 10.5 * u, 8.5 * u, z.seed + 419, "rgba(10,24,18,0.36)", 0.3, -0.3, 0);
@@ -20475,7 +20738,7 @@ white-space: nowrap;
     inkLine([[3.4 * u, -14.5 * u], [4.8 * u, -9 * u]], Math.max(0.8, 1.3 * u), "rgba(50,105,82,0.55)");
     ctx.restore();
     if (boss) {
-      // coroa de cristais quebrada da Arauto Lunar
+      // coroa de cristais quebrada do Arauto Lunar
       var crownBase = headCy - 19.5 * u;
       [[-13, 9], [-6.5, 15], [0.5, 18], [7.5, 13], [13.5, 7]].forEach(function (c, i) {
         jagPoly([[headCx + (c[0] - 3.4) * u, crownBase + Math.abs(c[0]) * 0.32 * u],
@@ -20647,6 +20910,25 @@ white-space: nowrap;
     // sair pela porta girando: a parede lateral, projetada enorme no
     // limiar, desenhava por cima e o cenario sumia atras dela.
     if (segmentCrossesBuilding(x, z, pl)) return "far";
+    /* Item na frente de uma parede do lado do jogador nunca vai
+       para tras da construcao: lapide ao sul da parede da frente
+       com o jogador ao sul esta na frente dela, mesmo com o
+       jogador a leste da casa e a lapide a oeste do plano da
+       parede lateral. A regra de quina abaixo olhava so esse
+       plano e jogava a lapide para antes da BSP, entao a casa
+       pintava por cima dela; o mesmo valia para o zumbi ao lado
+       da parede lateral do lado do jogador, que caia para tras
+       da casa enquanto a cerca na frente dele ficava na camada
+       da frente e pintava por cima do sprite. Na frente da
+       parede do seu lado, o item entra na camada ordenada pela
+       profundidade real junto de cerca, lapide e zumbi. */
+    var bx1 = pl.x - BUILDING_W / 2, bx2 = pl.x + BUILDING_W / 2;
+    var bz1 = pl.z - BUILDING_D / 2, bz2 = pl.z + BUILDING_D / 2;
+    var sameSideWall =
+      (pz > bz2 && z > bz2) || (pz < bz1 && z < bz1) ||
+      (px < bx1 && x < bx1 && z > bz1 - 0.5 && z < bz2 + 0.5) ||
+      (px > bx2 && x > bx2 && z > bz1 - 0.5 && z < bz2 + 0.5);
+    if (sameSideWall) return "near";
     /* Item alem da construcao cuja linha de visao raspa a quina:
        o centro nao cruza a caixa encolhida, mas o cartaz (cerca,
        lapide, barril, zumbi) se espalha sobre a parede na tela.
@@ -20655,6 +20937,20 @@ white-space: nowrap;
        caixa expandida pela largura do cartaz e o item ja passou
        da construcao, desenha antes da BSP: a parede cobre o que
        esta atras dela e o resto continua visivel ao lado. */
+    /* Item alem de uma face com o jogador ao lado da construcao:
+       esta no patio daquela face, nao atras dela. As bombas do
+       posto moram sob a cobertura da frente; com o jogador ao
+       lado do posto, elas caiam para antes da BSP e a cobertura
+       projetada cobria a bomba inteira num angulo especifico.
+       Na BSP, os planos da construcao ordenam o item contra
+       parede e cobertura pela posicao real, sem vazar por cima
+       da parede como desenharia na camada da frente. */
+    var outwardFace =
+      (z > bz2 && pz > bz1 && pz < bz2) ||
+      (z < bz1 && pz > bz1 && pz < bz2) ||
+      (x < bx1 && px > bx1 && px < bx2) ||
+      (x > bx2 && px > bx1 && px < bx2);
+    if (outwardFace) return "bsp";
     var ex1 = pl.x - BUILDING_W / 2 - 1.0, ex2 = pl.x + BUILDING_W / 2 + 1.0;
     var ez1 = pl.z - BUILDING_D / 2 - 1.0, ez2 = pl.z + BUILDING_D / 2 + 1.0;
     var itemPast = x < ex1 || x > ex2 || z < ez1 || z > ez2;
@@ -23676,6 +23972,45 @@ white-space: nowrap;
     // preco final arredondado para o multiplo de 5 mais proximo
     return Math.round(base * (1 + lvl * 0.85) / 5) * 5;
   }
+  /* Venda no mercador: recebe 70% do valor pago, perde 30%.
+     Aprimoramento nao vende separado: a arma sai completa, com
+     todos os aprimoramentos, arremesso da faca e mods instalados,
+     por 70% do total gasto nela. Item especial usa o preco de
+     tabela da visita atual como base. */
+  function sellValue(paid) { return Math.floor(paid * 0.7); }
+  function upgradePaidPrice(id, lvl) {
+    var base = { knife: 54, pistol: 66, shotgun: 102, smg: 114, rifle: 132, bazooka: 144 }[id] || 84;
+    return Math.round(base * (1 + (lvl - 1) * 0.85) / 5) * 5;
+  }
+  function weaponSellBreakdown(id) {
+    var base = WEAPON_PRICES[id] || 0;
+    var up = upOf(id), upgrades = 0;
+    ["damage", "rate", "mag"].forEach(function (kind) {
+      for (var lvl = 1; lvl <= (up[kind] || 0); lvl++) {
+        upgrades += upgradePaidPrice(id, lvl);
+      }
+    });
+    var throwPrice = id === "knife" && throwUpgrades.knife
+      ? THROW_UPGRADE_PRICES.knife : 0;
+    var mods = 0;
+    (weaponModList[id] || []).forEach(function (m) {
+      mods += offerPrice({ kind: "mod", id: m.kind, rarity: m.rarity,
+        target: id }, merchantVisitWave);
+    });
+    var total = base + upgrades + throwPrice + mods;
+    return { base: base, upgrades: upgrades, throwPrice: throwPrice,
+      mods: mods, total: total, sell: sellValue(total) };
+  }
+  function weaponSellNote(id) {
+    var b = weaponSellBreakdown(id);
+    return "Venda completa: arma $" + b.base + " + aprimoramentos $" +
+      b.upgrades + (b.throwPrice ? " + arremesso $" + b.throwPrice : "") +
+      (b.mods ? " + mods $" + b.mods : "") + " = $" + b.total +
+      " gasto; recebe $" + b.sell + " (70%)";
+  }
+  function ownedWeaponCount() {
+    return WEAPON_ORDER.filter(function (id) { return owned[id]; }).length;
+  }
   function merchantUpgradeTiles(id) {
     var w = WEAPONS[id], up = upOf(id);
     var thirdName = w.kind === "branca" ? "Empurrão" : (w.infiniteAmmo ? "Área da explosão" : "Cartucho");
@@ -23703,6 +24038,7 @@ white-space: nowrap;
         tag: weaponStats(id), state: "",
         pips: [lvl, UP_MAX], price: price,
         buyId: "up:" + id + ":" + r.kind,
+        sellId: null, sellPrice: null,
         why: maxed ? "Máx." : null, doneLabel: maxed ? "Máx." : null
       });
     }).join("");
@@ -23724,6 +24060,7 @@ white-space: nowrap;
           : "Requer 5/5 nos três"),
         price: tPrice,
         buyId: "throw:" + id,
+        sellId: null, sellPrice: null,
         why: tBought ? "Comprado" : (!tMaxed ? "Travado" : null),
         doneLabel: tBought ? "Comprado" : null,
         cls: !tBought && !tMaxed ? "locked" : ""
@@ -23752,8 +24089,10 @@ white-space: nowrap;
       key: "boss" + i, name: sc.bossName, where: "Boss · " + sc.name,
       fig: "boss-" + sc.type,
       color: "#d98a6a",
-      desc: "Guarda a passagem do cenário. Investe, chama reforços" +
-        (i >= 6 ? " e cospe ácido." : ".") + " Só sai de cena morto."
+      desc: "Guarda a passagem do cenário. Investe" +
+        (i === 9 ? " e cospe ácido." :
+         (i === 6 || i === 8) ? ", chama reforços e cospe ácido." :
+         ", chama reforços.") + " Só sai de cena morto."
     });
   });
   function bestiaryFigure(fig, color, locked) {
@@ -24236,6 +24575,7 @@ white-space: nowrap;
   }
 
   var merchantTab = "items", merchantSel = null, merchantTileInfo = {};
+  var merchantSellConfirm = null; // key do quadrado aguardando confirmar a venda
   function merchantItems() {
     var ammoItems = AMMO_PACKS.map(function (pack) {
       var has = !!owned[pack.id];
@@ -24251,6 +24591,8 @@ white-space: nowrap;
               " · nesta visita " + bought + "/" + AMMO_PER_VISIT : "",
         short: has ? "+" + pack.amount + " " + pack.unit + " na reserva" : "Sem a arma ainda",
         disabled: !has || limitHit, sub: WEAPONS[pack.id].name,
+        sellId: has && reserveFor(pack.id) >= pack.amount ? "ammo:" + pack.id : null,
+        sellPrice: has && reserveFor(pack.id) >= pack.amount ? sellValue(pack.price) : null,
         badge: pack.id === "rifle" ? "Rifle" : WEAPONS[pack.id].name,
         state: has ? "visita " + bought + "/" + AMMO_PER_VISIT : "sem a arma",
         why: !has ? "Não possui a arma" : "Limite desta visita" };
@@ -24266,6 +24608,8 @@ white-space: nowrap;
           (medkitDailyBlocked
             ? " Hoje o desafio diário não vende kit médico no mercador." : ""),
         disabled: medkitDailyBlocked || medkitLimitHit,
+        sellId: medkits > 0 ? "medkit" : null,
+        sellPrice: medkits > 0 ? sellValue(130) : null,
         state: "Você tem " + medkits + " · visita " +
           merchantVisitCounts.medkit + "/" + MEDKIT_PER_VISIT,
         why: medkitDailyBlocked ? "Desafio diário" : "Limite desta visita",
@@ -24276,6 +24620,8 @@ white-space: nowrap;
           (vest > 0 ? " O seu está com " + Math.round(vest) + "/" + VEST_MAX + "."
                     : " Você está sem colete."),
         disabled: vest > VEST_PER, why: "Colete empilhado",
+        sellId: vest > 0 ? "vest" : null,
+        sellPrice: vest > 0 ? sellValue(395 * vest / VEST_PER) : null,
         state: "Colete " + Math.round(vest) + "/" + VEST_MAX,
         tag: "Colete atual: " + Math.round(vest) + "/" + VEST_MAX },
       ammoItems[0], ammoItems[1], ammoItems[2], ammoItems[3],
@@ -24285,7 +24631,9 @@ white-space: nowrap;
         tag: bombs ? "Você tem " + bombs : "",
         state: "Você tem " + bombs + " · visita " +
           merchantVisitCounts.bomb + "/" + BOMB_PER_VISIT,
-        disabled: bombLimitHit, why: "Limite desta visita" }
+        disabled: bombLimitHit, why: "Limite desta visita",
+        sellId: bombs > 0 ? "bomb" : null,
+        sellPrice: bombs > 0 ? sellValue(330) : null }
     ];
   }
   /* Quadrado do mercador: cada item no seu bloco, com icone, nome,
@@ -24303,6 +24651,9 @@ white-space: nowrap;
     } else if (o.price != null) {
       priceHtml = '<span class="tile-price' + (afford && !o.why ? "" : " cant") +
         '"><span class="coin-dot">$</span>' + o.price + "</span>";
+    } else if (o.sellPrice != null) {
+      priceHtml = '<span class="tile-price sell">Vender <span class="coin-dot">$</span>' +
+        o.sellPrice + "</span>";
     } else {
       priceHtml = '<span class="tile-price off">—</span>';
     }
@@ -24339,6 +24690,7 @@ white-space: nowrap;
       name: it.sub ? "Munição" : it.name, detailName: it.name,
       short: it.short || "", desc: it.desc, tag: it.tag || "", state: it.state || "",
       price: it.price, buyId: it.id,
+      sellId: it.sellId || null, sellPrice: it.sellPrice,
       why: it.disabled ? it.why : null
     });
   }
@@ -24373,6 +24725,41 @@ white-space: nowrap;
       state: rar.name, price: price, buyId: "special", why: null
     });
   }
+  /* Itens especiais que ele ja possui entram na aba Itens como
+     quadrados so de venda: item de personagem por raridade e o
+     Trevo. Mod instalado nao vende separado: sai junto da arma. */
+  function merchantOwnedStatusTiles() {
+    var html = "";
+    Object.keys(PLAYER_ITEMS).forEach(function (id) {
+      var def = PLAYER_ITEMS[id], counts = playerItems[id] || {};
+      ["rara", "epica", "lendaria"].forEach(function (r) {
+        if (!counts[r]) return;
+        var price = sellValue(offerPrice(
+          { kind: "player", id: id, rarity: r }, merchantVisitWave));
+        html += merchantTile({
+          key: "sellitem:" + id + ":" + r, tab: "items", icon: def.icon,
+          color: RARITIES[r].color, badge: RARITIES[r].name, sub: RARITIES[r].name,
+          name: def.name, short: def.desc(def.values[RARITY_IDX[r]]),
+          desc: def.desc(def.values[RARITY_IDX[r]]) + " · item do jogador",
+          tag: "Personagem", state: "Você tem " + counts[r],
+          price: null, buyId: null,
+          sellId: "status:player:" + id + ":" + r, sellPrice: price
+        });
+      });
+    });
+    if (hasGoldenClover) {
+      html += merchantTile({
+        key: "sellclover", tab: "items", icon: "clover",
+        color: RARITIES.lendaria.color, badge: "Lendário", sub: "Lendário",
+        name: CLOVER_DEF.name, short: "Sorte maior",
+        desc: CLOVER_DEF.desc(), tag: "Item lendário único (máx. 1)",
+        state: "Você tem 1", price: null, buyId: null,
+        sellId: "status:clover",
+        sellPrice: sellValue(offerPrice({ kind: "clover" }, merchantVisitWave))
+      });
+    }
+    return html;
+  }
   function selectMerchantTile(key, focusBuy) {
     if (!merchantTileInfo[key]) return;
     merchantSel = key;
@@ -24382,12 +24769,36 @@ white-space: nowrap;
         tiles[i].getAttribute("data-merchant-tile") === key);
     }
     var o = merchantTileInfo[key];
+    if (merchantSellConfirm !== key) merchantSellConfirm = null;
     var afford = o.price == null || canAfford(o.price);
     var canBuy = !!o.buyId && !o.why && afford;
     var buyLabel = o.doneLabel ? o.doneLabel
       : o.why ? o.why
       : !afford ? "Moedas insuficientes"
       : '<span>Comprar</span><span class="coin-dot">$</span>' + o.price;
+    var sellNote = o.sellNote || (o.sellId && o.sellPrice != null
+      ? "Venda: recebe $" + o.sellPrice + " (70% do valor; perde 30%)" : "");
+    var actionsHtml;
+    if (merchantSellConfirm === key && o.sellId) {
+      actionsHtml =
+        '<button type="button" class="buy-btn" id="merchantSellConfirmBtn"' +
+        ' data-sell-confirm="' + o.sellId + '"><span>Confirmar venda</span>' +
+        '<span class="coin-dot">$</span>' + o.sellPrice + "</button>" +
+        '<button type="button" class="buy-btn" id="merchantSellCancelBtn"' +
+        ' data-sell-cancel="1">Cancelar</button>';
+    } else {
+      actionsHtml =
+        (o.buyId || o.doneLabel || o.why
+          ? '<button type="button" class="buy-btn" id="merchantBuyBtn"' +
+            (o.buyId ? ' data-buy="' + o.buyId + '"' : "") +
+            (canBuy ? "" : " disabled") + ">" + buyLabel + "</button>"
+          : "") +
+        (o.sellId && o.sellPrice != null
+          ? '<button type="button" class="buy-btn" id="merchantSellBtn"' +
+            ' data-sell="' + o.sellId + '"><span>Vender</span>' +
+            '<span class="coin-dot">$</span>' + o.sellPrice + "</button>"
+          : "");
+    }
     document.getElementById("merchantDetail").innerHTML =
       '<div class="tile-ico detail-ico"' +
       (o.color ? ' style="color:' + o.color + '"' : "") + ">" +
@@ -24399,11 +24810,11 @@ white-space: nowrap;
       (o.tab === "items" && o.sub && !o.detailName
         ? "<span>: </span><span>" + o.sub + "</span>" : "") + "</div>" +
       '<div class="detail-desc">' + o.desc + "</div>" +
-      (o.tag ? '<div class="detail-tag">' + o.tag + "</div>" : "") +
+      ((o.tag || sellNote)
+        ? '<div class="detail-tag">' +
+          [o.tag, sellNote].filter(Boolean).join(" · ") + "</div>" : "") +
       "</div>" +
-      '<button type="button" class="buy-btn" id="merchantBuyBtn"' +
-      (o.buyId ? ' data-buy="' + o.buyId + '"' : "") +
-      (canBuy ? "" : " disabled") + ">" + buyLabel + "</button>";
+      '<div class="detail-actions">' + actionsHtml + "</div>";
     if (focusBuy && canBuy) {
       var bb = document.getElementById("merchantBuyBtn");
       if (bb && typeof padSetFocus === "function") padSetFocus(bb);
@@ -24412,6 +24823,7 @@ white-space: nowrap;
   function setMerchantTab(tab) {
     merchantTab = tab;
     merchantSel = null;
+    merchantSellConfirm = null;
     renderMerchant();
   }
   function cycleMerchantTab(dir) {
@@ -24462,6 +24874,7 @@ white-space: nowrap;
     var itemsHtml = '<section class="merchant-section' +
       (merchantTab === "items" ? " active" : "") + '"><h2>Itens</h2>' +
       '<div class="merchant-grid">' + merchantSpecialTile() +
+      merchantOwnedStatusTiles() +
       merchantItems().map(merchantItemTile).join("") + "</div></section>";
     var weaponsHtml = '<section class="merchant-section' +
       (merchantTab === "weapons" ? " active" : "") + '"><h2>Armas</h2>' +
@@ -24480,6 +24893,12 @@ white-space: nowrap;
             : (dailyBlocked ? "Desafio diário" : ""),
           price: owned[id] ? null : WEAPON_PRICES[id],
           buyId: owned[id] ? null : "weapon:" + id,
+          sellId: owned[id] && ownedWeaponCount() > 1
+            ? "weapon:" + id : null,
+          sellPrice: owned[id] && ownedWeaponCount() > 1
+            ? weaponSellBreakdown(id).sell : null,
+          sellNote: owned[id] && ownedWeaponCount() > 1
+            ? weaponSellNote(id) : null,
           why: dailyBlocked && !owned[id] ? "Desafio diário" : null,
           doneLabel: owned[id] ? "Comprado" : null
         });
@@ -24586,6 +25005,73 @@ white-space: nowrap;
     playBuy();
     renderMerchant();
     updateHUD();
+  }
+
+  /* Venda confirmada: aplica a remocao e credita 70% do valor.
+     Aprimoramento nao vende separado: a arma sai completa, com
+     aprimoramentos, arremesso e mods, e tudo isso zera nela.
+     Nunca fica sem arma: a venda exige outra arma possuida e, se
+     era a equipada, outra possuida volta para a mao. */
+  function sellItem(id) {
+    var price = null, label = "";
+    if (id.indexOf("weapon:") === 0) {
+      var wid = id.slice(7);
+      if (!WEAPONS[wid] || !owned[wid] || ownedWeaponCount() <= 1) return;
+      price = weaponSellBreakdown(wid).sell;
+      label = weaponDisplayName(wid) + " completa";
+      delete owned[wid];
+      if (equipped === wid) {
+        var next = WEAPON_ORDER.filter(function (x) { return owned[x]; })[0];
+        if (next) applyEquip(next);
+      }
+      weaponAmmo[wid] = 0; weaponReserve[wid] = 0;
+      weaponUpgrades[wid] = { damage: 0, rate: 0, mag: 0 };
+      if (wid === "knife") {
+        throwUpgrades.knife = false;
+        if (thrownMelee && thrownMelee.id === "knife") thrownMelee = null;
+      }
+      weaponModList[wid] = [];
+      weaponMods[wid] = {};
+      if (quickFavorites) {
+        quickFavorites = quickFavorites.filter(function (f) { return f !== wid; });
+      }
+    } else if (id === "medkit") {
+      if (medkits <= 0) return;
+      price = sellValue(130); label = "Kit médico"; medkits--;
+    } else if (id === "bomb") {
+      if (bombs <= 0) return;
+      price = sellValue(330); label = "Bomba"; bombs--;
+    } else if (id === "vest") {
+      if (vest <= 0) return;
+      price = sellValue(395 * vest / VEST_PER);
+      label = "Colete"; vest = 0;
+    } else if (id.indexOf("ammo:") === 0) {
+      var packId = id.slice(5), pack = null;
+      AMMO_PACKS.forEach(function (pk) { if (pk.id === packId) pack = pk; });
+      if (!pack || !owned[packId] || reserveFor(packId) < pack.amount) return;
+      price = sellValue(pack.price);
+      label = "Munição: " + WEAPONS[packId].name;
+      weaponReserve[packId] = reserveFor(packId) - pack.amount;
+    } else if (id === "status:clover") {
+      if (!hasGoldenClover) return;
+      price = sellValue(offerPrice({ kind: "clover" }, merchantVisitWave));
+      label = CLOVER_DEF.name;
+      hasGoldenClover = false; cloverWaves = 0;
+    } else if (id.indexOf("status:player:") === 0) {
+      var pp = id.split(":"), pid = pp[2], rar = pp[3];
+      if (!PLAYER_ITEMS[pid] || !playerItems[pid] || !playerItems[pid][rar]) return;
+      price = sellValue(offerPrice(
+        { kind: "player", id: pid, rarity: rar }, merchantVisitWave));
+      label = PLAYER_ITEMS[pid].name + " " + RARITIES[rar].name;
+      playerItems[pid][rar]--;
+      if (playerItems[pid][rar] <= 0) delete playerItems[pid][rar];
+    } else return;
+    if (price == null) return;
+    coins += price;
+    merchantSellConfirm = null;
+    showToast("Vendido: " + label + "<small>+" + price +
+      " moedas (70% do valor)</small>", "#b7d977");
+    playBuy(); renderMerchant(); updateHUD();
   }
 
   function renderInventory() {
@@ -24755,6 +25241,24 @@ white-space: nowrap;
   });
   document.getElementById("merchantDetail").addEventListener("click",
     function (e) {
+      var sellBtn = e.target.closest("[data-sell]");
+      if (sellBtn && !sellBtn.disabled) {
+        merchantSellConfirm = merchantSel;
+        selectMerchantTile(merchantSel, false);
+        playClick(1150, 0, 0.15);
+        return;
+      }
+      var confirmBtn = e.target.closest("[data-sell-confirm]");
+      if (confirmBtn && !confirmBtn.disabled) {
+        sellItem(confirmBtn.getAttribute("data-sell-confirm"));
+        return;
+      }
+      if (e.target.closest("[data-sell-cancel]")) {
+        merchantSellConfirm = null;
+        selectMerchantTile(merchantSel, false);
+        playClick(900, 0, 0.12);
+        return;
+      }
       var btn = e.target.closest("[data-buy]");
       if (btn && !btn.disabled) buyItem(btn.getAttribute("data-buy"));
     });
